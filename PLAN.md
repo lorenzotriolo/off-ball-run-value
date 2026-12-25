@@ -18,10 +18,38 @@ Fixed on 2026-12-25 after inspecting raw noise and orientation, before computing
   - Intervals: bootstrap over players and over matches. Bias in m/min and %.
 
 ## Phase 2: season profiles
-- **H2.** Physical and movement profiles carry player signal beyond role and team.
-- **Baselines.** Role mean; role + team mean; no pooling.
-- **Model.** Hierarchical partial pooling by role and team. Between-match variance is taken from the 20 matches and assumed to transfer to the season (declared assumption).
-- **Success.** For players with several roles, same-player rows are retrieved above chance (permutation within role pairs, 95% interval excludes chance). Archetypes published only if stable under bootstrap (adjusted Rand threshold set before clustering).
+Fixed on 2026-12-26 after the literature search, before fitting anything.
+
+**H2.** Physical, movement and passing profiles carry player signal beyond role and team.
+
+**What the literature changes here**
+- Decroos & Davis 2020 (Player Vectors, 10.1007/978-3-030-46133-1_34): validate a style profile by retrieving the same player in independent data; Manhattan beat Euclidean distance. We copy the test but across *roles* in one season, which is harder.
+- Franks et al. 2016 (Meta-analytics, arXiv 1609.09830): discrimination = signal variance / (signal + sampling variance). Reported for every metric.
+- Gregson et al. 2010 (10.1055/s-0030-1247546): match-to-match CV about 16% for HSR and 31% for sprint distance in 485 Premier League players, larger for central roles. External check on our between-match variance.
+- Carling et al. 2016 (10.1080/02640414.2016.1176228): same question within one club, high variability; supports pooling the variance instead of estimating it per player.
+- Hennig 2007 (10.1016/j.csda.2006.11.025): cluster-wise bootstrap Jaccard for archetypes. Only the bibliographic record was read; the 0.75 cut-off is the usual convention.
+
+**Metrics (15), all recomputable per match from the 20 matches**
+- Physical (5): m/min TIP, m/min OTIP, HSR metres TIP per 30 min TIP, HSR metres OTIP per 30 min OTIP, sprint metres per 90 min.
+- Movement, count per 30 min TIP (7): behind; ahead of the ball; short (coming short + dropping off); support; cross receiver; wide (overlap + pulling wide); half-space (underlap + pulling half-space).
+- Passing (3): attempted per 30 min TIP; line-breaking attempted per 30 min TIP; mean pass distance.
+- Excluded: `hi` and `psv99_top5` (redundant), `timeto*` (missing not at random), acceleration counts (metric version unknown), PSV-99 (its per-match formula is not published, so its between-match variance cannot be estimated).
+
+**Between-match variance.** From appearances > 60 min in the 20 matches: variance inside player x team x role, pooled by role. *Assumption:* it transfers to the season. *Checks:* our per-match metric must correlate with the aggregate (metrics below Spearman 0.6 are dropped, before the gate); CV of HSR and sprint next to Gregson.
+
+**Model, per metric.** y_i = role + team + player + player-role + e_i, with e_i ~ N(0, sd_role^2 / matches_i). Half-normal priors on the SDs; the between-match SD has an informative prior from the step above. Metrics are fitted separately, so correlated noise between metrics is ignored (declared).
+
+**Gate.** Players with rows in several roles. For each (row, other role), rank all candidate rows of that other role by Manhattan distance and find the same player.
+- The gate uses an *anonymous* model without player effects. The full model pulls a player's rows together and would pass by construction.
+- *Primary profile:* row deviations from role and team, shrunk. *Score:* mean percentile of the true match (0.5 = chance).
+- *Pass:* 95% interval (bootstrap over players) above 0.5 AND permutation p < 0.05 with identities shuffled inside role pairs.
+- *Also reported:* candidates restricted to team-mates; raw z-scores as baseline; deviations from role only; Euclidean; only rows with >= 3 matches; top-10 and MRR.
+
+**Similarity.** Same role, rows with >= 5 matches, full model, team effect removed. For each posterior draw recompute the 10 nearest; report P(B in top 10 of A).
+
+**Archetypes.** k-means inside each role, k = 2-5, rows >= 5 matches. Published only if every cluster has mean bootstrap Jaccard >= 0.75 AND the weakest cluster beats the 95th percentile of data simulated from a single Gaussian with the same covariance.
+
+**Reliability.** Discrimination per metric at the median number of matches, plus split-half correlation in the 20 matches.
 
 ## Phase 3: value of movement
 - **H3a (pitch control).** Time-to-intercept control predicts pass outcome better than distance alone. *Baseline:* logistic regression on distance. *Success:* lower leave-match-out log loss, interval of the difference excludes 0. Compare with xPass as a benchmark.
@@ -52,3 +80,8 @@ Pressing coordination; small GNN receiver model (only if it beats logistic regre
 - Phase 1, smoothing candidates: no quadratic filter met the 1% rule (best: 1.7% loss at 5 frames, a property of local quadratics at a speed peak). Cubic filters were added to the candidates instead of loosening the threshold.
 - Phase 1, gate b: HSR and sprint (diagnostics, not the gate) were first divided by observed minutes, which inflated the bias to +30% and +45%. The aggregate divides by minutes played; now ours does too.
 - Phase 1: frames above 10 m/s or 8 m/s2 are flagged `implausible`, not removed. Added after seeing smoothed speeds of 12-14 m/s; limits come from the league's best season PSV-99 (9.1 m/s). The gates do not use the flag.
+- Phase 2, archetypes: bootstrap Jaccard with a no-cluster null replaces the adjusted Rand threshold; it judges each cluster and says what "stable" would look like with no clusters at all.
+- Phase 2, model: the first anonymous fit used one signal SD on the raw scale for all roles. It gave `run_behind` a discrimination of 0.03 against a split-half of 0.68, because the true spread differs 20-fold between centre-backs and forwards. Metrics are now in units of their role's SD (raw z-score baseline too). Changed before the gate was run. Chains lengthened because one R-hat was 1.07.
+- Phase 2, data: two season rows whose only match failed SkillCorner's quality check are dropped (383 rows remain); the match count behind event metrics is `performance_included_count`.
+- Phase 2, gate: added a second permutation that swaps identities only among rows with a similar number of matches, because shrinkage makes rows with few matches look alike. Added after the first pass; the conclusion did not change.
+- Phase 2, archetypes: the pre-set rule ignored that 20 (role, k) pairs are tried. The two solutions that passed narrowly were re-tested with 1,000 null simulations against 0.05/20. Neither survives, so none is published.

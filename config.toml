@@ -29,3 +29,20 @@ min_match_minutes = 60
 min_spearman = 0.8
 n_bootstrap = 2000
 seed = 20241123
+
+[profiles]
+min_match_minutes = 60
+min_validity_spearman = 0.6
+seed = 20242025
+chains = 4
+warmup = 3000
+draws = 8000
+kept_effect_draws = 1000      # thinned joint draws of the effects
+similarity_min_matches = 5
+top_k = 10
+n_bootstrap = 2000
+n_permutations = 2000
+archetype_k = [2, 3, 4, 5]
+min_jaccard = 0.75
+archetype_bootstrap = 200
+archetype_null = 100

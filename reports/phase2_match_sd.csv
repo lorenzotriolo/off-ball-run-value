@@ -1,0 +1,76 @@
+metric,role,sd,df,cv
+mpm_tip,Central Defender,7.2733,43,0.057
+mpm_tip,Full Back,8.3303,34,0.0601
+mpm_tip,Midfield,8.3574,40,0.0536
+mpm_tip,Wide Attacker,7.5426,25,0.051
+mpm_tip,Center Forward,9.9195,23,0.071
+mpm_otip,Central Defender,6.4307,43,0.0473
+mpm_otip,Full Back,7.8796,34,0.0544
+mpm_otip,Midfield,7.5385,40,0.0444
+mpm_otip,Wide Attacker,9.9875,25,0.0633
+mpm_otip,Center Forward,7.8121,23,0.0511
+hsr_tip,Central Defender,51.9488,43,0.4267
+hsr_tip,Full Back,93.2383,34,0.3174
+hsr_tip,Midfield,69.6753,40,0.2947
+hsr_tip,Wide Attacker,88.4941,25,0.2179
+hsr_tip,Center Forward,78.9216,23,0.2399
+hsr_otip,Central Defender,78.7745,43,0.299
+hsr_otip,Full Back,109.533,34,0.2951
+hsr_otip,Midfield,135.0743,40,0.3215
+hsr_otip,Wide Attacker,111.0647,25,0.2704
+hsr_otip,Center Forward,143.8446,23,0.4264
+sprint,Central Defender,60.5884,43,0.5779
+sprint,Full Back,90.0979,34,0.4219
+sprint,Midfield,45.1755,40,0.3866
+sprint,Wide Attacker,85.5897,25,0.3649
+sprint,Center Forward,84.5044,23,0.4608
+run_behind,Central Defender,0.2768,43,5.9339
+run_behind,Full Back,1.5168,34,1.7773
+run_behind,Midfield,1.0553,40,1.6788
+run_behind,Wide Attacker,2.8645,25,0.8274
+run_behind,Center Forward,3.7673,23,0.5578
+run_ahead,Central Defender,0.6279,43,1.6951
+run_ahead,Full Back,4.0689,34,0.5873
+run_ahead,Midfield,2.9561,40,0.5521
+run_ahead,Wide Attacker,4.034,25,0.2594
+run_ahead,Center Forward,4.807,23,0.4087
+run_short,Central Defender,3.9595,43,0.4673
+run_short,Full Back,3.3982,34,0.7107
+run_short,Midfield,5.063,40,0.4687
+run_short,Wide Attacker,2.4579,25,0.5961
+run_short,Center Forward,2.5841,23,0.7832
+run_support,Central Defender,1.0746,43,1.2261
+run_support,Full Back,2.514,34,0.4074
+run_support,Midfield,3.1411,40,0.4601
+run_support,Wide Attacker,2.9947,25,0.5352
+run_support,Center Forward,2.2477,23,0.6987
+run_cross,Central Defender,0.4813,43,3.4729
+run_cross,Full Back,1.3658,34,2.3883
+run_cross,Midfield,1.8808,40,1.6379
+run_cross,Wide Attacker,2.879,25,0.5812
+run_cross,Center Forward,4.0814,23,0.5076
+run_wide,Central Defender,0.5295,43,1.564
+run_wide,Full Back,3.1352,34,0.5612
+run_wide,Midfield,1.4683,40,1.0882
+run_wide,Wide Attacker,3.268,25,0.7104
+run_wide,Center Forward,1.476,23,1.0718
+run_half,Central Defender,0.1679,43,3.4531
+run_half,Full Back,1.4692,34,1.2514
+run_half,Midfield,1.3108,40,0.7099
+run_half,Wide Attacker,1.7191,25,0.8852
+run_half,Center Forward,1.7802,23,0.861
+pass_attempted,Central Defender,10.703,43,0.173
+pass_attempted,Full Back,7.9444,34,0.1703
+pass_attempted,Midfield,10.2529,40,0.2128
+pass_attempted,Wide Attacker,6.2212,25,0.2093
+pass_attempted,Center Forward,6.6393,23,0.3001
+pass_linebreak,Central Defender,6.127,43,0.4744
+pass_linebreak,Full Back,3.1656,34,0.4043
+pass_linebreak,Midfield,3.6113,40,0.577
+pass_linebreak,Wide Attacker,1.7115,25,0.8358
+pass_linebreak,Center Forward,0.8489,23,0.749
+pass_distance,Central Defender,1.7276,43,0.0926
+pass_distance,Full Back,2.1962,34,0.1404
+pass_distance,Midfield,1.4767,40,0.0981
+pass_distance,Wide Attacker,2.0522,25,0.1515
+pass_distance,Center Forward,3.5642,23,0.2774

@@ -1,0 +1,21 @@
+role,k,players,weakest_jaccard,null_median,null_q95,stable
+Central Defender,2,38,0.778,0.767,0.9,False
+Central Defender,3,38,0.53,0.567,0.724,False
+Central Defender,4,38,0.39,0.485,0.583,False
+Central Defender,5,38,0.396,0.461,0.553,False
+Full Back,2,37,0.757,0.792,0.951,False
+Full Back,3,37,0.617,0.576,0.739,False
+Full Back,4,37,0.425,0.482,0.594,False
+Full Back,5,37,0.355,0.438,0.549,False
+Midfield,2,41,0.695,0.808,0.937,False
+Midfield,3,41,0.798,0.595,0.762,True
+Midfield,4,41,0.476,0.506,0.648,False
+Midfield,5,41,0.423,0.46,0.57,False
+Wide Attacker,2,31,0.901,0.725,0.885,True
+Wide Attacker,3,31,0.535,0.543,0.72,False
+Wide Attacker,4,31,0.43,0.485,0.586,False
+Wide Attacker,5,31,0.467,0.463,0.572,False
+Center Forward,2,26,0.739,0.759,0.899,False
+Center Forward,3,26,0.471,0.611,0.781,False
+Center Forward,4,26,0.542,0.517,0.67,False
+Center Forward,5,26,0.605,0.502,0.654,False

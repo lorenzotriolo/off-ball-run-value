@@ -1,0 +1,16 @@
+metric,validity_spearman,ratio,split_half,kept
+mpm_tip,0.93,1.011,0.749,True
+mpm_otip,0.968,0.994,0.85,True
+hsr_tip,0.911,1.101,0.795,True
+hsr_otip,0.896,1.005,0.495,True
+sprint,0.901,1.114,0.596,True
+run_behind,0.825,0.994,0.675,True
+run_ahead,0.961,1.057,0.812,True
+run_short,0.902,1.059,0.509,True
+run_support,0.951,0.955,0.441,True
+run_cross,0.824,1.0,0.283,True
+run_wide,0.89,1.055,0.081,True
+run_half,0.904,0.991,0.767,True
+pass_attempted,0.942,1.011,0.783,True
+pass_linebreak,0.915,1.009,0.507,True
+pass_distance,0.885,1.004,0.577,True

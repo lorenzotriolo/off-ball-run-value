@@ -1,6 +1,6 @@
 # State
 
-**Current phase:** 1 complete, both gates passed (2026-12-25). Waiting for go-ahead on Phase 2.
+**Current phase:** 2 complete, gate passed (2026-12-26). Waiting for go-ahead on Phase 3.
 
 ## Phase 0 gate
 `scripts/audit_phase0.py`: 26 facts confirmed, 2 differ (explained, corrected value asserted), 0 failed.
@@ -47,5 +47,35 @@ Caveat: the season aggregate contains these same matches, so the comparison is n
 
 **Artefacts.** 12-14 m/s peaks sit at segment edges and detected/extrapolated switches. Flagged frames touch 56 of 9,898 runs (0.6%).
 
-## Next: Phase 2
-Merge the three season CSVs, hierarchical model with partial pooling, player similarity with uncertainty, archetypes only if stable. Gate: same-player rows across roles retrieved above chance.
+## Phase 2
+**Gate, passed.** 90 players with rows in several roles, 310 queries, profiles fitted without player identity. Score = percentile of the player's true row among all rows of the other role.
+
+| Profile | Score | 95% CI | Chance (permutation) | Chance, similar n of matches |
+|---|---|---|---|---|
+| **Primary: shrunk, role and team removed** | **0.632** | 0.591-0.671 | 0.452 | 0.482 |
+| Team-mates only | 0.641 | 0.593-0.689 | 0.521 | 0.592 |
+| Rows with >= 3 matches (29 players) | 0.641 | 0.535-0.742 | 0.477 | 0.536 |
+| Raw z-scores, role and team removed | 0.595 | 0.556-0.635 | 0.429 | 0.457 |
+| Team kept in | 0.718 | 0.680-0.756 | 0.456 | 0.500 |
+| Physical only | 0.662 | 0.622-0.702 | 0.488 | 0.524 |
+| Movement only | 0.554 | 0.514-0.600 | 0.449 | 0.467 |
+| Passing only | 0.570 | 0.528-0.614 | 0.463 | 0.476 |
+
+All permutation p < 0.001 after rounding to three decimals. True row in the top 10: 29% vs 13% by chance.
+Reading: the signal is real but modest. What travels across roles is mostly physical; movement is largely set by the role. Part of the apparent similarity is the team (0.72 vs 0.63). The subset rows are exploratory.
+
+**Validity.** All 15 metrics rebuilt from the 20 matches agree with the season aggregate (Spearman 0.82-0.97).
+
+**Between-match noise.** Player CV 19.9% for HSR and 39.2% for sprint (46 player-rows), against 16.2% and 30.8% in Gregson et al. 2010. Same order, slightly larger; definitions and tracking systems differ.
+
+**Reliability at the median 4-5 matches (share of variance that is signal).** Highest: m/min TIP 0.81, m/min OTIP 0.81, passes attempted 0.79. Lowest: cross-receiver runs 0.32, wide runs 0.53, pass distance 0.56, HSR OTIP 0.57. Cross-receiver and wide runs also have a poor split-half (0.28, 0.08; only 16 player-rows).
+
+**Similarity.** 173 rows with >= 5 matches; `reports/phase2_similarity.csv` gives P(B in top 10 of A). With 26-41 players per role, chance is already 0.25-0.40: read probabilities against it. Wrong for "most similar player" claims; right for ruling players out.
+
+**Archetypes: none published.** 2 of 20 (role, k) solutions passed the first rule narrowly; both fail after correcting for 20 attempts (p = 0.019 and 0.041 vs 0.0025). Profiles inside a role look like a continuum at this sample size.
+
+**Assumptions.** Between-match variance from 20 matches holds for the season; metrics fitted separately (correlated noise ignored); one signal SD per metric in role-SD units.
+
+## Next: Phase 3
+a. literature (start from Llana et al. 2022, arXiv 2204.02313: value of off-ball high-intensity runs via a possession-value model; Fernandez & Bornn 2018; Analytics Cup 2026 finalists) and what is different here; b. physical cost of runs; c. pitch control; d. ghost defender; e. unserved value; f. cost/value map.
+Gate: ghost beats constant velocity on unseen matches; placebo compatible with zero.
