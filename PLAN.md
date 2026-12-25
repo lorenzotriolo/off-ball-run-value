@@ -3,11 +3,19 @@
 Success criteria are fixed here before modelling. Changes are logged at the bottom with a reason.
 
 ## Phase 1: data layer
-- **Method.** Tracking to Parquet once, streamed match by match; metres; attack left to right; smoothed speed and acceleration; event-frame join.
-- **Smoothing choice.** Compare candidate filters on held-out quantities (implausible speeds > 12 m/s, agreement with event `speed_avg`), not on the gate correlation itself.
-- **Gate a.** Median event-to-tracking distance at `frame_start` < 1 m.
-- **Gate b.** Reconstructed m/min vs season aggregate, players >= 270 min: Spearman >= 0.8, with bias.
-- **Caution.** Only 43 outfield players qualify, so Spearman carries a wide interval; report it. The aggregate covers the whole season and matches > 60 min, so apply the same 60-minute filter and weight aggregate rows by minutes.
+Fixed on 2026-12-25 after inspecting raw noise and orientation, before computing either gate.
+
+- **Frame of reference.** Metres, origin at centre, home team attacks left to right in both periods. `attack_sign` (+1 home, -1 away) turns any row to its own team's attacking direction.
+- **Segments.** Kinematics are computed inside unbroken runs of frames per player and period. A step faster than 12 m/s is a tracking jump and breaks the segment. Nothing is interpolated across gaps.
+- **Smoothing.** Savitzky-Golay on x and y. Agreement with event `speed_avg` cannot rank filters (raw speed already matches it within 0.5%), so the window is chosen on synthetic runs with known speed and acceleration, using noise measured on detected positions. *Rule:* among windows with peak-speed bias below 1%, take the lowest acceleration RMSE. The gate correlation is not used.
+- **Sanity check of the filter on real runs.** Mean run speed vs `speed_avg`: median ratio within 1%.
+- **Gate a.** Median event-to-tracking distance at `frame_start` < 1 m. Also per match: p95, share above 1 m, and distance at lags of +/-5 frames (the minimum must be at lag 0). Less circular check: ball-to-player distance at the start of a possession.
+- **Gate b.** m/min vs season aggregate, Spearman >= 0.8.
+  - Players: outfield, >= 270 min in the 20 matches; only their appearances > 60 min, as in the aggregate.
+  - *Primary estimate:* distance / time over observed frames. Expected bias is positive, because missing frames are mostly dead ball.
+  - *Sensitivity:* straight-line distance across gaps / minutes played; TIP and OTIP versions.
+  - Aggregate rows of a player are combined with weights `count_match` x minutes.
+  - Intervals: bootstrap over players and over matches. Bias in m/min and %.
 
 ## Phase 2: season profiles
 - **H2.** Physical and movement profiles carry player signal beyond role and team.
@@ -40,3 +48,7 @@ Pressing coordination; small GNN receiver model (only if it beats logistic regre
 - Phase 0: outfield sample is 253 players (43 with >= 270 min), not 271 (48).
 - Phase 0: event coordinates are already in metres and must not be rescaled before joining to tracking.
 - Phase 0: gate 1a is weak evidence. In 10 of 20 matches events and tracking are identical by construction (median distance exactly 0 m). It tests orientation and synchronisation, not positional accuracy. Proposed addition: report p95 and the share above 1 m per match.
+- Phase 1, smoothing test: the first synthetic profile (mono-exponential rise and decay) failed every window. It jumped to a deceleration of 6-11 m/s2 or more in one instant, which no player does, and counted rounding noise twice. Replaced by a smooth burst with peak acceleration 3 or 6 m/s2. The selection rule (peak-speed bias < 1%, then lowest acceleration RMSE) is unchanged.
+- Phase 1, smoothing candidates: no quadratic filter met the 1% rule (best: 1.7% loss at 5 frames, a property of local quadratics at a speed peak). Cubic filters were added to the candidates instead of loosening the threshold.
+- Phase 1, gate b: HSR and sprint (diagnostics, not the gate) were first divided by observed minutes, which inflated the bias to +30% and +45%. The aggregate divides by minutes played; now ours does too.
+- Phase 1: frames above 10 m/s or 8 m/s2 are flagged `implausible`, not removed. Added after seeing smoothed speeds of 12-14 m/s; limits come from the league's best season PSV-99 (9.1 m/s). The gates do not use the flag.
