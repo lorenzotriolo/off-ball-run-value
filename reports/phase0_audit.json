@@ -1,0 +1,261 @@
+[
+ {
+  "name": "physical shape",
+  "claim": [
+   406,
+   65
+  ],
+  "observed": [
+   406,
+   65
+  ],
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "physical players",
+  "claim": 268,
+  "observed": 268,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "players with several rows",
+  "claim": 104,
+  "observed": 104,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "row key is player x team x position",
+  "claim": [
+   0,
+   0,
+   0
+  ],
+  "observed": [
+   0,
+   0,
+   0
+  ],
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "median count_match",
+  "claim": 5,
+  "observed": 5.0,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "per-match means, performances > 60 min",
+  "claim": "60 < minutes < ~105",
+  "observed": [
+   60.35,
+   104.58
+  ],
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "tip/otip minutes are the right denominator",
+  "claim": "ratio = 1",
+  "observed": 0.00034268532054393397,
+  "status": "CONFIRMED",
+  "note": "max relative error of distance / phase minutes / m_per_min"
+ },
+ {
+  "name": "hi = hsr + sprint",
+  "claim": "exact",
+  "observed": 0.010000000000104592,
+  "status": "CONFIRMED",
+  "note": "max residual, 2-decimal rounding"
+ },
+ {
+  "name": "psv99_top5 == psv99 iff count_match <= 5",
+  "claim": true,
+  "observed": true,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "timetohsr_top3 missing",
+  "claim": 147,
+  "observed": 147,
+  "status": "CONFIRMED",
+  "note": "missing share 0.86 at <=3 matches vs 0.00 above"
+ },
+ {
+  "name": "timetohsr_top3: lower is better",
+  "claim": "negative corr with psv99",
+  "observed": -0.42,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "timetosprint_top3 missing",
+  "claim": 217,
+  "observed": 217,
+  "status": "CONFIRMED",
+  "note": "missing share 0.98 at <=3 matches vs 0.22 above"
+ },
+ {
+  "name": "timetosprint_top3: lower is better",
+  "claim": "negative corr with psv99",
+  "observed": -0.53,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "keys shared by the three CSVs",
+  "claim": 385,
+  "observed": 385,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "count_match == performance_count",
+  "claim": "~0.40",
+  "observed": 0.397,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "dynamic event columns",
+  "claim": 322,
+  "observed": 322,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "dynamic event rows",
+  "claim": "~94000",
+  "observed": 94361,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "off-ball runs",
+  "claim": 9898,
+  "observed": 9898,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "runs not served",
+  "claim": "0.65",
+  "observed": 0.652,
+  "status": "CONFIRMED",
+  "note": "0.65 = not TARGETED; not RECEIVED is 0.725 (722 targeted passes did not arrive)"
+ },
+ {
+  "name": "EPV only on player_possession",
+  "claim": true,
+  "observed": {
+   "off_ball_run": {
+    "xthreat": 9898,
+    "xpass_completion": 9898,
+    "possession_epv_total": 0
+   },
+   "on_ball_engagement": {
+    "xthreat": 0,
+    "xpass_completion": 0,
+    "possession_epv_total": 0
+   },
+   "passing_option": {
+    "xthreat": 48306,
+    "xpass_completion": 48306,
+    "possession_epv_total": 0
+   },
+   "player_possession": {
+    "xthreat": 0,
+    "xpass_completion": 0,
+    "possession_epv_total": 17918
+   }
+  },
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "matches in repo",
+  "claim": 20,
+  "observed": 20,
+  "status": "CONFIRMED",
+  "note": "README text still says 10"
+ },
+ {
+  "name": "Auckland matches",
+  "claim": 7,
+  "observed": 7,
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "pitch length range (m)",
+  "claim": [
+   104,
+   106
+  ],
+  "observed": [
+   104,
+   106
+  ],
+  "status": "CONFIRMED",
+  "note": ""
+ },
+ {
+  "name": "outfield players / median apps / >=270 min",
+  "claim": [
+   271,
+   2,
+   48
+  ],
+  "observed": [
+   253,
+   2.0,
+   43
+  ],
+  "status": "DIFFERS",
+  "note": "the brief's numbers include 18 goalkeepers: all players = [271, 2.0, 48]"
+ },
+ {
+  "name": "frames without players",
+  "claim": "0.26 (one match)",
+  "observed": [
+   0.196,
+   0.265,
+   0.457
+  ],
+  "status": "CONFIRMED",
+  "note": "min/median/max over matches; within official periods: [0.19, 0.257, 0.342]"
+ },
+ {
+  "name": "detected share of positions",
+  "claim": "0.59 (one match)",
+  "observed": [
+   0.491,
+   0.562,
+   0.658
+  ],
+  "status": "CONFIRMED",
+  "note": "min/median/max over matches"
+ },
+ {
+  "name": "event x/y must be rescaled to the pitch",
+  "claim": "rescale needed",
+  "observed": {
+   "raw": 0.0,
+   "scaled": 0.2104085433199924
+  },
+  "status": "DIFFERS",
+  "note": "median metres vs tracking on 104/106 m pitches; coordinates are already in metres"
+ },
+ {
+  "name": "extra: events with tracking at frame_start",
+  "claim": "n/a",
+  "observed": 0.999,
+  "status": "CONFIRMED",
+  "note": ""
+ }
+]
