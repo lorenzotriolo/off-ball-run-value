@@ -106,7 +106,7 @@ Better in 20/20 matches at every horizon; same conclusion with extrapolated rows
 | P2 same window, other player | -0.052 (-0.099 to 0.001) | -0.019 (-0.052 to 0.013) |
 | P3 same player 4 s before | **-0.039 (-0.071 to -0.003)** | -0.023 (-0.052 to 0.007) |
 
-P3 fails the rule fixed in PLAN.md. Diagnosis: small, not explained by one match alone in a clear way, and P2 + P3 pooled are also negative in the confirmation half. A bias of about -0.02 to -0.05 cannot be excluded.
+P3 fails the rule fixed in PLAN.md. Diagnosis: small and fragile (dropping any one of three matches makes P3 contain 0), but P2 + P3 pooled stay negative in the confirmation half. A bias of about -0.02 to -0.05 cannot be excluded.
 
 ## Next: decision needed
 Proposal: keep the estimator, compute real runs, and report the effect as *excess over the placebos*. The claim needs (1) the difference real minus pooled P2 + P3 above 0, match bootstrap, and (2) an effect larger than 0.07, the worst placebo bound of P3. Label it as decided after a failed placebo. Fix this in PLAN.md before running `scripts/phase3b_effects.py runs`.
