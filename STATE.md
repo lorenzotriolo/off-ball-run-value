@@ -61,14 +61,14 @@ Caveat: the season aggregate contains these same matches, so the comparison is n
 | Movement only | 0.554 | 0.514-0.600 | 0.449 | 0.467 |
 | Passing only | 0.570 | 0.528-0.614 | 0.463 | 0.476 |
 
-All permutation p < 0.001 after rounding to three decimals. True row in the top 10: 29% vs 13% by chance.
+All permutation p <= 0.0005 (2,000 permutations). True row in the top 10: 29% vs 13% by chance.
 Reading: the signal is real but modest. What travels across roles is mostly physical; movement is largely set by the role. Part of the apparent similarity is the team (0.72 vs 0.63). The subset rows are exploratory.
 
 **Validity.** All 15 metrics rebuilt from the 20 matches agree with the season aggregate (Spearman 0.82-0.97).
 
 **Between-match noise.** Player CV 19.9% for HSR and 39.2% for sprint (46 player-rows), against 16.2% and 30.8% in Gregson et al. 2010. Same order, slightly larger; definitions and tracking systems differ.
 
-**Reliability at the median 4-5 matches (share of variance that is signal).** Highest: m/min TIP 0.81, m/min OTIP 0.81, passes attempted 0.79. Lowest: cross-receiver runs 0.32, wide runs 0.53, pass distance 0.56, HSR OTIP 0.57. Cross-receiver and wide runs also have a poor split-half (0.28, 0.08; only 16 player-rows).
+**Reliability at the median 4-5 matches (share of variance that is signal).** Highest: m/min TIP 0.81, m/min OTIP 0.81, passes attempted 0.79. Lowest: cross-receiver runs 0.32, wide runs 0.54, pass distance 0.56, HSR OTIP 0.57. Cross-receiver and wide runs also have a poor split-half (0.28, 0.08; only 16 player-rows).
 
 **Similarity.** 173 rows with >= 5 matches; `reports/phase2_similarity.csv` gives P(B in top 10 of A). With 26-41 players per role, chance is already 0.25-0.40: read probabilities against it. Wrong for "most similar player" claims; right for ruling players out.
 
