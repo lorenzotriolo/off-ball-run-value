@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from offball.kinematics import add_kinematics, add_segments
+from offball.kinematics import add_kinematics, add_segments, causal_velocity
 
 FPS = 10
 
@@ -51,3 +51,14 @@ def test_gap_and_jump_break_segments_and_short_segments_are_nan():
 def test_duplicate_frames_are_rejected():
     with pytest.raises(AssertionError):
         add_segments(track([0, 1], [0, 1], [3, 3]), FPS, 12.0)
+
+
+def test_causal_velocity_is_exact_and_blind_to_the_future():
+    t = np.arange(30) / FPS
+    x = 2 * t + 0.5 * 1.5 * t**2
+    d = causal_velocity(add_segments(track(x, -x), FPS, 12.0), FPS, 7, 2)
+    np.testing.assert_allclose(d.cvx[6:], (2 + 1.5 * t)[6:], atol=1e-9)
+    assert d.cvx[:6].isna().all()
+    changed = np.where(np.arange(30) > 15, x + 0.3, x)  # future altered after frame 15
+    e = causal_velocity(add_segments(track(changed, -x), FPS, 12.0), FPS, 7, 2)
+    np.testing.assert_allclose(e.cvx[6:16], d.cvx[6:16])

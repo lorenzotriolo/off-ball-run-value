@@ -52,16 +52,40 @@ Fixed on 2026-12-26 after the literature search, before fitting anything.
 **Reliability.** Discrimination per metric at the median number of matches, plus split-half correlation in the 20 matches.
 
 ## Phase 3: value of movement
-- **H3a (pitch control).** Time-to-intercept control predicts pass outcome better than distance alone. *Baseline:* logistic regression on distance. *Success:* lower leave-match-out log loss, interval of the difference excludes 0. Compare with xPass as a benchmark.
-- **H3b (ghost defender).** A model trained on no-run windows predicts defender displacement at 1-2 s better than constant velocity. *Success:* lower leave-match-out error (m), interval of the difference excludes 0. Also report a constant-position and a damped-velocity baseline.
-- **H3c (unserved value).** Unserved runs are associated with a positive change in danger-weighted control for team-mates, relative to the ghost. *Success:* interval excludes 0 AND placebo runs on random windows give an effect compatible with 0. A null is a publishable result.
-- **Primary definition of unserved:** not targeted. Sensitivity: not received.
-- **Main threats, to be handled before estimating:**
-  1. *Selection of runs.* A run is logged only if the runner was a likely passing option. "No-run windows" can therefore contain unlogged fast movement: define them from tracking speed as well as from the event file.
-  2. *Extrapolated defenders.* Extrapolated positions come from a model, so a "reaction" there may be an artefact. Headline estimate needs a detected-defender version (rule 6).
-  3. *Ghost gap is not causal.* The gap also contains anything that differs between windows with and without runs (transition, ball zone, score). Match or adjust on these.
-  4. *EPV surface.* EPV is SkillCorner's and exists only for ball possessions; the danger surface inherits that support.
-  5. *Few clusters.* 20 matches, 7 with Auckland: match bootstrap plus a sensitivity without Auckland.
+Part A (a-d: literature, cost, pitch control, ghost) fixed on 2026-12-26 before fitting. Part B (e, f: value, placebo, map) starts only if the ghost gate passes.
+
+**a. What exists and what is different here**
+- Llana et al. 2022 (arXiv 2204.02313): EPV gain across high-intensity runs, on and off the ball. No counterfactual for the defenders.
+- Teranishi et al. 2022 (arXiv 2206.01899): compares an attacker's real movement with a predicted one to value chances created for team-mates.
+- Esposito et al. 2026 (Chasing Shadows, OpenAlex W7250509431): detects decoy runs with thresholds and values the space left by one engaged defender. Its counterfactual is the median velocity of the defensive line plus a decaying personal residual; it names trajectory prediction models as future work.
+- Le et al. 2017 (Data-driven ghosting): imitation learning of whole defences, on private data.
+- Analytics Cup 2026 finalist Z. Cochran: decision making and route optimisation of off-ball runs, on this open data.
+- *Difference in one sentence:* we value every logged run, served or not, against a defender forecast that is tested on unseen matches and on placebo runs, and we put its physical cost next to it, on public data.
+- Fernandez & Bornn 2018 and Spearman's pass-probability papers were not readable through our sources; they are credited for the ideas, not checked line by line.
+
+**b. Physical cost.** Per logged run. *Onset* = frame of minimum runner speed in the 2 s before the logged start (the log starts only above 15 km/h). From onset to run end: metres, metres >= 20 km/h, metres >= 25 km/h, peak speed, peak acceleration, duration. Implausible frames excluded from peaks. Means by type with match-bootstrap intervals; also on runs detected in >= 80% of frames.
+
+**c. Pitch control (H3a).** Arrival time of player i at point s: t_i = r + |s - (p_i + v_i r)| / v_max. Ball arrival T = distance / ball speed. Control = A / (A + D) with A, D = sum over the team of exp(-beta * t_i), optionally with t_i replaced by max(t_i, T).
+- Point s: targeted player moved forward by his velocity for T. Uses only information at the pass, for completed and failed passes alike (reception coordinates exist only for completed ones). The target of a failed pass is SkillCorner's inference.
+- r, v_max, beta, ball speed and the max option: grid search on training matches only, leave-match-out.
+- *Baseline:* logistic regression on distance. *Success:* lower log loss, 95% interval of the difference (match bootstrap) below 0. *Benchmark:* xPass, on the passes where it exists. Offside passes excluded.
+
+**d. Ghost defender (H3b)**
+- Unit: outfield defender at time t0 (one per second, attackers in possession), displacement after 1, 2 and 3 s. 3 s is exploratory.
+- *No-run window:* no logged run by the attack AND no off-ball attacker at >= 15 km/h between t0 and t0 + h.
+- *Inputs at t0 only:* defender position and velocity, role, ball position and velocity, median velocity of the other defenders, team shape, nearest attackers' and defenders' positions. **Attacker velocities are left out on purpose:** they would tell the ghost that a run is starting.
+- Velocities use the last 0.7 s only. The smoothed `vx, vy` columns look 0.3 s ahead and must not enter a forecast.
+- *Primary rows:* defender detected at t0 and at t0 + h. Extrapolated positions are SkillCorner's model, not observations. *Sensitivity:* all rows.
+- *Model:* gradient boosting on the residual over constant velocity, fixed settings, no tuning. Ridge as a simpler check.
+- *Baselines:* constant velocity (gate); constant position; damped velocity; line velocity with decaying residual (Esposito et al., but using the line velocity at t0, because its real future is unknown to a forecast).
+- **Gate:** mean Euclidean error at 1 s and 2 s, leave-match-out, lower than constant velocity, 95% interval of the difference below 0. The best baseline is reported next to it.
+- *Transfer check, decisive for part B:* the ghost is trained without runs and used with runs. In held-out windows with a logged run, compare error and mean bias for defenders > 25 m from every runner.
+
+**e. Unserved value (H3c).** Unserved runs are associated with a positive change in danger-weighted control for team-mates, relative to the ghost. *Success:* interval excludes 0 AND placebo runs give an effect compatible with 0. A null is a publishable result.
+- Primary definition of unserved: not targeted. Sensitivity: not received.
+- Threats: runs are pre-selected as passing options; extrapolated defenders; the ghost gap is an association, not a causal effect; the danger surface inherits EPV's support; only 20 matches, 7 with Auckland.
+
+**f. Map** of cost and value by run type, role and phase.
 
 ## Phase 4: portfolio
 README, `METHODS.md`, 2-page report, app with 2D run animations, minimal tests, one command to regenerate everything from a clean clone.
@@ -85,3 +109,6 @@ Pressing coordination; small GNN receiver model (only if it beats logistic regre
 - Phase 2, data: two season rows whose only match failed SkillCorner's quality check are dropped (383 rows remain); the match count behind event metrics is `performance_included_count`.
 - Phase 2, gate: added a second permutation that swaps identities only among rows with a similar number of matches, because shrinkage makes rows with few matches look alike. Added after the first pass; the conclusion did not change.
 - Phase 2, archetypes: the pre-set rule ignored that 20 (role, k) pairs are tried. The two solutions that passed narrowly were re-tested with 1,000 null simulations against 0.05/20. Neither survives, so none is published.
+- Phase 3b, onset: "minimum speed in the previous 2 s" sat almost always at the 2 s limit (median 1.9 s). Replaced by walking back only while speed keeps falling (0.3 m/s tolerance, same 2 s limit). Changed before the ghost was fitted. High-intensity metres and peak speed barely depend on it; duration and total metres do.
+- Phase 3c, grid: the first grid put reaction time, maximum speed and ball speed at its edge, so it was widened once (still chosen on training matches only). beta stays at its upper edge (6), worth 0.001 in log loss.
+- Phase 3d, result that constrains part B: in windows with a logged run, defenders > 25 m from every runner also drop 0.25 m more than the ghost expects at 2 s (0.72 m within 10 m). The raw ghost gap therefore mixes the run with a general shift: windows without runs are calmer by selection. Part B must not use the raw gap alone. The design of the correction is to be fixed here before any value is computed.

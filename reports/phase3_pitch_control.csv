@@ -1,0 +1,12 @@
+model,subset,n,log_loss,diff_vs_distance,lo,hi,matches_better
+base rate,all,15928,0.4385,0.0212,0.0171,0.0254,1
+distance,all,15928,0.4173,0.0,0.0,0.0,0
+control,all,15928,0.3133,-0.104,-0.1127,-0.0954,20
+control + distance,all,15928,0.3111,-0.1062,-0.1145,-0.0983,20
+distance,80% of players detected,3577,0.4309,0.0,0.0,0.0,0
+control,80% of players detected,3577,0.3363,-0.0946,-0.1083,-0.082,20
+base rate,xPass available,15060,0.4102,0.0237,0.0199,0.0277,1
+distance,xPass available,15060,0.3866,0.0,0.0,0.0,0
+control,xPass available,15060,0.2894,-0.0971,-0.1057,-0.0884,20
+control + distance,xPass available,15060,0.2867,-0.0999,-0.108,-0.0916,20
+xPass (SkillCorner),xPass available,15060,0.2555,-0.1311,-0.1378,-0.1239,20

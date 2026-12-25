@@ -1,7 +1,7 @@
 """Velocity and acceleration from 10 fps positions, computed inside unbroken segments."""
 import numpy as np
 import pandas as pd
-from scipy.signal import savgol_filter
+from scipy.signal import savgol_coeffs, savgol_filter
 
 KEY = ["player_id", "period", "frame"]
 
@@ -45,3 +45,21 @@ def add_kinematics(d: pd.DataFrame, fps: int, window: int, polyorder: int) -> pd
 def add_implausible(d: pd.DataFrame, max_speed_ms: float, max_acc_ms2: float) -> pd.DataFrame:
     """Flag frames beyond human limits (tracking artefacts). Values are kept: users must filter on the flag."""
     return d.assign(implausible=(d.speed > max_speed_ms) | (d.acc.abs() > max_acc_ms2))
+
+
+def causal_velocity(d: pd.DataFrame, fps: int, window: int, polyorder: int) -> pd.DataFrame:
+    """Add cvx, cvy: velocity at the last point of a polynomial fitted to the past `window` frames only.
+
+    Use these, not vx and vy, as inputs of any forecast. `d` must be sorted by player, period, frame.
+    """
+    c = savgol_coeffs(window, polyorder, deriv=1, delta=1 / fps, pos=window - 1, use="dot")
+    seg = d.segment.to_numpy()
+    full = np.zeros(len(d), bool)
+    full[window - 1:] = seg[window - 1:] == seg[: len(d) - window + 1]
+    out = {}
+    for axis in "xy":
+        p = d[axis].to_numpy(float)
+        v = np.full(len(d), np.nan)
+        v[window - 1:] = np.convolve(p, c[::-1], mode="valid")
+        out["cv" + axis] = np.where(full, v, np.nan)
+    return d.assign(**out)

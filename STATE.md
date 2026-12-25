@@ -1,6 +1,6 @@
 # State
 
-**Current phase:** 2 complete, gate passed (2026-12-26). Waiting for go-ahead on Phase 3.
+**Current phase:** 3A complete (cost, pitch control, ghost), gate passed (2026-12-26). Waiting for go-ahead on Phase 3B (value, placebo, map).
 
 ## Phase 0 gate
 `scripts/audit_phase0.py`: 26 facts confirmed, 2 differ (explained, corrected value asserted), 0 failed.
@@ -76,6 +76,26 @@ Reading: the signal is real but modest. What travels across roles is mostly phys
 
 **Assumptions.** Between-match variance from 20 matches holds for the season; metrics fitted separately (correlated noise ignored); one signal SD per metric in role-SD units.
 
-## Next: Phase 3
-a. literature (start from Llana et al. 2022, arXiv 2204.02313: value of off-ball high-intensity runs via a possession-value model; Fernandez & Bornn 2018; Analytics Cup 2026 finalists) and what is different here; b. physical cost of runs; c. pitch control; d. ghost defender; e. unserved value; f. cost/value map.
-Gate: ghost beats constant velocity on unseen matches; placebo compatible with zero.
+## Phase 3A
+**Literature.** Closest work: Esposito et al. 2026 (Chasing Shadows), which values selected decoy runs with a line-velocity counterfactual and names trajectory prediction as future work. Full positioning in PLAN.md, Phase 3a.
+
+**Physical cost** (9,888 of 9,898 runs; `reports/phase3_run_cost.csv`). Metres >= 20 km/h per run: overlap 17.0 (95% CI 15.6-18.6), behind 11.9, underlap 11.4, cross receiver 11.0, ahead of the ball 6.9, support 6.4, pulling wide 4.3, half-space 2.1, dropping off 2.0, coming short 1.6. Detected-only values are close (support -13%, others within 10%). The share of high-intensity run metres spent on runs that were not targeted is in `reports/phase3_unserved_hi_share.csv`. Onset is capped at 2 s before the logged start (45% of runs reach the cap), so duration and total metres are partly conventional.
+
+**Pitch control, H3a confirmed.** Leave-match-out log loss on 15,928 passes: distance 0.417, control 0.313, difference -0.104 (-0.113 to -0.095), better in 20/20 matches; same on well-detected frames (-0.095). SkillCorner xPass is better still (0.256 vs 0.290 on common passes, from the first grid). Parameters: reaction 0.3 s, max speed 5 m/s, beta 6, ball 18 m/s. The target of a failed pass is SkillCorner's inference, which could favour control.
+
+**Ghost defender, gate passed.** Mean error on unseen matches, no-run windows, detected defenders:
+
+| Horizon | Constant velocity | Best simple baseline | Ridge | Ghost | Ghost vs CV (95% CI) |
+|---|---|---|---|---|---|
+| 1 s | 0.70 m | 0.68 | 0.62 | **0.57** | -0.13 (-0.135 to -0.123) |
+| 2 s | 2.29 m | 2.10 | 1.88 | **1.75** | -0.55 (-0.57 to -0.52) |
+| 3 s (exploratory) | 4.30 m | 3.64 | 3.24 | **3.03** | -1.27 (-1.33 to -1.21) |
+
+Better in 20/20 matches at every horizon; same conclusion with extrapolated rows. The line-velocity baseline is an adaptation of Esposito et al., not their exact method.
+
+**Transfer to windows with runs: a warning.** Real minus predicted displacement towards own goal, at 2 s: no run 0.00 m; logged run and defender > 25 m away 0.25 (0.19-0.31); 10-25 m 0.41; < 10 m 0.72 (0.63-0.80). About a third of the gap near the runner is a general shift, not a reaction to that run. Likely cause: no-run windows are calmer by selection.
+
+## Next: Phase 3B
+1. Fix the correction for the general shift in PLAN.md. Proposal: same-window control (gap near the runner minus gap far from him), plus a second ghost trained on defenders with no runner nearby, so that fast phases enter the training data.
+2. Danger surface from EPV; value of unserved runs; placebo; cost/value map.
+Gate: placebo compatible with zero.
