@@ -72,3 +72,21 @@ ridge_alpha = 10.0
 hgb = { max_iter = 200, learning_rate = 0.08, max_leaf_nodes = 31, min_samples_leaf = 100, l2_regularization = 1.0 }
 seed = 32
 n_bootstrap = 4000
+
+[run_value]
+horizon_frames = 20
+near_m = 10.0
+train_far_m = 15.0
+placebo_far_m = 25.0
+pre_trend_frames = 40
+n_draws = 10
+residual_bins = 10
+grid_m = 2.0
+danger_bandwidth_m = 4.0
+reaction_s = 0.3
+max_speed_ms = 5.0
+beta = 6.0
+ball_speed_ms = 18.0
+match_neighbours = 10
+seed = 33
+n_bootstrap = 4000

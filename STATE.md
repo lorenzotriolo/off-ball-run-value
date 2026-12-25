@@ -1,6 +1,6 @@
 # State
 
-**Current phase:** 3A complete (cost, pitch control, ghost), gate passed (2026-12-26). Waiting for go-ahead on Phase 3B (value, placebo, map).
+**Current phase:** 3B stopped at the placebo gate (2026-12-26): one of three placebos misses zero. The value of real runs has NOT been computed. Waiting for a decision.
 
 ## Phase 0 gate
 `scripts/audit_phase0.py`: 26 facts confirmed, 2 differ (explained, corrected value asserted), 0 failed.
@@ -95,7 +95,18 @@ Better in 20/20 matches at every horizon; same conclusion with extrapolated rows
 
 **Transfer to windows with runs: a warning.** Real minus predicted displacement towards own goal, at 2 s: no run 0.00 m; logged run and defender > 25 m away 0.25 (0.19-0.31); 10-25 m 0.41; < 10 m 0.72 (0.63-0.80). About a third of the gap near the runner is a general shift, not a reaction to that run. Likely cause: no-run windows are calmer by selection.
 
-## Next: Phase 3B
-1. Fix the correction for the general shift in PLAN.md. Proposal: same-window control (gap near the runner minus gap far from him), plus a second ghost trained on defenders with no runner nearby, so that fast phases enter the training data.
-2. Danger surface from EPV; value of unserved runs; placebo; cost/value map.
-Gate: placebo compatible with zero.
+## Phase 3B: stopped at the placebo gate
+**Second ghost** (trained on defenders > 15 m from any runner, with flags for a run elsewhere): mean error 1.74 m at 2 s on unseen matches; mean bias in windows with a logged run 0.004 m.
+
+**Placebo effects** (percentage points of danger-weighted space; version B, `reports/phase3b_placebo.csv`). Expected: 0.
+
+| Placebo | Confirmation half (10 matches) | All 20 matches |
+|---|---|---|
+| P1 random window (gate in the brief) | 0.011 (-0.008 to 0.034) | 0.003 (-0.014 to 0.019) |
+| P2 same window, other player | -0.052 (-0.099 to 0.001) | -0.019 (-0.052 to 0.013) |
+| P3 same player 4 s before | **-0.039 (-0.071 to -0.003)** | -0.023 (-0.052 to 0.007) |
+
+P3 fails the rule fixed in PLAN.md. Diagnosis: small, not explained by one match alone in a clear way, and P2 + P3 pooled are also negative in the confirmation half. A bias of about -0.02 to -0.05 cannot be excluded.
+
+## Next: decision needed
+Proposal: keep the estimator, compute real runs, and report the effect as *excess over the placebos*. The claim needs (1) the difference real minus pooled P2 + P3 above 0, match bootstrap, and (2) an effect larger than 0.07, the worst placebo bound of P3. Label it as decided after a failed placebo. Fix this in PLAN.md before running `scripts/phase3b_effects.py runs`.

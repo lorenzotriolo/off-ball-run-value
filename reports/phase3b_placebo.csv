@@ -1,0 +1,28 @@
+half,kind,measure,n,mean,lo,hi,matches_positive,matches
+dev,P1 random window,effect_A,3515,-0.0207,-0.0478,-0.00051,3,10
+dev,P1 random window,effect_B,3515,-0.00391,-0.03331,0.01755,7,10
+dev,P1 random window,gap_x,3515,0.06924,-0.00446,0.12965,7,10
+dev,"P2 same window, other player",effect_A,600,0.00566,-0.01823,0.03035,4,10
+dev,"P2 same window, other player",effect_B,600,0.00662,-0.03703,0.04221,5,10
+dev,"P2 same window, other player",gap_x,600,0.04827,-0.08293,0.17767,7,10
+dev,P3 same player 4 s before,effect_A,772,-0.01666,-0.05515,0.01874,4,10
+dev,P3 same player 4 s before,effect_B,772,-0.00917,-0.05465,0.03208,5,10
+dev,P3 same player 4 s before,gap_x,772,0.03653,-0.0791,0.18466,6,10
+confirm,P1 random window,effect_A,3326,-0.00804,-0.02911,0.01675,5,10
+confirm,P1 random window,effect_B,3326,0.011,-0.00782,0.03384,5,10
+confirm,P1 random window,gap_x,3326,-0.01241,-0.11775,0.10444,5,10
+confirm,"P2 same window, other player",effect_A,453,-0.05886,-0.10583,-0.01397,2,10
+confirm,"P2 same window, other player",effect_B,453,-0.05226,-0.09872,0.0006,3,10
+confirm,"P2 same window, other player",gap_x,453,-0.01769,-0.14281,0.13936,6,10
+confirm,P3 same player 4 s before,effect_A,635,-0.04815,-0.0807,-0.01299,4,10
+confirm,P3 same player 4 s before,effect_B,635,-0.039,-0.07141,-0.00321,3,10
+confirm,P3 same player 4 s before,gap_x,635,-0.1278,-0.32361,0.07884,3,10
+all,P1 random window,effect_A,6841,-0.01454,-0.03171,0.00158,8,20
+all,P1 random window,effect_B,6841,0.00334,-0.01429,0.019,12,20
+all,P1 random window,gap_x,6841,0.02954,-0.03822,0.09803,12,20
+all,"P2 same window, other player",effect_A,1053,-0.02209,-0.05064,0.00406,6,20
+all,"P2 same window, other player",effect_B,1053,-0.01871,-0.05223,0.01339,8,20
+all,"P2 same window, other player",gap_x,1053,0.0199,-0.07162,0.12207,13,20
+all,P3 same player 4 s before,effect_A,1407,-0.03087,-0.05752,-0.00491,8,20
+all,P3 same player 4 s before,effect_B,1407,-0.02263,-0.05162,0.00657,8,20
+all,P3 same player 4 s before,gap_x,1407,-0.03763,-0.16253,0.08419,9,20

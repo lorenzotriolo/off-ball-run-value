@@ -1,0 +1,8 @@
+{
+ "version": "B",
+ "contains_zero": {
+  "P1 random window": true,
+  "P2 same window, other player": true,
+  "P3 same player 4 s before": false
+ }
+}
