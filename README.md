@@ -41,7 +41,7 @@ You need [uv](https://docs.astral.sh/uv/), Git with [Git LFS](https://git-lfs.co
 uv run python scripts/run_all.py
 ```
 
-This downloads the data (1.8 GB, fixed commit, checksums verified) and rebuilds every table, figure and the app. The run takes @@TIME@@ on a laptop with an i5-1235U. Use `--list` to see the steps and `--from "phase3b_value"` to restart from one. Tests: `uv run pytest`.
+This downloads the data (1.8 GB, fixed commit, checksums verified) and rebuilds every table, figure and the app. It takes about 50 minutes on a laptop with an i5-1235U, 10 of them for the download. Use `--list` to see the steps and `--from "phase3b_value"` to restart from one. Tests: `uv run pytest`.
 
 | Path | Content |
 |---|---|

@@ -19,7 +19,7 @@ Clarifications: 65% "unserved" means not targeted (not received: 72.5%). The sin
 - Highest empty-frame share: 2011166 (46%) and 2017461 (43%); part of it falls outside official periods.
 
 ## Decisions
-- Data pinned to opendata commit `4340d274`; `data/` is git-ignored; download via `scripts/download_data.sh` (LFS checksums verified).
+- Data pinned to opendata commit `4340d274`; `data/` is git-ignored; download via `scripts/download_data.py` (LFS checksums verified).
 - Speed and acceleration thresholds: SkillCorner Physical glossary, male values.
 - Open: the glossary describes physical v3 and v4, which count accelerations differently. The version behind the CSV is not stated, so acceleration counts must not be compared with ours until checked.
 
@@ -128,5 +128,20 @@ The interval contains 0 in every sensitivity on not-targeted runs (t0 one second
 
 **Limits.** Only defenders within 10 m and only 2 s after the logged start; reactions before the start are inside the ghost's inputs; swapped defenders have no velocity; offside ignored; runs are pre-selected as passing options.
 
-## Next: Phase 4
-Lead with the solid results: cost (59% of high-intensity run metres are on runs not targeted), pitch control, ghost, and the placebo story that ends in "no measurable average gain". `scripts/phase3b_figure.py` needs matplotlib, which is not yet a project dependency.
+## Phase 4: portfolio (2026-12-26)
+
+**Gate passed.** The gate comes from the brief: from a clean clone, one command regenerates figures and tables. A fresh clone with a new download ran `scripts/run_all.py` to the end. All 25 tables (4,750 numbers), 5 JSON files, 4 figures and `app/index.html` are identical to the committed ones (`scripts/compare_reports.py`, byte comparison for the rest, line endings ignored). 14 tests pass in both copies. The PDF differs only in its bytes, not in the HTML it is printed from.
+
+Time: 48 minutes plus the app step, 10 of them for the download. The log says 160 because the laptop slept during the app step.
+
+Delivered: `README.md`, `METHODS.md`, `report/report.pdf` (2 pages), `app/index.html` (20 animated runs). The app is a static page, not Streamlit: it opens without a server.
+
+**Weak points**
+- Same machine and same operating system. Not tried on Linux or macOS.
+- The PDF needs a Chromium browser; without one the step warns and keeps the HTML.
+- Clips show single runs, whose values are mostly noise. "Largest" clips are chosen for being extreme; the "typical" ones are there for balance.
+- The repository has no licence for its own code. The data licence is in `LICENSE-DATA.txt`.
+
+## Next: extensions (to be chosen)
+1. Cause of the P3 placebo bias. It limits the main result, so it comes first.
+2. From the brief: coordinated pressing; receiver model with a small GNN, only if it beats logistic regression; body orientation on 2 matches.
