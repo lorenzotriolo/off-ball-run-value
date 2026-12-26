@@ -32,6 +32,7 @@ seed = 20241123
 
 [profiles]
 min_match_minutes = 60
+app_min_matches = 5           # season profiles shown in the app
 min_validity_spearman = 0.6
 seed = 20242025
 chains = 4
@@ -99,3 +100,10 @@ redraw_seeds = [52, 53]
 
 [positive_control]
 distances_m = [1, 2, 3, 5]
+
+[sprints]
+min_frames = 7                # 0.7 s above 25 km/h
+min_seen = 0.8
+accel_min_frames = 8          # gives counts close to the season file; used only for match-to-match variation
+seed = 61
+n_bootstrap = 4000

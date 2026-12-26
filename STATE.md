@@ -182,7 +182,31 @@ Delivered: `README.md`, `METHODS.md`, `report/report.pdf` (2 pages), `app/index.
 
 **Clean clone checked again (2026-12-26).** All steps from `audit_phase0` to Phase 5a ran in one go from the raw data (55 min, data already downloaded). The clone was then updated and the Phase 5b, figure, app and paper steps were run there. All 30 tables (5,108 numbers), 5 JSON files, figures, animation, app and paper are identical.
 
-**Proposal, Phase 5c.** Weights that count only what a pass would add: max(0, w(s) - w(ball)). It must pass the positive control and the placebos before it is applied to any real run, with a plan committed first. It would be a second measure chosen after a null result, and must be labelled so.
+## Phase 5c: weights that count only what a pass would add (2026-12-26)
+
+**Gate failed, so real runs were not valued.** A second measure, tried after the first gave a null. `reports/phase5c_gate.csv`.
+
+| | G1: danger above the ball's | G2: penalty area only |
+|---|---|---|
+| Nearest defender 2 m away from goal | 0.0164 (0.0129 to 0.0203), needed 0.0186 | 0.0137 (0.0095 to 0.0185), needed 0.0226 |
+| P1 | -0.0054 (-0.0086 to -0.0022) | -0.0012 (-0.0071 to 0.0038) |
+| P2 | -0.0118 (-0.0190 to -0.0040) | -0.0119 (-0.0188 to -0.0055) |
+| P3 | -0.0070 (-0.0130 to -0.0014) | -0.0007 (-0.0088 to 0.0061) |
+
+- The sign is now right in both: flat weights were the cause found in Phase 5b.
+- Precision: by the usual square-root rule G1 would need about 26 matches and G2 about 55 for a 2 m displacement. More matches do not remove the placebo bias.
+- The scripts print standard errors only. The effects of real runs under G1 and G2 were never read.
+
+## Phase 6: when, where and for what players sprint (2026-12-26)
+
+Starting point: Allen et al. 2025, 2026 and 2026b (runs in behind). `reports/phase6_*.csv`; 4,592 sprints, 69 km.
+- *Whose ball:* 50% of sprint metres come with the opponents in possession (49 to 52). Own team on the ball: centre forwards 65%, centre backs 14%.
+- *When:* transitions are 4% of possession time and 27% of sprint metres (21 to 33).
+- *What for:* 54% of own-possession sprint metres are in logged runs, 21% with the ball. Of the logged ones 49% are not targeted (45 to 54).
+- *Runs in behind:* 18.7 per team and match, 11.9 m above 20 km/h, 45% targeted, 24% received.
+- *H6, passed:* the nearest opponent goes above 20 km/h in 73% of sprints, control 8%.
+- *Context only:* winners sprint 159 m more than losers per 90 observed minutes (17 to 286, 18 matches).
+- *App:* three pages (sprints, players, single runs). Profiles: 210 rows with at least 5 matches, 10 metrics, percentile with a 95% range. `skillcornerviz` was checked and not used: static figures in SkillCorner's own style.
 
 ## Next: extensions (to be chosen)
 1. From the brief: coordinated pressing; receiver model with a small GNN, only if it beats logistic regression; body orientation on 2 matches.

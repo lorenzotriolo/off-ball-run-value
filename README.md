@@ -85,7 +85,7 @@ The third row surprised us. We had written down beforehand that a defender pulle
 
 The rule we had fixed for this case is plain: **the null result is uninformative about space opened by pulling defenders out of position**, the classic decoy. What the measure does react to is the whole nearby defence shifting towards the runner. If the bias described below cancels, an average shift of more than about half a metre is unlikely.
 
-This is a fault of the measure, not of the forecast or the data. A measure that counts only space closer to goal than the ball is the obvious next step, and it will have to pass this test before it is used on real runs.
+This is a fault of the measure, not of the forecast or the data. So we tried two sharper ones: space more dangerous than where the ball is, and space in the penalty area only. Both now score a displaced defender as a gain, which confirms the diagnosis. Neither passed the full gate. The first reached 0.016 where 0.019 was needed, and its placebos were off zero; the second was less precise still. We had agreed to stop in that case, so **we never looked at what they say about real runs**.
 
 ### Cost against value
 
@@ -111,6 +111,26 @@ Three placebos repeat the whole computation where no run can have had an effect.
 **Then we looked for the cause.** Five explanations were written down with a pass mark before testing: the positions on the pitch, the fact that the team keeps the ball, the moment, the player, and the noise in the ghost. None passed. One did pass at first; we drew its random controls again under a rule fixed beforehand, and it failed. Controls in the same positions reproduce about 40% of the bias. The rest is unexplained.
 
 **What this means.** The bias is not constant, so cancelling it is less safe than we hoped. If the bias during a run lies anywhere between zero and the value above, the estimate for all usable runs stays between -0.030 and +0.005: no gain. If it is stronger than that, it could hide one.
+
+## Sprint more, win more?
+
+Tom Allen and colleagues found that sprint distance goes with league position in the Premier League, moderately ([r = 0.32](https://doi.org/10.1177/17479541251371004)), while in a later study its link with points was small and [running in possession went with fewer points](https://doi.org/10.5114/biolsport.2026.159531). Allen's advice to coaches is to ask when, where and for what they want players to sprint. Season totals cannot answer. We opened up 4,592 sprints.
+
+- **Whose ball?** 50% of sprint metres come while the opponents have it. With their own team on the ball, centre forwards cover 65% of their sprint metres, centre backs 14%.
+- **When?** Transitions fill 4% of possession time and 27% of sprint metres (21 to 33%).
+- **What for?** 49% of the sprint metres in logged runs get no pass.
+- **In behind?** Teams that make more of these runs tend to earn more points, [also after accounting for squad value](https://doi.org/10.1080/24748668.2026.2769732). Here a pass is aimed at 45% of them and 24% receive it, at 11.9 m above 20 km/h each.
+- **"If my opponent runs, I run"?** In 73% of sprints the nearest opponent also goes above 20 km/h. Next to a team-mate who is not running it happens in 8% of cases. We cannot tell who follows whom.
+
+Twenty matches cannot say whether sprinting wins, and we do not claim it.
+
+## The app
+
+[`app/index.html`](app/index.html) is one file that works offline: download it and open it.
+
+- **Sprints:** the section above, with maps by position.
+- **Players:** physical profiles of 210 player seasons as pizza, radar or ranges, one against another, plus every metric for the whole position. Each percentile has a 95% range, because an average over a few matches is uncertain. There is no ranking.
+- **Single runs:** 20 animated runs, with the forecast defenders.
 
 ## Other things we tested
 
@@ -150,7 +170,7 @@ You need [uv](https://docs.astral.sh/uv/), Git with [Git LFS](https://git-lfs.co
 uv run python scripts/run_all.py
 ```
 
-This downloads the data (1.8 GB, fixed commit, checksums verified) and rebuilds every table and figure, the paper and the app. It takes about an hour on a laptop with an i5-1235U. `--list` shows the steps, `--from phase3b_value` restarts from one, and `uv run pytest` runs the tests, including one that compares the numbers on this page with the tables.
+This downloads the data (1.8 GB, fixed commit, checksums verified) and rebuilds every table and figure, the paper and the app. It takes a little over an hour on a laptop with an i5-1235U. `--list` shows the steps, `--from phase3b_value` restarts from one, and `uv run pytest` runs the tests, including one that compares the numbers on this page with the tables.
 
 Rebuilding from a clean clone on the same machine gave identical tables. Other systems have not been tried. If `uv` reports a certificate error, add `--native-tls` after `uv`. The PDF needs [Tectonic](https://tectonic-typesetting.github.io) on the PATH or in `tools/tectonic/`; without it the run writes the LaTeX source and says that the PDF was not rebuilt.
 
@@ -160,7 +180,7 @@ Rebuilding from a clean clone on the same machine gave identical tables. Other s
 | [`METHODS.md`](METHODS.md) | every formula, derived step by step |
 | [`PLAN.md`](PLAN.md) | hypotheses and pass marks, written before each model, and every later change |
 | [`STATE.md`](STATE.md) | detailed results and open points |
-| [`app/index.html`](app/index.html) | 20 animated runs; download it and open it in a browser |
+| [`app/index.html`](app/index.html) | the app: sprints, player profiles, single runs |
 | `src/offball/` | kinematics, possession, pitch control, ghost, run value, player model |
 | `scripts/` | one script per step |
 | `reports/` | every number, as CSV or JSON |

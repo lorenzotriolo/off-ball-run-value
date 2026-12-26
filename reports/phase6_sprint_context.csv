@@ -1,0 +1,103 @@
+sample,breakdown,group,share,lo,hi
+all,"own team in possession, by role",Central Defender,0.1395,0.1135,0.1652
+all,"own team in possession, by role",Full Back,0.4626,0.4158,0.5058
+all,"own team in possession, by role",Midfield,0.3381,0.2817,0.387
+all,"own team in possession, by role",Wide Attacker,0.6305,0.5938,0.6663
+all,"own team in possession, by role",Center Forward,0.6455,0.5917,0.6925
+all,possession,nobody,0.0389,0.0296,0.0485
+all,possession,opponents,0.5045,0.4909,0.5189
+all,possession,own team,0.4566,0.4415,0.4709
+all,"third, own team",final third,0.4528,0.4243,0.4833
+all,"third, own team",middle third,0.4779,0.4495,0.5052
+all,"third, own team",own third,0.0693,0.0608,0.0773
+all,"third, opponents",final third,0.1573,0.1408,0.1749
+all,"third, opponents",middle third,0.4764,0.4488,0.5045
+all,"third, opponents",own third,0.3662,0.3426,0.3908
+all,"phase, own team",build_up,0.035,0.0282,0.0416
+all,"phase, own team",chaotic,0.0458,0.0368,0.0542
+all,"phase, own team",create,0.3204,0.286,0.353
+all,"phase, own team",direct,0.0581,0.0402,0.0798
+all,"phase, own team",finish,0.219,0.189,0.2512
+all,"phase, own team",no phase,0.0016,0.0007,0.0026
+all,"phase, own team",quick_break,0.0309,0.0226,0.0402
+all,"phase, own team",set_play,0.0218,0.0151,0.0292
+all,"phase, own team",transition,0.2674,0.2073,0.3283
+all,"phase, opponents",build_up,0.1171,0.1013,0.1351
+all,"phase, opponents",chaotic,0.0661,0.053,0.0792
+all,"phase, opponents",create,0.3077,0.2799,0.3347
+all,"phase, opponents",direct,0.0439,0.0275,0.0647
+all,"phase, opponents",finish,0.1645,0.1414,0.1888
+all,"phase, opponents",no phase,0.0008,0.0001,0.0021
+all,"phase, opponents",quick_break,0.0283,0.02,0.0376
+all,"phase, opponents",set_play,0.0215,0.0153,0.0277
+all,"phase, opponents",transition,0.25,0.1929,0.3125
+all,"purpose, own team",logged run,0.538,0.5058,0.5668
+all,"purpose, own team","other, own team in possession",0.2547,0.2254,0.287
+all,"purpose, own team",with the ball,0.2073,0.1885,0.2266
+all,run type,behind,0.216,0.1922,0.2404
+all,run type,coming_short,0.0018,0.0005,0.0033
+all,run type,cross_receiver,0.1752,0.1438,0.2094
+all,run type,dropping_off,0.0062,0.0029,0.0097
+all,run type,overlap,0.119,0.0934,0.1466
+all,run type,pulling_half_space,0.0004,0.0,0.0014
+all,run type,pulling_wide,0.0181,0.0098,0.0283
+all,run type,run_ahead_of_the_ball,0.2591,0.231,0.2846
+all,run type,support,0.1446,0.1194,0.1684
+all,run type,underlap,0.0596,0.0414,0.0796
+all,served,not targeted,0.4916,0.4498,0.535
+all,served,targeted,0.5084,0.465,0.5502
+seen by the camera,"own team in possession, by role",Central Defender,0.1281,0.1027,0.1544
+seen by the camera,"own team in possession, by role",Full Back,0.459,0.4117,0.5054
+seen by the camera,"own team in possession, by role",Midfield,0.3366,0.286,0.3817
+seen by the camera,"own team in possession, by role",Wide Attacker,0.6358,0.5959,0.6747
+seen by the camera,"own team in possession, by role",Center Forward,0.6369,0.5826,0.6879
+seen by the camera,possession,nobody,0.0352,0.0252,0.0464
+seen by the camera,possession,opponents,0.5082,0.4925,0.5239
+seen by the camera,possession,own team,0.4566,0.4417,0.4713
+seen by the camera,"third, own team",final third,0.47,0.4405,0.5008
+seen by the camera,"third, own team",middle third,0.4641,0.4352,0.4917
+seen by the camera,"third, own team",own third,0.0659,0.0563,0.0751
+seen by the camera,"third, opponents",final third,0.1531,0.1351,0.1716
+seen by the camera,"third, opponents",middle third,0.4575,0.4299,0.4876
+seen by the camera,"third, opponents",own third,0.3893,0.3652,0.4144
+seen by the camera,"phase, own team",build_up,0.0325,0.0258,0.0393
+seen by the camera,"phase, own team",chaotic,0.0469,0.0363,0.057
+seen by the camera,"phase, own team",create,0.3243,0.2889,0.3587
+seen by the camera,"phase, own team",direct,0.0597,0.0392,0.0842
+seen by the camera,"phase, own team",finish,0.2197,0.1891,0.253
+seen by the camera,"phase, own team",no phase,0.0015,0.0006,0.0026
+seen by the camera,"phase, own team",quick_break,0.0346,0.0248,0.0458
+seen by the camera,"phase, own team",set_play,0.0207,0.0129,0.0294
+seen by the camera,"phase, own team",transition,0.2601,0.1982,0.3245
+seen by the camera,"phase, opponents",build_up,0.1123,0.0956,0.1305
+seen by the camera,"phase, opponents",chaotic,0.0637,0.0511,0.0755
+seen by the camera,"phase, opponents",create,0.3155,0.2885,0.3419
+seen by the camera,"phase, opponents",direct,0.0463,0.0288,0.0693
+seen by the camera,"phase, opponents",finish,0.1659,0.1401,0.1925
+seen by the camera,"phase, opponents",no phase,0.0002,0.0,0.0004
+seen by the camera,"phase, opponents",quick_break,0.0305,0.0201,0.0422
+seen by the camera,"phase, opponents",set_play,0.0238,0.0167,0.0309
+seen by the camera,"phase, opponents",transition,0.2418,0.1843,0.3039
+seen by the camera,"purpose, own team",logged run,0.5539,0.5266,0.578
+seen by the camera,"purpose, own team","other, own team in possession",0.224,0.1998,0.2511
+seen by the camera,"purpose, own team",with the ball,0.2221,0.203,0.2404
+seen by the camera,run type,behind,0.2259,0.1983,0.2528
+seen by the camera,run type,coming_short,0.0013,0.0002,0.0025
+seen by the camera,run type,cross_receiver,0.1743,0.1405,0.2101
+seen by the camera,run type,dropping_off,0.007,0.0032,0.0109
+seen by the camera,run type,overlap,0.1245,0.0968,0.1565
+seen by the camera,run type,pulling_half_space,0.0005,0.0,0.0016
+seen by the camera,run type,pulling_wide,0.016,0.0078,0.0262
+seen by the camera,run type,run_ahead_of_the_ball,0.2671,0.2388,0.2951
+seen by the camera,run type,support,0.1226,0.0997,0.1453
+seen by the camera,run type,underlap,0.0608,0.041,0.0832
+seen by the camera,served,not targeted,0.4728,0.4297,0.5169
+seen by the camera,served,targeted,0.5272,0.4831,0.5703
+all,"phase, time",build_up,0.1602,0.1449,0.1757
+all,"phase, time",chaotic,0.0956,0.0847,0.1074
+all,"phase, time",create,0.3931,0.3726,0.4161
+all,"phase, time",direct,0.0363,0.0315,0.0409
+all,"phase, time",finish,0.2239,0.2043,0.2416
+all,"phase, time",quick_break,0.016,0.0129,0.0195
+all,"phase, time",set_play,0.0393,0.0326,0.0465
+all,"phase, time",transition,0.0357,0.0285,0.0428

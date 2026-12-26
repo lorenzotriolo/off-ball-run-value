@@ -1,0 +1,6 @@
+sample,sprints,nearest,control,difference,lo,hi,nearest_m,control_m
+all,4245,0.7282,0.0841,0.6441,0.6265,0.6615,4.6355,5.4146
+seen by the camera,1474,0.7347,0.1282,0.6065,0.5748,0.6327,4.2385,5.6004
+own team in possession,1902,0.7934,0.112,0.6814,0.6563,0.7035,4.1877,6.0532
+opponents in possession,2171,0.6831,0.0631,0.62,0.5987,0.6434,4.9937,4.8538
+nearest opponent within 5 m,2337,0.8074,0.086,0.7214,0.7045,0.7385,2.9628,5.3735

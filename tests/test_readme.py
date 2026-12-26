@@ -68,3 +68,23 @@ def test_positive_control():
     assert f"{own:.0%} of them lie in the attacking team's own half" in TEXT
     t = pd.read_csv(REPORTS / "phase3_unserved_hi_share.csv", index_col=0).loc["targeted"]
     assert f"those are {t.share_of_runs:.0%} of the runs" in TEXT and f"{t.hi_metres_if_yes:.1f} m against {t.hi_metres_if_not:.1f} m" in TEXT
+
+
+def test_second_measure():
+    g = read("phase5c_gate", weights="G1", test="pulled out", metres=2.0).iloc[0]
+    assert f"reached {g.value:.3f} where {g.needed:.3f} was needed" in TEXT and not g.ok
+
+
+def test_sprints():
+    c = read("phase6_sprint_context", sample="all").set_index(["breakdown", "group"])
+    share = c.share
+    t = c.loc[("phase, own team", "transition")]
+    assert f"{share['possession', 'opponents']:.0%} of sprint metres come while the opponents have it" in TEXT
+    assert f"centre forwards cover {share['own team in possession, by role', 'Center Forward']:.0%}" in TEXT
+    assert f"centre backs {share['own team in possession, by role', 'Central Defender']:.0%}" in TEXT
+    assert f"{share['phase, time', 'transition']:.0%} of possession time and {t.share:.0%} of sprint metres ({100 * t.lo:.0f} to {t.hi:.0%})" in TEXT
+    assert f"{share['served', 'not targeted']:.0%} of the sprint metres in logged runs get no pass" in TEXT
+    b = read("phase6_run_types", type="behind").iloc[0]
+    assert f"aimed at {b.targeted:.0%} of them and {b.received:.0%} receive it" in TEXT
+    m = read("phase6_mirror", sample="all").iloc[0]
+    assert f"In {m.nearest:.0%} of sprints" in TEXT and f"happens in {m.control:.0%} of cases" in TEXT

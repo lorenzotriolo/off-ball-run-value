@@ -1,0 +1,51 @@
+role,metric,cv,df,mean
+Center Forward,total,0.0438,23,125.5274
+Center Forward,tip,0.0824,23,140.2032
+Center Forward,otip,0.0586,23,152.16
+Center Forward,hsr,0.2313,23,552.8946
+Center Forward,sprint,0.472,23,179.8422
+Center Forward,hi_tip,0.3661,23,0.0231
+Center Forward,hi_otip,0.5167,23,0.0192
+Center Forward,accel,0.4422,23,7.3909
+Center Forward,decel,0.2831,23,15.7485
+Center Forward,psv99,0.0582,23,28.3512
+Central Defender,total,0.0353,43,113.7552
+Central Defender,tip,0.0524,43,124.4885
+Central Defender,otip,0.0459,43,138.7676
+Central Defender,hsr,0.2216,43,322.9317
+Central Defender,sprint,0.5897,43,100.7611
+Central Defender,hi_tip,0.4284,43,0.0059
+Central Defender,hi_otip,0.3289,43,0.0208
+Central Defender,accel,0.4778,43,4.9752
+Central Defender,decel,0.334,43,9.2955
+Central Defender,psv99,0.0589,43,27.3418
+Full Back,total,0.0434,34,122.7773
+Full Back,tip,0.0637,34,136.794
+Full Back,otip,0.0536,34,146.6403
+Full Back,hsr,0.2046,34,545.8541
+Full Back,sprint,0.425,34,208.0589
+Full Back,hi_tip,0.38,34,0.0207
+Full Back,hi_otip,0.3344,34,0.0276
+Full Back,accel,0.3291,34,6.9222
+Full Back,decel,0.2883,34,16.0821
+Full Back,psv99,0.04,34,29.094
+Midfield,total,0.0387,40,137.8066
+Midfield,tip,0.0534,40,153.6286
+Midfield,otip,0.0482,40,172.1658
+Midfield,hsr,0.2237,40,533.98
+Midfield,sprint,0.3965,40,115.3905
+Midfield,hi_tip,0.3233,40,0.0127
+Midfield,hi_otip,0.362,40,0.0283
+Midfield,accel,0.3974,40,4.9037
+Midfield,decel,0.2385,40,13.6198
+Midfield,psv99,0.0402,40,27.3821
+Wide Attacker,total,0.0358,25,131.6131
+Wide Attacker,tip,0.0527,25,147.3089
+Wide Attacker,otip,0.0593,25,158.4112
+Wide Attacker,hsr,0.1621,25,675.5328
+Wide Attacker,sprint,0.3632,25,231.7241
+Wide Attacker,hi_tip,0.3018,25,0.0272
+Wide Attacker,hi_otip,0.3972,25,0.0233
+Wide Attacker,accel,0.3715,25,8.0962
+Wide Attacker,decel,0.2556,25,18.3384
+Wide Attacker,psv99,0.0445,25,29.1695

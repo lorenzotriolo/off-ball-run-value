@@ -127,6 +127,16 @@ The ghost arm does not change, so the forecast noise cancels exactly. The standa
 
 We had predicted a positive sign in the third row. It is negative because $w(s)$ is flat: 29% of the weight lies in the attacking team's own half, 38% between the halfway line and 36 m, 33% in the last 16 m. $w$ is the value of having the ball at $s$, and even harmless possession has some value. The space given near goal is outweighed by the space taken in midfield. By the rule fixed in `PLAN.md`, the null result is therefore uninformative about defenders pulled out of position. In the secondary design even 5 m of following by one defender (0.025) stays below what is detectable.
 
-## 9. Intervals
+### Weights that count only what a pass would add
+
+Two replacements for $w$ were tried, in this order: $u_1(s)=\max(0,\,w(s)-w(b))$ with $b$ the ball, and $u_2(s)=w(s)$ inside the penalty area and 0 elsewhere. Both are divided by $\sum_s w(s)$, a constant. Both give a displaced defender the right sign. Neither passes: $u_1$ reaches 0.0164 where 0.0186 is needed and all its placebos are negative; $u_2$ reaches 0.0137 of 0.0226 and fails P2. By the rule in `PLAN.md`, real runs were not valued with them.
+
+## 9. Sprints and physical profiles
+
+A sprint is at least 7 consecutive frames above 25 km/h. Shares are ratios of sprint metres, with matches resampled. For the opponent test, let $q$ be the opponent nearest to the sprinter at the start and $q'$ the one nearest to a random team-mate who stays below 15 km/h. We compare how often each exceeds 20 km/h until one second after the sprint.
+
+The percentile of a player is their rank among players of the same position with at least 5 matches. Its range is the rank of $\bar x \pm 1.96\,cv\,\mu/\sqrt n$, where $\mu$ is the mean of the position, $n$ the number of matches and $cv$ the match-to-match variation in our 20 matches (`reports/phase6_match_noise.csv`). It treats the rest of the group as known, so it is a little narrow.
+
+## 10. Intervals
 
 Rows from one match are not independent, so we resample matches. Draw 20 matches with replacement, recompute the statistic, repeat 4,000 times and take the 2.5% and 97.5% quantiles. Differences between models or groups use the same draws on both sides. With 20 matches these intervals are approximate, and probably a little narrow.
