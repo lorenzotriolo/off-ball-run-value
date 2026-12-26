@@ -1,28 +1,28 @@
 half,kind,measure,n,mean,lo,hi,matches_positive,matches
-dev,P1 random window,effect_A,3515,-0.0207,-0.0478,-0.00051,3,10
-dev,P1 random window,effect_B,3515,-0.00391,-0.03331,0.01755,7,10
-dev,P1 random window,gap_x,3515,0.06924,-0.00446,0.12965,7,10
-dev,"P2 same window, other player",effect_A,600,0.00566,-0.01823,0.03035,4,10
-dev,"P2 same window, other player",effect_B,600,0.00662,-0.03703,0.04221,5,10
-dev,"P2 same window, other player",gap_x,600,0.04827,-0.08293,0.17767,7,10
-dev,P3 same player 4 s before,effect_A,772,-0.01666,-0.05515,0.01874,4,10
-dev,P3 same player 4 s before,effect_B,772,-0.00917,-0.05465,0.03208,5,10
-dev,P3 same player 4 s before,gap_x,772,0.03653,-0.0791,0.18466,6,10
-confirm,P1 random window,effect_A,3326,-0.00804,-0.02911,0.01675,5,10
-confirm,P1 random window,effect_B,3326,0.011,-0.00782,0.03384,5,10
-confirm,P1 random window,gap_x,3326,-0.01241,-0.11775,0.10444,5,10
-confirm,"P2 same window, other player",effect_A,453,-0.05886,-0.10583,-0.01397,2,10
-confirm,"P2 same window, other player",effect_B,453,-0.05226,-0.09872,0.0006,3,10
-confirm,"P2 same window, other player",gap_x,453,-0.01769,-0.14281,0.13936,6,10
-confirm,P3 same player 4 s before,effect_A,635,-0.04815,-0.0807,-0.01299,4,10
-confirm,P3 same player 4 s before,effect_B,635,-0.039,-0.07141,-0.00321,3,10
-confirm,P3 same player 4 s before,gap_x,635,-0.1278,-0.32361,0.07884,3,10
-all,P1 random window,effect_A,6841,-0.01454,-0.03171,0.00158,8,20
-all,P1 random window,effect_B,6841,0.00334,-0.01429,0.019,12,20
-all,P1 random window,gap_x,6841,0.02954,-0.03822,0.09803,12,20
-all,"P2 same window, other player",effect_A,1053,-0.02209,-0.05064,0.00406,6,20
-all,"P2 same window, other player",effect_B,1053,-0.01871,-0.05223,0.01339,8,20
-all,"P2 same window, other player",gap_x,1053,0.0199,-0.07162,0.12207,13,20
-all,P3 same player 4 s before,effect_A,1407,-0.03087,-0.05752,-0.00491,8,20
-all,P3 same player 4 s before,effect_B,1407,-0.02263,-0.05162,0.00657,8,20
-all,P3 same player 4 s before,gap_x,1407,-0.03763,-0.16253,0.08419,9,20
+dev,P1 random window,effect_A,3538,-0.00467,-0.02337,0.01301,3,10
+dev,P1 random window,effect_B,3538,0.01504,-0.00574,0.03712,5,10
+dev,P1 random window,gap_x,3538,0.06504,-0.04081,0.15202,8,10
+dev,"P2 same window, other player",effect_A,688,-0.03259,-0.05424,-0.00366,2,10
+dev,"P2 same window, other player",effect_B,688,-0.01468,-0.03753,0.01347,5,10
+dev,"P2 same window, other player",gap_x,688,0.09023,-0.01631,0.21472,6,10
+dev,P3 same player 4 s before,effect_A,907,-0.0374,-0.0757,-0.00316,3,10
+dev,P3 same player 4 s before,effect_B,907,-0.02553,-0.07208,0.01392,4,10
+dev,P3 same player 4 s before,gap_x,907,-0.02766,-0.09895,0.05652,3,10
+confirm,P1 random window,effect_A,3348,-0.0172,-0.03896,0.00646,4,10
+confirm,P1 random window,effect_B,3348,0.00028,-0.01625,0.02074,3,10
+confirm,P1 random window,gap_x,3348,-0.01507,-0.10489,0.07524,5,10
+confirm,"P2 same window, other player",effect_A,515,0.00056,-0.03126,0.03855,4,10
+confirm,"P2 same window, other player",effect_B,515,0.00742,-0.0366,0.05163,6,10
+confirm,"P2 same window, other player",gap_x,515,0.1383,0.01955,0.28524,8,10
+confirm,P3 same player 4 s before,effect_A,738,-0.05808,-0.09646,-0.0203,2,10
+confirm,P3 same player 4 s before,effect_B,738,-0.04635,-0.07611,-0.01711,3,10
+confirm,P3 same player 4 s before,gap_x,738,-0.15049,-0.34999,0.06257,3,10
+all,P1 random window,effect_A,6886,-0.01076,-0.02537,0.00373,7,20
+all,P1 random window,effect_B,6886,0.00786,-0.00632,0.02321,8,20
+all,P1 random window,gap_x,6886,0.02609,-0.04472,0.09269,13,20
+all,"P2 same window, other player",effect_A,1203,-0.0184,-0.03787,0.00579,6,20
+all,"P2 same window, other player",effect_B,1203,-0.00522,-0.02775,0.0205,11,20
+all,"P2 same window, other player",gap_x,1203,0.11081,0.02623,0.20169,14,20
+all,P3 same player 4 s before,effect_A,1645,-0.04668,-0.07339,-0.02111,5,20
+all,P3 same player 4 s before,effect_B,1645,-0.03487,-0.06305,-0.00851,7,20
+all,P3 same player 4 s before,gap_x,1645,-0.08276,-0.19041,0.01873,6,20

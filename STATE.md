@@ -87,26 +87,28 @@ Reading: the signal is real but modest. What travels across roles is mostly phys
 
 | Horizon | Constant velocity | Best simple baseline | Ridge | Ghost | Ghost vs CV (95% CI) |
 |---|---|---|---|---|---|
-| 1 s | 0.70 m | 0.68 | 0.62 | **0.57** | -0.13 (-0.135 to -0.123) |
-| 2 s | 2.29 m | 2.10 | 1.88 | **1.75** | -0.55 (-0.57 to -0.52) |
-| 3 s (exploratory) | 4.30 m | 3.64 | 3.24 | **3.03** | -1.27 (-1.33 to -1.21) |
+| 1 s | 0.72 m | 0.70 | 0.63 | **0.58** | -0.14 (-0.142 to -0.131) |
+| 2 s | 2.35 m | 2.15 | 1.93 | **1.78** | -0.57 (-0.59 to -0.55) |
+| 3 s (exploratory) | 4.41 m | 3.72 | 3.32 | **3.09** | -1.32 (-1.37 to -1.26) |
 
 Better in 20/20 matches at every horizon; same conclusion with extrapolated rows. The line-velocity baseline is an adaptation of Esposito et al., not their exact method.
 
-**Transfer to windows with runs: a warning.** Real minus predicted displacement towards own goal, at 2 s: no run 0.00 m; logged run and defender > 25 m away 0.25 (0.19-0.31); 10-25 m 0.41; < 10 m 0.72 (0.63-0.80). About a third of the gap near the runner is a general shift, not a reaction to that run. Likely cause: no-run windows are calmer by selection.
+**Transfer to windows with runs: a warning.** Real minus predicted displacement towards own goal, at 2 s: no run 0.00 m; logged run and defender > 25 m away 0.29 (0.23-0.36); 10-25 m 0.51; < 10 m 1.08 (1.00-1.15). Over a quarter of the gap near the runner is a general shift.
+
+**Corrected on 2026-12-26.** The possession label inside the tracking file contradicts the runner's team in about 15% of logged runs, so attackers and defenders were swapped there. Possession now comes from phases, runs and possession events (`offball.events.possession`), with an assertion. All ghost and placebo results here are recomputed. Phase 1 TIP/OTIP rates still use the tracking label: the choice moves mean rates by about 1% (Spearman between the two 0.97).
 
 ## Phase 3B: stopped at the placebo gate
-**Second ghost** (trained on defenders > 15 m from any runner, with flags for a run elsewhere): mean error 1.74 m at 2 s on unseen matches; mean bias in windows with a logged run 0.004 m.
+**Second ghost** (trained on defenders > 15 m from any runner, with flags for a run elsewhere): mean error 1.78 m at 2 s on unseen matches; mean bias in windows with a logged run 0.008 m.
 
 **Placebo effects** (percentage points of danger-weighted space; version B, `reports/phase3b_placebo.csv`). Expected: 0.
 
 | Placebo | Confirmation half (10 matches) | All 20 matches |
 |---|---|---|
-| P1 random window (gate in the brief) | 0.011 (-0.008 to 0.034) | 0.003 (-0.014 to 0.019) |
-| P2 same window, other player | -0.052 (-0.099 to 0.001) | -0.019 (-0.052 to 0.013) |
-| P3 same player 4 s before | **-0.039 (-0.071 to -0.003)** | -0.023 (-0.052 to 0.007) |
+| P1 random window (gate in the brief) | 0.000 (-0.016 to 0.021) | 0.008 (-0.006 to 0.023) |
+| P2 same window, other player | 0.007 (-0.037 to 0.052) | -0.005 (-0.028 to 0.021) |
+| P3 same player 4 s before | **-0.046 (-0.076 to -0.017)** | **-0.035 (-0.063 to -0.009)** |
 
-P3 fails the rule fixed in PLAN.md. Diagnosis: small and fragile (dropping any one of three matches makes P3 contain 0), but P2 + P3 pooled stay negative in the confirmation half. A bias of about -0.02 to -0.05 cannot be excluded.
+P3 fails the rule fixed in PLAN.md. It also fails after correcting for three placebos (-0.082 to -0.012), without any single match, and with all near defenders detected. This is a real, small bias before runs start. Its cause is not known. The value of real runs has NOT been computed.
 
 ## Next: decision needed
-Proposal: keep the estimator, compute real runs, and report the effect as *excess over the placebos*. The claim needs (1) the difference real minus pooled P2 + P3 above 0, match bootstrap, and (2) an effect larger than 0.07, the worst placebo bound of P3. Label it as decided after a failed placebo. Fix this in PLAN.md before running `scripts/phase3b_effects.py runs`.
+Proposal: keep the estimator and measure each run against its own past: effect of the run minus the P3 effect of the same player 4 s earlier. Claim only if the interval of that difference is above 0. Label it as decided after a failed placebo. Limit: P3 exists for about 1 run in 6. Fix it in PLAN.md before running `scripts/phase3b_effects.py runs`.

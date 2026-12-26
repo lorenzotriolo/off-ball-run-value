@@ -3,13 +3,15 @@ import numpy as np
 import pandas as pd
 
 from offball.boot import match_mean
+from offball.events import possession
 from offball.paths import CONFIG, PROCESSED, REPORTS, match_ids
 
 R = CONFIG["run_value"]
 d = pd.read_parquet(PROCESSED / "effects_placebo.parquet").dropna(subset=["effect_B"]).reset_index(drop=True)
 d["confirm"] = ~d.match_id.isin(sorted(match_ids())[:10])
-poss = {m: pd.read_parquet(PROCESSED / f"frames/{m}.parquet", columns=["frame", "possession_group"]).set_index("frame").possession_group for m in match_ids()}
-d["same_team_4s"] = [poss[m].get(t + R["pre_trend_frames"]) == poss[m].get(t) for m, t in zip(d.match_id, d.t0.astype(int))]
+players = pd.read_parquet(PROCESSED / "players.parquet").query("is_home").groupby("match_id").team_id.first()
+poss = {m: possession(m, int(d.t0[d.match_id == m].max()) + R["pre_trend_frames"] + 1, players[m])[0] for m in match_ids()}
+d["same_team_4s"] = [poss[m][t + R["pre_trend_frames"]] == poss[m][t] for m, t in zip(d.match_id, d.t0.astype(int))]
 p1, p2, p3 = (d[d.kind.str.startswith(k)] for k in ("P1", "P2", "P3"))
 cuts = {"P1 all": p1, "P1, same team has the ball 4 s later": p1[p1.same_team_4s], "P1, it does not": p1[~p1.same_team_4s],
         "P3 all": p3, "P3 confirm half": p3[p3.confirm], "P3 ball kept at t1": p3[p3.kept_ball.astype(bool)],

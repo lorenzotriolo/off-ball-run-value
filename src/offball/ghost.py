@@ -7,7 +7,7 @@ and attacker velocities are excluded so that the ghost cannot know that a run is
 import numpy as np
 import pandas as pd
 
-from offball.events import load_events
+from offball.events import load_events, possession
 from offball.kinematics import causal_velocity
 from offball.paths import CONFIG, PROCESSED
 
@@ -44,13 +44,13 @@ class MatchState:
         self.keeper = np.array([role[i] == "Goalkeeper" for i in self.ids])
         self.role = np.array([self._role_code(role[i]) for i in self.ids])
         self.period = np.zeros(n, int)
-        self.poss, self.carrier = np.zeros(n, int), np.full(n, -1)
+        home = players.loc[players.is_home, "team_id"].iloc[0]
+        self.poss, carrier_id = possession(match_id, n, home)
+        known = np.isin(carrier_id, self.ids)
+        self.carrier = np.where(known, np.searchsorted(self.ids, carrier_id), -1)
         self.ball = np.full((n, 2), np.nan)
         k = f.frame.to_numpy()
         self.period[k] = f.period
-        self.poss[k] = f.possession_group.map({"home team": 1, "away team": -1}).fillna(0).astype(int)
-        has = f.possession_player_id.isin(self.ids).to_numpy()
-        self.carrier[k[has]] = np.searchsorted(self.ids, f.possession_player_id[has].astype(int))
         self.ball[k] = f[["ball_x", "ball_y"]].to_numpy(float)
         self._runs()
 
@@ -73,6 +73,9 @@ class MatchState:
         e = load_events(self.match_id, ["player_id", "frame_start", "frame_end"])
         for r in e[(e.event_type == "off_ball_run") & e.player_id.isin(self.ids)].itertuples():
             self.logged[r.frame_start: r.frame_end + 1, np.searchsorted(self.ids, r.player_id)] = True
+        run_frames, runner = np.nonzero(self.logged)
+        wrong = (self.poss[run_frames] == -self.sign[runner]).mean()
+        assert wrong < 0.02, f"{self.match_id}: {wrong:.1%} of run frames have the runner's team out of possession"
         attack = (self.sign[None] == self.poss[:, None]) & ~self.keeper
         off_ball = attack & (np.arange(p)[None] != self.carrier[:, None])
         self.fast = off_ball & (np.nan_to_num(self.arr["speed"]) >= RUN_MS)
