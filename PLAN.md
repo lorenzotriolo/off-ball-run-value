@@ -155,3 +155,5 @@ Pressing coordination; small GNN receiver model (only if it beats logistic regre
 **Consequence.** If a cause is found, the assumption behind the paired comparison (same bias before and during the run) is reviewed in words. Any corrected estimate of real runs needs its own plan first.
 
 **Added after the first pass (2026-12-26).** By the rule, H1 passes (C1 -0.024) and H4 passes narrowly (-0.040, -0.075 to -0.002). They do not fit together well, and C2 is less negative than C1, the opposite of the P1 table that suggested H2. Controls are random draws, so C1 and C2 are drawn again with two new seeds. *Rule fixed before the redraw:* H1 is kept only if it passes again on the new draws alone, against the same P3 windows. H4 uses O and M, which have one possible draw per window or are far fewer; it stays "suggestive" at best.
+
+**Outcome (2026-12-26).** The redraw rejects H1: C1 is -0.013 (-0.026 to 0.000) and P3 - C1 no longer contains 0 (-0.023, -0.049 to -0.002). H2, H3 and H5 fail. H4 passes once (-0.040, -0.075 to -0.002) and misses on the new controls (-0.036, -0.074 to 0.002). **The cause stays unknown.** See STATE.md, Phase 5a.

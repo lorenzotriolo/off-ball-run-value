@@ -1,6 +1,6 @@
 # State
 
-**Current phase:** 4 complete (2026-12-26), gate passed. H3c not supported: result inconclusive around zero. Extensions not started: waiting for a choice.
+**Current phase:** 4 complete, gate passed; 5a (cause of the failed placebo) complete, cause not found (2026-12-26). H3c not supported: result inconclusive around zero. Extensions not started: waiting for a choice.
 
 ## Phase 0 gate
 `scripts/audit_phase0.py`: 26 facts confirmed, 2 differ (explained, corrected value asserted), 0 failed.
@@ -118,7 +118,7 @@ P3 fails the rule fixed in PLAN.md. It also fails after correcting for three pla
 | Secondary: all usable runs minus mean P3 | 5,029 | 0.005 (-0.025 to 0.039) |
 | Primary, unweighted area | 953 | 2.6 m2 (-1.2 to 7.0) |
 
-The interval contains 0 in every sensitivity on not-targeted runs (t0 one second earlier, extrapolated defenders, without Auckland, ball kept) and for not-received runs. The data exclude an average effect above about 0.06 points; they do not prove that it is exactly 0. Usable: 5,029 of 6,447 not-targeted runs (the rest have no detected defender within 10 m or an unusable window).
+The interval contains 0 in every sensitivity on not-targeted runs (t0 one second earlier, extrapolated defenders, without Auckland, ball kept) and for not-received runs. If the bias is equal before and during the run, an average effect above about 0.06 points is unlikely (see Phase 5a); the data do not prove that it is exactly 0. Usable: 5,029 of 6,447 not-targeted runs (the rest have no detected defender within 10 m or an unusable window).
 
 **By type** (`reports/phase3b_map.csv`, 99.5% intervals; checks in `reports/phase3b_type_check.csv`, added after seeing the map):
 - *Dropping off* is the only clear one, and it is negative: -0.22 (-0.33 to -0.13), -29 m2. It survives the placebo matched on position (-0.28) and detected-only (-0.27), but not the paired comparison (-0.06, 95% -0.23 to 0.10). Read as suggestive.
@@ -144,6 +144,25 @@ Delivered: `README.md`, `METHODS.md`, `report/report.pdf` (2 pages), `app/index.
 - Clips show single runs, whose values are mostly noise. "Largest" clips are chosen for being extreme; the "typical" ones are there for balance.
 - The repository has no licence for its own code. The data licence is in `LICENSE-DATA.txt`.
 
+## Phase 5a: cause of the P3 bias (2026-12-26)
+
+**No explanation passes the rule fixed in PLAN.md. The cause is still unknown.** Placebo windows only; the main result was not recomputed. `reports/phase5_placebo_cause.csv`.
+
+| Windows | Effect (95% CI) |
+|---|---|
+| P3, recomputed with new noise draws | -0.036 (-0.061 to -0.013) |
+| Matched on position, first draw | -0.024 (-0.041 to -0.009) |
+| Matched on position, new draw | -0.013 (-0.026 to 0.000) |
+| Matched on position, team keeps the ball 4 s, new draw | -0.015 (-0.029 to -0.002) |
+| Other idle team-mate at the same moment | 0.011 (-0.014 to 0.034) |
+| Same player, 6 s before | -0.010 (-0.028 to 0.010) |
+
+- *State* passed on the first draw and failed on the redraw. Reading only the first draw would have given a false cause.
+- *Matched controls carry a small negative bias of their own,* about 40% of P3 on the new draws. Part of it is selection on the future: windows where the team later loses the ball read +0.032 (0.003 to 0.065), the others -0.020 (-0.035 to -0.006).
+- *The rest points to the player about to run,* not to the moment: suggestive (-0.040, -0.075 to -0.002; on the new controls -0.036, -0.074 to 0.002). It is smaller 6 s before, which would fit early reactions, but those windows are partly different ones.
+- *Noise* is excluded: the implied bias is +0.004, the wrong sign.
+
+**What it means for the main result.** The bias is not constant: it changes with the lead time, the player and what happens next. So the assumption behind the paired comparison (same bias 4 s before and during the run) is weaker than we thought. The conclusion holds for any bias between 0 and that of P3: not-targeted runs read -0.030 with no correction and +0.005 after removing all of it. A larger negative bias during runs could still hide a gain, and this cannot be excluded.
+
 ## Next: extensions (to be chosen)
-1. Cause of the P3 placebo bias. It limits the main result, so it comes first.
-2. From the brief: coordinated pressing; receiver model with a small GNN, only if it beats logistic regression; body orientation on 2 matches.
+1. From the brief: coordinated pressing; receiver model with a small GNN, only if it beats logistic regression; body orientation on 2 matches.

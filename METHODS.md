@@ -98,13 +98,13 @@ $w(s)$ is a Gaussian kernel mean (4 m) of SkillCorner's EPV at the start of poss
 | P2 | same moment as a run, idle attacker over 25 m from any runner | -0.005 (-0.028 to 0.021) |
 | P3 | same player, 4 s before his run | **-0.035 (-0.063 to -0.009)** |
 
-The version of the estimator was chosen on placebos of 10 matches and confirmed on the other 10. P3 failed there too (-0.046, -0.076 to -0.017). We do not know the cause.
+The version of the estimator was chosen on placebos of 10 matches and confirmed on the other 10. P3 failed there too (-0.046, -0.076 to -0.017). We do not know the cause. We tested five explanations with new controls (criteria in `PLAN.md`, Phase 5a): position, keeping the ball, the moment, the player, and the noise of the ghost. None passes. Controls matched on position reproduce about 40% of the bias. The bias also changes with lead time (-0.010 six seconds before, -0.028 to 0.010).
 
 Before reading any real run we fixed a second rule. If the bias $b$ is the same before and during the run, then
 
 $$(\text{effect}+b)-(0+b)=\text{effect}$$
 
-so the paired difference removes it. The equality of $b$ is an assumption.
+so the paired difference removes it. The equality of $b$ is an assumption, and the changes just described make it a fragile one. For any $b$ between 0 and the P3 value the estimate for all usable runs stays between -0.030 and 0.005, so it shows no gain. A more negative $b$ during runs could hide one.
 
 **Result, runs not targeted:** paired 0.007 (-0.040 to 0.061), 953 runs; all usable runs minus the mean of P3, 0.005 (-0.025 to 0.039), 5,029 runs. The interval still contains zero with estimated positions included, without Auckland, with the start one second earlier, and for runs not received.
 

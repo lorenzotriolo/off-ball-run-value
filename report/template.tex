@@ -80,9 +80,9 @@ Pitch control & \textbf{<<pc>>} & <<pc_diff>> \\
 \end{tabular}
 \end{table}
 
-\textbf{One placebo fails.} P1 and P2 contain zero, but P3 reads $<<p3>>$ (<<p3_ci>>). We do not know why. We then fixed a new rule before analysing any real run: compare each run with the same player four seconds earlier. The bias cancels only if it is equal at both moments, which cannot be checked.
+\textbf{One placebo fails.} P1 and P2 contain zero, but P3 reads $<<p3>>$ (<<p3_ci>>). We then fixed a new rule before analysing any real run: compare each run with the same player four seconds earlier. The bias cancels only if it is equal at both moments, which cannot be checked. Later we tested five explanations for the bias, and none passed. Controls matched on position show $<<c1>>$ (<<c1_ci>>), less than half of it. For any bias between zero and that of P3, the estimate for all usable runs stays between $<<raw>>$ and $<<sec>>$. A larger bias during runs could hide a gain.
 
-\textbf{Value.} For the <<n1>> unserved runs with such a pair, the change is $<<main>>$ points (<<main_ci>>). All <<n2>> usable unserved runs, minus the mean of P3, give $<<sec>>$ (<<sec_ci>>; Figure~\ref{fig:effect}). An average gain above about <<bound>> points is unlikely. The interval also contains zero with estimated positions included, without the club that plays in 7 of the 20 matches, and with a start one second earlier.
+\textbf{Value.} For the <<n1>> unserved runs with such a pair, the change is $<<main>>$ points (<<main_ci>>). All <<n2>> usable unserved runs, minus the mean of P3, give $<<sec>>$ (<<sec_ci>>; Figure~\ref{fig:effect}). If the bias cancels, an average gain above about <<bound>> points is unlikely. The interval also contains zero with estimated positions included, without the club that plays in 7 of the 20 matches, and with a start one second earlier.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/effect.pdf}
