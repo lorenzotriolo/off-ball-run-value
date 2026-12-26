@@ -115,7 +115,8 @@ class Valuer:
             out["effect_" + name] = 100 * self.w @ (s_real - s_ghost)  # percentage points of danger-weighted space
             out["area_" + name] = R["grid_m"] ** 2 * (s_real - s_ghost).sum()  # m2, no danger weights
         if scene:  # ends with version B, the one used for the results
-            out |= dict(swapped=near.defender.to_numpy(), ghost_end=start + pred * to_pitch, change=s_real - s_ghost)
+            out |= dict(swapped=near.defender.to_numpy(), ghost_end=start + pred * to_pitch, change=s_real - s_ghost,
+                        real_end=real, others=M + D, mates=M, ball=ball * side)
         gap = truth[[f"dx{H}", f"dy{H}"]].to_numpy() - pred
         me = self.pos[t0, runner] * side
         return out | dict(n_near=n_near, n_swapped=len(near), all_seen=all_seen, gap_x=gap[:, 0].mean(), gap_y=gap[:, 1].mean(),

@@ -157,3 +157,23 @@ Pressing coordination; small GNN receiver model (only if it beats logistic regre
 **Added after the first pass (2026-12-26).** By the rule, H1 passes (C1 -0.024) and H4 passes narrowly (-0.040, -0.075 to -0.002). They do not fit together well, and C2 is less negative than C1, the opposite of the P1 table that suggested H2. Controls are random draws, so C1 and C2 are drawn again with two new seeds. *Rule fixed before the redraw:* H1 is kept only if it passes again on the new draws alone, against the same P3 windows. H4 uses O and M, which have one possible draw per window or are far fewer; it stays "suggestive" at best.
 
 **Outcome (2026-12-26).** The redraw rejects H1: C1 is -0.013 (-0.026 to 0.000) and P3 - C1 no longer contains 0 (-0.023, -0.049 to -0.002). H2, H3 and H5 fail. H4 passes once (-0.040, -0.075 to -0.002) and misses on the new controls (-0.036, -0.074 to 0.002). **The cause stays unknown.** See STATE.md, Phase 5a.
+
+# Phase 5b: positive control. Would the method see an effect if there were one? (written 2026-12-26, before computing)
+
+**Gap.** The placebos test whether the method returns zero when nothing happens. Nothing so far tests whether it returns something when something happens. Without that, "no measurable gain" could mean a blind instrument.
+
+**Test.** In the real scene of every usable not-targeted run, near defenders are moved by a known distance d and the value is computed again. Ghosts, noise draws, team-mates and the P3 arm stay untouched. The response is the mean change of value; it is exact, without forecast noise. The runner stays removed, as in the main analysis.
+- *S1 follow:* the nearest defender is moved d metres towards the runner's position at t1 (not beyond it). This is the usual story of a decoy run.
+- *S2 follow, all:* every swapped defender does the same.
+- *S3 pulled out:* the nearest defender is moved d metres away from the centre of their own goal.
+- *S4 removed:* the nearest defender disappears. This is the ceiling for one defender.
+- d = 1, 2, 3, 5 m.
+
+**What we expect.** S3 and S4 must be positive by construction, or the code is wrong. The sign of S1 is open: following a run in behind also brings the defender closer to dangerous space.
+
+**Criterion.** Standard errors come from the published intervals: SE = (hi - lo) / 3.92. An effect is detectable with 80% power if it exceeds 2.8 SE. The method is called *sensitive* if S3 at d = 2 m or less is detectable in the primary (paired) design. 2 m is chosen because defenders near a run were seen to retreat about 1 m more than expected (Phase 3A) and the ghost misses by 1.8 m. S1 is reported by the same rule. The distances at 80% power, and the distances matching the upper bound of the primary interval, are found by linear interpolation.
+- If S3 passes and S1 passes: the null result speaks about dragged defenders, up to the distance found.
+- If S3 passes and S1 does not: the method sees displaced defenders, but following the runner is not worth much to team-mates in this measure, or is too small to see here. Say so.
+- If S3 fails: the null is uninformative, and README and paper must say it.
+
+**End to end.** The paired estimate is recomputed with S1 and S3 at 2 m injected in the runs.

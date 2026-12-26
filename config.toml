@@ -96,3 +96,6 @@ per_window = 3                # controls per P3 window
 long_lead_frames = 60
 seed = 51
 redraw_seeds = [52, 53]
+
+[positive_control]
+distances_m = [1, 2, 3, 5]
