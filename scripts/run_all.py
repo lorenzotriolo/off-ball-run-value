@@ -17,7 +17,7 @@ STEPS = ["download_data", "audit_phase0", "run_coverage",
          "phase3b_effects runs", "phase3b_effects runs_early", "phase3b_effects placebo_all_defenders",
          "phase3b_effects runs_all_defenders", "phase3b_value", "phase3b_type_check",
          "phase5_placebo_cause controls", "phase5_placebo_cause redraw", "phase5_placebo_verdict",
-         "figures", "build_app", "paper_figures", "build_report"]
+         "figures", "build_app", "readme_animation", "paper_figures", "build_report"]
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)

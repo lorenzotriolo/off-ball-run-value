@@ -1,41 +1,130 @@
 # Off-Ball Run Value
 
-**What is an unserved run worth?**
+**What does a run without the ball cost, and what does it give the team when the pass goes elsewhere?**
 
-A forward sprints in behind and the pass goes elsewhere. The run cost energy, but event data barely records it. This project asks **what an off-ball run costs physically, and how much space it creates for team-mates when the runner is not served**. It uses 20 matches of [SkillCorner Open Data](https://github.com/SkillCorner/opendata) (A-League 2024/25).
+[Lorenzo Triolo](https://lorenzotriolo.github.io/) · 20 matches, A-League 2024/25, [SkillCorner Open Data](https://github.com/SkillCorner/opendata) · [two-page paper](report/report.pdf) · [every formula](METHODS.md) · [hypotheses, written first](PLAN.md)
 
-## Main results
+![An overlap at real speed, then the forecast position of the nearby defenders](reports/figures/5_run.gif)
 
-1. **Most of the effort goes unserved.** 59% of the metres above 20 km/h in logged off-ball runs (95% interval 57-62%) are in runs that no pass targeted. An overlap costs 17 m at that speed, a run in behind 12 m, coming short less than 2 m.
-2. **We found no measurable average gain of space for team-mates.** Two seconds after an unserved run starts, the change is +0.007 points of danger-weighted space (-0.040 to 0.061). The average scene is worth about 40 points. If the bias of the method is the same before and during a run, an average gain above about 0.06 points is unlikely.
-3. **The tools behind this answer were tested on unseen matches.** A "ghost" that forecasts defenders beats constant velocity in 20 of 20 matches (1.78 m against 2.35 m at two seconds). Pitch control predicts pass completion better than distance does (log loss 0.313 against 0.417).
+*Auckland FC against Wellington Phoenix. An Auckland midfielder releases the ball and overlaps; no pass is aimed at them. After two seconds the picture freezes: the squares show where our model expected the four nearest defenders to be without the run. This is the overlap closest to the median effect of its type, not the best-looking one.*
 
-![Effect of unserved runs and of placebo runs](reports/figures/3_effect.png)
+## The answer in three lines
 
-This does not show that unserved runs are useless. It shows that this measure, on 20 matches, cannot tell their average effect on nearby defenders from zero.
+1. **Most of the effort goes unserved.** Of all metres above 20 km/h in logged off-ball runs, 59% (95% interval 57 to 62%) belong to runs that no pass targeted.
+2. **We found no measurable average gain of space for team-mates.** The change is +0.007 points (-0.040 to 0.061), on a scale where an average scene is worth about 40.
+3. **One of our own checks failed.** The method shows a small bias four seconds before a run starts, when it should show nothing. We changed the comparison because of it, looked for the cause, and did not find it. The second result has to be read with that in mind.
 
-**Read more:** [two-page paper](report/report.pdf) · [methods, with every formula](METHODS.md) · [animated runs](app/index.html) (download the file and open it in a browser)
+The work is as much about the third line as the second. A metric for off-ball movement is easy to build and hard to trust.
 
-## How it works
+## Why this is hard to measure
 
-1. Rebuild speed and acceleration from positions at 10 frames per second.
-2. Train a ghost: where does a defender go when nobody runs near him?
-3. At each run, swap the defenders within 10 m of the runner for their ghosts. Everybody else stays in place.
-4. Compare how much dangerous space the team-mates control in the two scenes.
-5. Repeat where no run can have had an effect. These placebos should give zero.
+"That run opened up space" is a claim about something nobody saw: where the defenders would have been without it. Comparing the space before and after the run does not help, because the play moves on anyway. Defenders drop, the ball travels, team-mates shift.
+
+So the project builds the missing scene:
+
+1. **Forecast the defenders.** A model, the *ghost*, learns how defenders move when no runner is near them. It is always tested on matches it has never seen.
+2. **Build two versions of the same moment**, two seconds after the run starts. In one, the defenders who were within 10 m of the runner stand where they really were. In the other, they stand where the ghost puts them. Everybody else is identical, and the runner is removed from both.
+3. **Measure what team-mates control in each.** A point on the pitch belongs to whoever can reach it first. Points count more where possession is more dangerous.
+4. **Take the difference.** That is the value of the run for the others, in points of danger-weighted space.
+5. **Repeat it where nobody runs.** These placebos should return zero. If they do not, the method is measuring something other than runs.
+
+$$\Delta = V_{\text{real}} - V_{\text{ghost}}, \qquad V = 100\,\frac{\sum_s \text{danger}(s)\,\text{control}(s)}{\sum_s \text{danger}(s)}$$
+
+The runner is left out on purpose. How dangerous it would be to *serve* the runner is already covered by SkillCorner's xThreat. The open question is what the run does for everyone else.
+
+## What a run costs
+
+All logged runs, served or not. The cost starts when the player starts accelerating, not when the provider starts the clock.
+
+| Type of run | Runs | Metres above 20 km/h, per run | 95% interval |
+|---|---:|---:|---|
+| Overlap | 301 | **17.0** | 15.6 to 18.6 |
+| Behind | 746 | **11.9** | 10.8 to 13.1 |
+| Underlap | 233 | **11.4** | 10.1 to 13.1 |
+| Cross receiver | 935 | **11.0** | 9.9 to 12.0 |
+| Run ahead of the ball | 2,714 | **6.9** | 6.5 to 7.4 |
+| Support | 1,651 | **6.4** | 5.7 to 7.0 |
+| Pulling wide | 644 | **4.3** | 3.5 to 5.1 |
+| Pulling into the half-space | 294 | **2.1** | 1.6 to 2.6 |
+| Dropping off | 1,097 | **2.0** | 1.7 to 2.4 |
+| Coming short | 1,273 | **1.6** | 1.4 to 1.9 |
+
+An overlap costs ten times as much high-speed running as coming short. A game plan built on overlaps and runs in behind is therefore a physical decision as well as a tactical one. "Unserved" needs a definition too: 59% of these metres are in runs that were not *targeted*, and 69% in runs that did not *receive* the ball. We use the first throughout.
+
+## Can the tools be trusted?
+
+Both models had to beat simple rivals on unseen matches before being used. The criterion was fixed in advance.
+
+| Task | Simple rival | Our model | Difference (95% interval) | Matches won |
+|---|---:|---:|---|---:|
+| Where is a defender after 2 s? Mean error | 2.35 m, constant velocity | **1.78 m** | -0.57 (-0.59 to -0.55) | 20 of 20 |
+| Is a pass completed? Log loss | 0.417, distance | **0.313** | -0.104 (-0.113 to -0.095) | 20 of 20 |
+
+Two caveats. An error of 1.78 m is large for one action, so we never judge a single run or a single player. And SkillCorner's own pass model still beats ours on the passes it covers (0.256 against 0.289); ours is there because it can be computed for scenes that never happened.
+
+## What unserved runs give team-mates
+
+![Placebos and unserved runs with their intervals](reports/figures/3_effect.png)
+
+Compared with the same player four seconds earlier, 953 unserved runs change the space of team-mates by **+0.007 points (-0.040 to 0.061)**. A second estimate on all 5,029 usable unserved runs gives +0.005 (-0.025 to 0.039). The answer stays compatible with zero when we include defenders outside the camera view, start one second earlier, or drop Auckland, who play in 7 of the 20 matches.
+
+This is not proof that such runs are useless. It means that, measured this way on 20 matches, their average effect on nearby defenders cannot be told apart from nothing.
+
+### Cost against value
+
+![Cost and value by type of run](reports/figures/4_cost_value.png)
+
+Intervals here are at 99.5%, because ten types are tested at once. Costly runs lean above zero, but only two types clear it, and we tried to break both:
+
+- **Dropping off is negative**, -0.22 (-0.33 to -0.13). It survives a comparison with idle players in the same positions, but not the comparison with the same player four seconds earlier. We call it a lead, not a finding.
+- **Attacking a cross looks positive**, +0.14 (0.01 to 0.27). The gain disappears against idle players in the same positions. We make no claim.
+
+## The check that failed
+
+Three placebos repeat the whole computation where no run can have had an effect.
+
+| Placebo | Should be | Is |
+|---|---:|---|
+| Idle attacker, random moment | 0 | 0.008 (-0.006 to 0.023) |
+| Idle attacker, far from a run in progress | 0 | -0.005 (-0.028 to 0.021) |
+| **Same player, 4 s before their run** | **0** | **-0.035 (-0.063 to -0.009)** |
+
+**What we did.** We stopped before computing any real run and wrote a new rule: compare each run with the same player four seconds earlier, so that a constant bias cancels out. Everything in the previous section follows that rule.
+
+**Then we looked for the cause.** Five explanations were written down with a pass mark before testing: the positions on the pitch, the fact that the team keeps the ball, the moment, the player, and the noise in the ghost. None passed. One did pass at first; we drew its random controls again under a rule fixed beforehand, and it failed. Controls in the same positions reproduce about 40% of the bias. The rest is unexplained.
+
+**What this means.** The bias is not constant, so cancelling it is less safe than we hoped. If the bias during a run lies anywhere between zero and the value above, the estimate for all usable runs stays between -0.030 and +0.005: no gain. If it is stronger than that, it could hide one.
+
+## Other things we tested
+
+- **Do players keep a recognisable profile when they change role?** Somewhat. Given a player's profile in one role, their true profile in another ranks at the 63rd percentile (59 to 67), against 45 by chance. What carries over is mostly physical; movement is largely set by the role.
+- **Are there player archetypes within a role?** Not that we can defend. Two of 20 clusterings passed a first rule narrowly and failed once we corrected for having tried 20. None is published.
+
+## If you use this dataset
+
+Things we learned the hard way, all checked in code:
+
+- **The possession label in the tracking files names the wrong team in about 15% of logged runs.** Used naively, attackers and defenders swap places. We found it by drawing a frame, and recomputed everything. `offball.events.possession` rebuilds possession from the events.
+- **Only 56% of positions are seen by the camera** in a typical match; the rest are estimated. Around runs it is better: 84% for the five defenders nearest to the runner.
+- **Do not rescale event coordinates.** They are already in metres and match the tracking.
+- **`psv99_top5` equals `psv99` for every player with five matches or fewer.** Their ratio measures appearances, not speed.
+- **Logged runs are pre-selected.** A run is recorded only if the player was a likely passing option or received the ball. Sprints that nobody would have served are not in the data.
+
+## What a club can use today
+
+- **The cost table**, to put a physical price on patterns of play, with intervals.
+- **The placebo test**, for any provider's off-ball metric. Ask what it returns when nobody runs.
+- **The design**, on a full season. Twenty matches cannot separate the run types; the same code on more matches might.
 
 ## Limits
 
-- **One of three placebos failed.** Four seconds before a run, the method already reads -0.035 points (-0.063 to -0.009). We then compared each run with the same player four seconds earlier. That rule was written after the failure, but before we looked at any real run.
-- The comparison assumes the same bias before and during the run. This cannot be checked, and five attempts to explain the failed placebo did not find the cause. A stronger bias during runs could hide a gain.
-- Only defenders within 10 m and only the first two seconds count. A run can also help by giving the passer one more option, which we do not measure.
-- SkillCorner logs a run only if the runner was a likely passing option. Fast movements that nobody would have served are missing.
-- Broadcast tracking sees 56% of positions in a typical match. The effect uses only defenders seen by the camera; including estimated positions does not change the conclusion.
-- 20 matches, 7 of them with Auckland, are not a sample of the league. We publish no player ranking.
-- The data are observational. We say "associated with", not "caused by".
-- Pass targets, run types and possession value (EPV) come from SkillCorner's own models.
+- The data are observational. We say "associated with", never "caused by".
+- Twenty matches are not a sample of the league. We publish no player ranking.
+- Only defenders within 10 m and only two seconds are measured. A run can also help by giving the passer one more option, or later in the move.
+- Offside is ignored.
+- Pass targets, run types and the danger surface come from SkillCorner's models. Their errors are inherited.
 
-## Reproduce
+## Reproduce it
 
 You need [uv](https://docs.astral.sh/uv/), Git with [Git LFS](https://git-lfs.com), about 5 GB of disk and 6 GB of free memory.
 
@@ -43,24 +132,25 @@ You need [uv](https://docs.astral.sh/uv/), Git with [Git LFS](https://git-lfs.co
 uv run python scripts/run_all.py
 ```
 
-This downloads the data (1.8 GB, fixed commit, checksums verified) and rebuilds every table, figure and the app. It takes about an hour on a laptop with an i5-1235U, 10 of them for the download. Use `--list` to see the steps and `--from "phase3b_value"` to restart from one. Tests: `uv run pytest`.
+This downloads the data (1.8 GB, fixed commit, checksums verified) and rebuilds every table and figure, the paper and the app. It takes about an hour on a laptop with an i5-1235U. `--list` shows the steps, `--from phase3b_value` restarts from one, and `uv run pytest` runs the tests, including one that compares the numbers on this page with the tables.
 
-The paper is written in LaTeX. To rebuild its PDF, put [Tectonic](https://tectonic-typesetting.github.io) on the PATH or in `tools/tectonic/`. It downloads its LaTeX packages on first use. Without it, the run still writes `report/report.tex` and warns that the PDF was not rebuilt.
+Rebuilding from a clean clone on the same machine gave identical tables. Other systems have not been tried. The PDF needs [Tectonic](https://tectonic-typesetting.github.io) on the PATH or in `tools/tectonic/`; without it the run writes the LaTeX source and says that the PDF was not rebuilt.
 
-| Path | Content |
+| Where | What |
 |---|---|
-| `src/offball/` | kinematics, pitch control, ghost, run value, player model |
+| [`report/report.pdf`](report/report.pdf) | the study in two pages |
+| [`METHODS.md`](METHODS.md) | every formula, derived step by step |
+| [`PLAN.md`](PLAN.md) | hypotheses and pass marks, written before each model, and every later change |
+| [`STATE.md`](STATE.md) | detailed results and open points |
+| [`app/index.html`](app/index.html) | 20 animated runs; download it and open it in a browser |
+| `src/offball/` | kinematics, possession, pitch control, ghost, run value, player model |
 | `scripts/` | one script per step |
 | `reports/` | every number, as CSV or JSON |
-| `PLAN.md` | hypotheses and success criteria, written before each model, and a log of every change |
-| `STATE.md` | results and open points |
 
 ## Closest prior work
 
-[Chasing Shadows](https://lirias.kuleuven.be/retrieve/8549f17c-b284-4a3b-a756-a706897eca59) (Esposito, Cascioli and Angonese, 2026) detects decoy runs with thresholds and values the space left by the defender who follows. Here every logged run counts, the defender forecast is tested on unseen matches, placebo runs check the method, and the physical cost sits next to the value.
+[Chasing Shadows: Detecting and Valuing Decoy Runs](https://lirias.kuleuven.be/handle/20.500.12942/798971) (Esposito, Cascioli and Angonese, 2026) selects decoy runs with thresholds and values the space left by the defender who follows. We take every logged run, test the defender forecast on unseen matches, check the method with placebos, and put the physical cost next to the value. The idea of a ghost defence comes from [Le et al. (2017)](https://authors.library.caltech.edu/records/74xh3-ysx85), and pitch control based on arrival times from Spearman et al. (2017).
 
-## Author and credit
+## Licence and credit
 
-[Lorenzo Triolo](https://lorenzotriolo.github.io/)
-
-Code: MIT licence ([LICENSE](LICENSE)). Data: SkillCorner Open Data, MIT licence ([LICENSE-DATA.txt](LICENSE-DATA.txt)). `app/index.html` contains short excerpts of it.
+Code: MIT ([LICENSE](LICENSE)). Data: SkillCorner Open Data, MIT ([LICENSE-DATA.txt](LICENSE-DATA.txt)). `app/index.html` and the animation contain short excerpts of the data.
