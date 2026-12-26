@@ -1,4 +1,7 @@
 """The numbers quoted in README.md are the ones in reports/."""
+import json
+import re
+
 import pandas as pd
 
 from offball.paths import REPORTS, ROOT
@@ -88,3 +91,8 @@ def test_sprints():
     assert f"aimed at {b.targeted:.0%} of them and {b.received:.0%} receive it" in TEXT
     m = read("phase6_mirror", sample="all").iloc[0]
     assert f"In {m.nearest:.0%} of sprints" in TEXT and f"happens in {m.control:.0%} of cases" in TEXT
+
+
+def test_app_clips_can_be_read_by_the_figures():
+    clips = re.search(r"CLIPS=(\[.*?\]);", (ROOT / "app/index.html").read_text(encoding="utf8"))
+    assert len(json.loads(clips[1])) == 20

@@ -122,8 +122,8 @@ if __name__ == "__main__":
     grid = dict(nx=GX.shape[0], ny=GX.shape[1], cell=CONFIG["run_value"]["grid_m"])
     html = (ROOT / "app/template.html").read_text(encoding="utf8")
     assert html.count("/*DATA*/") == 1
-    html = html.replace("/*DATA*/", f"const GRID={json.dumps(grid)},CLIPS={json.dumps(data, separators=(',', ':'))},"
-                        f"METRICS={json.dumps([m[:4] for m in METRICS])},PLAYERS={json.dumps(profiles(CONFIG['profiles']['app_min_matches']), separators=(',', ':'), ensure_ascii=False)},"
+    html = html.replace("/*DATA*/", f"const GRID={json.dumps(grid)},CLIPS={json.dumps(data, separators=(',', ':'))};"  # paper_figures.py and readme_animation.py read CLIPS=[...];
+                        f"const METRICS={json.dumps([m[:4] for m in METRICS])},PLAYERS={json.dumps(profiles(CONFIG['profiles']['app_min_matches']), separators=(',', ':'), ensure_ascii=False)},"
                         f"SPRINTS={json.dumps(sprints(), separators=(',', ':'))};")
     (ROOT / "app/index.html").write_text(html, encoding="utf8", newline="\n")
     print(f"app/index.html: {len(data)} runs, {len(html) / 1024:.0f} kB")
