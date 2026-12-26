@@ -92,5 +92,14 @@ if __name__ == "__main__":
              "sprint_metres", "peak_kmh", "peak_acc"]].round(1).to_string(index=False))
     t = good.assign(targeted=good.targeted.astype(bool)).groupby("targeted")[COST].mean()
     print(t.round(2).to_string())
-    print("share of all high-intensity run metres that were not targeted:",
-          round(float(good.loc[~good.targeted.astype(bool), "hi_metres"].sum() / good.hi_metres.sum()), 3))
+    ids = np.sort(good.match_id.unique())
+    pick = rng.integers(0, len(ids), (4000, len(ids)))
+    total = good.groupby("match_id").hi_metres.sum().reindex(ids).to_numpy()
+    rows = {}
+    for c in ("targeted", "received"):
+        part = good[~good[c].astype(bool)].groupby("match_id").hi_metres.sum().reindex(ids).to_numpy()
+        rows[c] = [part.sum() / total.sum(), *np.quantile(part[pick].sum(1) / total[pick].sum(1), [0.025, 0.975])]
+    share = pd.DataFrame(rows, index=["share_not", "lo", "hi"]).T
+    share.round(4).to_csv(REPORTS / "phase3_unserved_hi_share.csv")
+    print("share of high-intensity run metres that were not ...")
+    print(share.round(3).to_string())

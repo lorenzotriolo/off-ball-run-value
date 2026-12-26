@@ -68,8 +68,11 @@ class Valuer:
         k = self.running[t0]
         return np.hypot(*(self.pos[t0, k] - p).T).min() if k.any() else np.inf
 
-    def effect(self, t0: int, runner: int, detected_only: bool = True) -> dict | None:
-        """Real minus ghost value for the team-mates of `runner`; None if the window cannot be used."""
+    def effect(self, t0: int, runner: int, detected_only: bool = True, scene: bool = False) -> dict | None:
+        """Real minus ghost value for the team-mates of `runner`; None if the window cannot be used.
+
+        `scene` adds the arrays the app draws: swapped defenders, their mean ghost and the change of control per cell.
+        """
         s, t1 = self.s, t0 + H
         if t0 < 0 or t1 >= s.n_frames or s.period[t0] != s.period[t1] or s.poss[t0] != s.sign[runner]:
             return None
@@ -111,6 +114,8 @@ class Valuer:
             out["real_" + name] = 100 * self.w @ s_real
             out["effect_" + name] = 100 * self.w @ (s_real - s_ghost)  # percentage points of danger-weighted space
             out["area_" + name] = R["grid_m"] ** 2 * (s_real - s_ghost).sum()  # m2, no danger weights
+        if scene:  # ends with version B, the one used for the results
+            out |= dict(swapped=near.defender.to_numpy(), ghost_end=start + pred * to_pitch, change=s_real - s_ghost)
         gap = truth[[f"dx{H}", f"dy{H}"]].to_numpy() - pred
         me = self.pos[t0, runner] * side
         return out | dict(n_near=n_near, n_swapped=len(near), all_seen=all_seen, gap_x=gap[:, 0].mean(), gap_y=gap[:, 1].mean(),

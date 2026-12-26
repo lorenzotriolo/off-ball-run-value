@@ -1,0 +1,115 @@
+# Methods
+
+Parameters are in `config.toml`. Results are in `reports/`. Criteria were written in `PLAN.md` before each model.
+
+## 1. Speed and acceleration
+
+Positions come at $f = 10$ frames per second. A raw difference amplifies noise: an error of size $\sigma$ on each position gives a speed error of $\sqrt2\,\sigma f$. We fit a polynomial instead.
+
+Around frame $t$, take the $2m+1$ positions $x_{t+k}$, $k=-m..m$, and fit $p(k)=c_0+c_1k+c_2k^2+c_3k^3$ by least squares. With $A_{kj}=k^j$ the solution is $c=(A^\top A)^{-1}A^\top x$. The derivative at $k=0$ is $c_1$ and the second derivative is $2c_2$. Both are fixed weighted sums of positions, which is the Savitzky-Golay filter. For $m=3$ and a cubic:
+
+$$v_t=\frac{f}{252}\left(22x_{t-3}-67x_{t-2}-58x_{t-1}+58x_{t+1}+67x_{t+2}-22x_{t+3}\right)$$
+
+Speed is $|v|$. The rate of change of speed follows from differentiating $|v|^2 = v\cdot v$, which gives $2|v|\,\dot{|v|}=2\,v\cdot a$, so
+
+$$\dot{|v|}=\frac{v\cdot a}{|v|}$$
+
+The window was chosen on synthetic bursts with known speed: lowest acceleration error among filters that lose under 1% of peak speed. Tracks are cut at gaps and at jumps above 12 m/s, and never bridged.
+
+**Forecast inputs** use a quadratic fitted to the last 7 frames only, read at its last point. The centred filter sees 0.3 s of the future and would leak it.
+
+## 2. Cost of a run
+
+From onset to the end of the run we sum $|v|/f$ over frames, in total and above 20 and 25 km/h. SkillCorner starts a run when the player is already above 15 km/h. We walk back while speed keeps falling (tolerance 0.3 m/s, at most 2 s). 45% of runs reach that cap, so duration and total metres are partly a convention. Metres above 20 km/h hardly depend on it.
+
+## 3. Player profiles
+
+For one metric, in units of the between-row SD of the role, row $i$ is
+
+$$y_i=\text{role}+\text{team}+\text{player}+\text{row}+e_i,\qquad e_i\sim N(0,\sigma^2_{role}/n_i)$$
+
+where $n_i$ is the number of matches. For one effect with prior $N(0,\tau^2)$ and data $\bar y\sim N(\theta,\sigma^2/n)$, multiplying the two densities and completing the square gives
+
+$$E[\theta\mid\bar y]=\frac{\tau^2}{\tau^2+\sigma^2/n}\,\bar y$$
+
+Few matches means strong shrinkage to the role mean. All effects are integrated out exactly and only the SDs are sampled. For the recognition test the model is refitted **without** player identity, otherwise a player's rows would be tied by construction.
+
+*Test:* 90 players have rows in several roles. We rank the player's true row among all rows of the other role. Score 0.632 (0.591-0.671); chance is 0.452.
+
+## 4. Pitch control
+
+A player at $p_i$ with velocity $v_i$ keeps moving for a reaction time $r$, then runs straight at speed $u$. He reaches point $s$ after
+
+$$t_i(s)=r+\frac{|s-(p_i+v_ir)|}{u}$$
+
+The ball needs $T(s)=|s-b|/w$. Being there before the ball brings nothing, so $\tilde t_i=\max(t_i,T)$. Influence decays exponentially with time, and control is the attack's share:
+
+$$C(s)=\frac{\sum_{att}e^{-\beta\tilde t_i}}{\sum_{att}e^{-\beta\tilde t_i}+\sum_{def}e^{-\beta\tilde t_j}}$$
+
+With one player per side this is a logistic function of the time advantage: divide by the attacker's term to get
+
+$$C=\frac1{1+e^{-\beta(\tilde t_{def}-\tilde t_{att})}}$$
+
+*Test:* for each pass, $C$ is computed at the target's expected position, using only what is known when the ball leaves. A one-variable logistic regression turns it into a probability. Values $r=0.3$ s, $u=5$ m/s, $w=18$ m/s, $\beta=6$ were chosen on the training matches of every fold ($\beta$ is at the edge of the grid). They fit passes; they do not describe real top speeds. Log loss: distance 0.417, control 0.313, difference -0.104 (-0.113 to -0.095). SkillCorner's xPass does better than control on common passes (0.256 against 0.289). The target of a failed pass is inferred by SkillCorner.
+
+## 5. Ghost defender
+
+For a defender with position $p$ and velocity $v$ at $t_0$, the forecast after $h$ seconds is
+
+$$\hat d = v\,h + g(z)$$
+
+Constant velocity is the starting point, and gradient-boosted trees $g$ learn the correction. The inputs $z$ are taken at $t_0$: position, velocity, role, ball position and velocity, median velocity of the other defenders, team shape, nearest opponents and team-mates. **Attacker velocities are excluded**, because they would reveal that a run is starting.
+
+*First ghost (gate).* Trained where nobody runs: no logged run and no off-ball attacker above 15 km/h between $t_0$ and $t_0+h$. For each match the model is trained on the other 19.
+
+| Horizon | Constant velocity | Ghost | Difference (95% interval) |
+|---|---|---|---|
+| 1 s | 0.72 m | 0.58 m | -0.136 (-0.142 to -0.131) |
+| 2 s | 2.35 m | 1.78 m | -0.570 (-0.594 to -0.547) |
+
+*The calm problem.* Moments without runs are calmer. When a run is on, defenders more than 25 m from any runner also drop 0.29 m more than the first ghost expects; those within 10 m drop 1.08 m more. The raw gap is therefore not the effect of the run.
+
+*Second ghost (used for value).* Trained on defenders more than 15 m from every runner, in all windows, with two extra inputs: does anybody run in this window, and is a logged run on? It assumes that, given the inputs, the general shift is the same near and far from the runner.
+
+**Possession** comes from phases of play, overwritten by logged runs and possession events. The possession label inside the tracking file contradicts the runner's team in about 15% of runs, so we do not use it.
+
+## 6. Value of a run for team-mates
+
+Let $t_0$ be the logged start and $t_1=t_0+2$ s. Two scenes are identical except for the defenders who were within 10 m of the runner at $t_0$ and seen by the camera at both times:
+
+- **real:** where they are at $t_1$;
+- **ghost:** $p+\hat d+\varepsilon_k$, with $k=1..10$ residuals $\varepsilon_k$ drawn from forecasts on other matches, among forecasts of similar length.
+
+The residuals matter because control is not linear: $E[C(X)]\ne C(E[X])$. A smooth mean forecast would differ from reality even with no effect at all.
+
+The runner is removed from both scenes. Swapped defenders have zero velocity in both, since the ghost forecasts positions only. Team-mates are placed where their position and velocity at $t_0$ lead, so that real defenders gain no advantage from reacting to them.
+
+With danger $w(s)$ on a 2 m grid (the last metre before the goal line is not covered):
+
+$$V=100\,\frac{\sum_s w(s)\,C(s)}{\sum_s w(s)},\qquad \text{effect}=V_{real}-\frac1{10}\sum_{k}V_{ghost,k}$$
+
+$w(s)$ is a Gaussian kernel mean (4 m) of SkillCorner's EPV at the start of possessions, made symmetric across the pitch. The unit is points of danger-weighted space.
+
+## 7. Placebos
+
+| Placebo | What it is | Effect, 20 matches |
+|---|---|---|
+| P1 | random moment, idle attacker, matched on own and ball position | 0.008 (-0.006 to 0.023) |
+| P2 | same moment as a run, idle attacker over 25 m from any runner | -0.005 (-0.028 to 0.021) |
+| P3 | same player, 4 s before his run | **-0.035 (-0.063 to -0.009)** |
+
+The version of the estimator was chosen on placebos of 10 matches and confirmed on the other 10. P3 failed there too (-0.046, -0.076 to -0.017). We do not know the cause.
+
+Before reading any real run we fixed a second rule. If the bias $b$ is the same before and during the run, then
+
+$$(\text{effect}+b)-(0+b)=\text{effect}$$
+
+so the paired difference removes it. The equality of $b$ is an assumption.
+
+**Result, runs not targeted:** paired 0.007 (-0.040 to 0.061), 953 runs; all usable runs minus the mean of P3, 0.005 (-0.025 to 0.039), 5,029 runs. The interval still contains zero with estimated positions included, without Auckland, with the start one second earlier, and for runs not received.
+
+**By type,** intervals are at 99.5% because ten types are tested. Dropping off is negative (-0.22, -0.33 to -0.14). It holds against position-matched placebos but not in the paired comparison, so it is only suggestive. The positive value of cross receivers disappears against position-matched placebos. Those checks were added after seeing the map.
+
+## 8. Intervals
+
+Rows from one match are not independent, so we resample matches. Draw 20 matches with replacement, recompute the statistic, repeat 4,000 times and take the 2.5% and 97.5% quantiles. Differences between models or groups use the same draws on both sides. With 20 matches these intervals are approximate, and probably a little narrow.

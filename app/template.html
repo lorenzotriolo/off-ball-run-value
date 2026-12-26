@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off-ball runs that were not served</title>
+<style>
+:root{--bg:#fff;--ink:#191919;--muted:#666;--line:#c9c9c9;--panel:#f5f5f5;--att:#257de0;--def:#f47230;--ghost:#00b894}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#4a4a4a;--panel:#242424;--att:#338ced;--def:#e76624;--ghost:#00a888}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 8px;text-wrap:balance}
+p{max-width:70ch;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:16px 0}
+label{font-size:.875rem;color:var(--muted);display:block}
+select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:44px}
+button{min-width:88px;cursor:pointer}
+:focus-visible{outline:2px solid var(--att);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink);font-size:1rem}
+canvas{width:100%;display:block;border-radius:6px;background:var(--panel)}
+input[type=range]{width:100%;accent-color:var(--att);height:32px}
+.legend,.facts{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.875rem;color:var(--muted);padding:0;margin:8px 0;list-style:none}
+.legend svg{vertical-align:-3px;margin-right:6px}
+.facts b{color:var(--ink);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.note{border-top:1px solid var(--line);padding-top:12px;margin-top:20px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body><main>
+<h1>What defenders do when a run is not served</h1>
+<p>Each clip shows a real run that was not targeted by a pass. Green squares mark where our model expected the nearby defenders to be two seconds after the start, had nobody run near them.</p>
+<div class="row">
+  <div><label for="type">Run type</label><select id="type"></select></div>
+  <div><label for="pick">Example</label><select id="pick"><option value="largest">Largest estimated effect</option><option value="typical">Typical effect</option></select></div>
+  <button id="play">Pause</button>
+  <label class="check"><input type="checkbox" id="map"> Show space gained and lost</label>
+</div>
+<canvas id="c" role="img" aria-label="Animated pitch with the run"></canvas>
+<input type="range" id="time" min="0" step="0.01" aria-label="Time">
+<ul class="legend">
+  <li><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--att)"/></svg>Attack</li>
+  <li><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--def)"/></svg>Defence</li>
+  <li><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--muted)" stroke-width="2"/></svg>Hollow: off camera, estimated</li>
+  <li><svg width="16" height="16"><rect x="3" y="3" width="10" height="10" fill="var(--ghost)"/></svg>Expected defender</li>
+  <li><svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--ink)" stroke-width="2"/></svg>Runner</li>
+  <li><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="var(--ink)"/></svg>Ball</li>
+</ul>
+<ul class="facts" id="facts" aria-live="polite"></ul>
+<p id="maphelp" hidden>Blue cells: team-mates control more than expected at two seconds. Orange cells: less. The runner is not counted.</p>
+<p class="note"><strong>Read single runs with care.</strong> The model misses a defender by 1.8 m on average at two seconds, so the value of one run is mostly noise, and the largest values are partly luck. Over all runs that were not targeted, we found no measurable average gain of space for team-mates. Data: SkillCorner Open Data, A-League 2024/25 (MIT).</p>
+</main>
+<script>
+/*DATA*/
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const name=s=>(s[0].toUpperCase()+s.slice(1)).replaceAll('_',' ');
+[...new Set(CLIPS.map(c=>c.type))].forEach(t=>$('type').add(new Option(name(t),t)));
+let clip,t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,hold=0,W,S;
+const X=x=>(x+54.5)*S,Y=y=>(36-y)*S;
+function size(){W=cv.clientWidth;const d=devicePixelRatio||1;S=W/109;cv.style.height=72*S+'px';cv.width=W*d;cv.height=72*S*d;g.setTransform(d,0,0,d,0,0);draw()}
+function choose(){clip=CLIPS.find(c=>c.type===$('type').value&&c.pick===$('pick').value);t=0;hold=0;$('time').max=clip.pos.length-1;
+  $('facts').innerHTML=[['Match',clip.match],['Above 20 km/h',clip.hi+' m'],['Distance',clip.metres+' m'],['Peak speed',clip.peak+' km/h'],['Estimated change for team-mates',(clip.effect>0?'+':'')+clip.effect+' points']].map(([k,v])=>`<li>${k}<br><b>${v}</b></li>`).join('');draw()}
+const mix=(a,b,f)=>a&&b?[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]:(a||b);
+function at(list,i){const k=Math.min(Math.floor(i),list.length-1),n=Math.min(k+1,list.length-1);return[list[k],list[n],i-k]}
+function pitch(){g.strokeStyle=css('--line');g.lineWidth=1.5;const r=(a,b,c,d)=>g.strokeRect(X(a),Y(d),(c-a)*S,(d-b)*S);
+  r(-52.5,-34,52.5,34);r(-52.5,-20.15,-36,20.15);r(36,-20.15,52.5,20.15);r(-52.5,-9.16,-47,9.16);r(47,-9.16,52.5,9.16);
+  g.beginPath();g.moveTo(X(0),Y(-34));g.lineTo(X(0),Y(34));g.stroke();g.beginPath();g.arc(X(0),Y(0),9.15*S,0,7);g.stroke();
+  g.fillStyle=css('--muted');g.font='13px system-ui';g.fillText('Attack →',X(-51),Y(30.5))}
+function draw(){if(!clip||!W)return;g.clearRect(0,0,W,72*S);
+  if($('map').checked)clip.change.forEach((c,i)=>{if(Math.abs(c)<3)return;const x=Math.floor(i/GRID.ny),y=i%GRID.ny,h=GRID.cell;g.globalAlpha=Math.min(.75,Math.abs(c)/60+.1);g.fillStyle=css(c>0?'--att':'--def');g.fillRect(X(-52.5+x*h),Y(-34+(y+1)*h),h*S+.5,h*S+.5)});
+  g.globalAlpha=1;pitch();const[a,b,f]=at(clip.pos,t),sn=clip.seen[Math.round(t)],R=Math.max(4,1.15*S),end=clip.start+20;
+  const past=n=>{g.beginPath();for(let k=clip.start;k<=Math.floor(t);k++){const p=clip.pos[k][n];if(p)g.lineTo(X(p[0]),Y(p[1]))}if(a[n]){const p=mix(a[n],b[n],f);if(t>=clip.start)g.lineTo(X(p[0]),Y(p[1]))}g.stroke()};
+  g.lineWidth=2;g.strokeStyle=css('--att');past(clip.runner);g.strokeStyle=css('--def');clip.swapped.forEach(past);
+  clip.swapped.forEach((n,i)=>{const s=clip.pos[clip.start][n],e=clip.ghost[i],k=Math.max(0,Math.min(1,(t-clip.start)/(end-clip.start))),p=mix(s,e,k);if(t<clip.start)return;
+    g.strokeStyle=css('--ghost');g.setLineDash([5,4]);g.beginPath();g.moveTo(X(s[0]),Y(s[1]));g.lineTo(X(p[0]),Y(p[1]));g.stroke();g.setLineDash([]);g.fillStyle=css('--ghost');g.fillRect(X(p[0])-R*.9,Y(p[1])-R*.9,R*1.8,R*1.8)});
+  a.forEach((p,n)=>{const q=mix(p,b[n],f);if(!q)return;const c=css(clip.attack[n]?'--att':'--def');g.beginPath();g.arc(X(q[0]),Y(q[1]),R,0,7);g.fillStyle=sn[n]?c:css('--panel');g.fill();g.strokeStyle=sn[n]?css('--panel'):c;g.lineWidth=2;g.stroke();
+    if(n===clip.runner){g.beginPath();g.arc(X(q[0]),Y(q[1]),R+4,0,7);g.strokeStyle=css('--ink');g.stroke()}});
+  const[u,v,w]=at(clip.ball,t),o=mix(u,v,w);if(o){g.beginPath();g.arc(X(o[0]),Y(o[1]),R*.55,0,7);g.fillStyle=css('--ink');g.fill();g.strokeStyle=css('--panel');g.stroke()}
+  const sec=(t-clip.start)/10;g.fillStyle=css('--ink');g.font='600 14px system-ui';g.textAlign='right';g.fillText((sec<0?'−':'+')+Math.abs(sec).toFixed(1)+' s',X(51.5),Y(30.5));g.textAlign='left';$('time').value=t}
+function tick(n){const d=Math.min(100,n-last);last=n;if(playing&&clip){const m=clip.pos.length-1,e=clip.start+20;
+  if(t<e&&t+d/100>=e&&!hold){t=e;hold=1200}else if(hold>0){hold-=d;if(hold<=0)hold=-1}else{t+=d/100;if(t>m){t=0;hold=0}}draw()}requestAnimationFrame(tick)}
+const label=()=>$('play').textContent=playing?'Pause':'Play';
+$('play').onclick=()=>{playing=!playing;label()};$('type').onchange=$('pick').onchange=choose;
+$('time').oninput=e=>{playing=false;label();t=+e.target.value;draw()};
+$('map').onchange=e=>{$('maphelp').hidden=!e.target.checked;if(e.target.checked){playing=false;label();t=clip.start+20}draw()};
+addEventListener('resize',size);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+$('type').value='behind';label();choose();size();requestAnimationFrame(tick);
+</script></body></html>
