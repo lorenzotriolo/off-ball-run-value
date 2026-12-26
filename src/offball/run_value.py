@@ -30,6 +30,13 @@ def danger_surface() -> np.ndarray:
     return out
 
 
+def gain_weights(w: np.ndarray, ball: np.ndarray) -> dict[str, np.ndarray]:
+    """Phase 5c weights, w already summing to 1. ball: position with the attack towards +x."""
+    here = w[np.argmin(((GRID - ball) ** 2).sum(1))]
+    box = (GRID[:, 0] > 52.5 - 16.5) & (np.abs(GRID[:, 1]) < 20.16)
+    return {"G1": np.maximum(0, w - here), "G2": np.where(box, w, 0)}
+
+
 def influence(p, v, ball):
     """exp(-beta t) of each player on each grid point: (grid, players). t is floored at the ball's arrival."""
     t = arrival_time(GRID[:, None], p, v, R["reaction_s"], R["max_speed_ms"])
@@ -114,6 +121,8 @@ class Valuer:
             out["real_" + name] = 100 * self.w @ s_real
             out["effect_" + name] = 100 * self.w @ (s_real - s_ghost)  # percentage points of danger-weighted space
             out["area_" + name] = R["grid_m"] ** 2 * (s_real - s_ghost).sum()  # m2, no danger weights
+        for name, u in gain_weights(self.w, ball * side).items():  # version B
+            out["effect_" + name] = 100 * u @ (s_real - s_ghost)
         if scene:  # ends with version B, the one used for the results
             out |= dict(swapped=near.defender.to_numpy(), ghost_end=start + pred * to_pitch, change=s_real - s_ghost,
                         real_end=real, others=M + D, mates=M, ball=ball * side)

@@ -179,3 +179,32 @@ Pressing coordination; small GNN receiver model (only if it beats logistic regre
 **End to end.** The paired estimate is recomputed with S1 and S3 at 2 m injected in the runs.
 
 **Outcome (2026-12-26).** *The method is not sensitive by this criterion: S3 has the wrong sign.* Pulling the nearest defender 2 m away from goal gives -0.074 points (paired sample), not a gain. We checked for a bug first. The geometry is right: in a synthetic scene, counting only the last 22 m, the same move is a gain, and S4 is positive. The prediction "positive by construction" was wrong, because the danger surface is flat: 29% of its weight lies in the attacking team's own half. A defender who steps out gives space near goal and takes more of it in midfield. S1 is not detectable at 2 m either (0.046 against 0.072 needed); it would take 3.2 m. S2 is detectable from 0.6 m, S4 easily. By the rule above, the null is uninformative about space opened by displaced defenders, and README, paper and STATE say so. The response to S2 is reported as a description of what the measure does react to; it was not a way to pass.
+
+# Phase 5c: a measure that counts only what a pass would add (written 2026-12-26, before computing)
+
+**Status.** This is a second measure, designed after the first gave a null and failed its positive control. It is labelled so wherever it appears. Only the danger weights change; ghosts, noise draws, windows and control model are the same.
+
+**Weights.** w(s) is the danger surface already used, b the ball position at t0. Two candidates, tried in this order; the first that passes is used, and the second is not looked at if the first passes.
+- *G1 gain over the ball:* u(s) = max(0, w(s) - w(b)).
+- *G2 penalty area:* u(s) = w(s) inside the penalty area under attack, 0 elsewhere.
+
+Value = 100 * sum u(s) C(s) / sum w(s). The denominator is fixed, so scenes with much to gain count more, and there is no division by a number close to zero.
+
+**Gate, in this order, before any effect of a real run is printed.**
+1. *Positive control.* Nearest defender pulled 2 m away from goal (S3) in the paired sample: response >= 2.8 SE. The SE comes from the paired estimate, whose script prints the SE only, never the mean. Removal (S4) must be positive. S1 and S2 are reported.
+2. *Placebos.* P1, P2 and P3 must each contain zero at 95%. P3 failed for the first measure; here a failure is a failure, with no new rule.
+
+**If a candidate passes:** same two contrasts as Phase 3B (paired 953 runs, primary; all usable runs minus the mean of P3, secondary), not targeted runs. "Runs gain space" is claimed only if both intervals are above zero. Types at 99.5%, only as a description. Sensitivities: estimated defenders included, without Auckland.
+**If neither passes:** no value for real runs is reported with these measures. The project keeps the answer it has, and says that two further measures were tried.
+
+# Phase 6: when, where and for what do players sprint? (written 2026-12-26, before computing)
+
+**Origin.** A post by Tom Allen on two of his papers. *Is it as simple as run more, win more?* (Allen et al. 2025, 3,379 Premier League matches): sprint distance and final position rs = 0.32, home and away running r = 0.68-0.75. *Possession in motion* (Allen et al. 2026, 1,675 matches): sprint distance and points r = 0.25, possession r = 0.74, running per minute in possession r = -0.22 to -0.57. Allen asks coaches when, where and for what they want sprints. Season totals cannot say. Tracking and events can describe it. Twenty matches cannot test whether sprinting wins, and we do not try to: the winner minus loser difference is shown with its interval, as context only.
+
+**Sprint.** At least 0.7 s in a row above 25 km/h, on frames without tracking errors, outfield players. Possession from the events (never the tracking label). Everything is repeated on sprints detected by the camera for at least 80% of frames.
+
+**Description (no test).** Share of sprint metres by possession (own, opponent, no team), by phase of play, by third; share of in-possession sprint metres inside a logged off-ball run, by run type and served or not. Match bootstrap intervals.
+
+**H6 "if my opponent runs, I run".** For each sprint, take the nearest outfield opponent at its start. Does this opponent exceed 20 km/h between the start and one second after the end? *Control:* at the same moment, a random team-mate of the sprinter who stays below 15 km/h in that window, and the opponent nearest to them (not the same opponent). *Criterion:* the difference in shares has a 95% match-bootstrap interval above zero. We also report the same for sprints with and without the ball in the team.
+
+**Profiles in the app.** Season averages from the SkillCorner file, percentiles inside the position group, at least 5 matches. No league table. A season average of a few matches is noisy, so each percentile carries a 95% range: the average plus or minus 1.96 times the match-to-match SD over the square root of the matches, read on the same scale. The SD is estimated from our own tracking in the 20 matches (pooled within player, as a coefficient of variation per role). Metrics whose range covers most of the scale are shown as such, not hidden.
