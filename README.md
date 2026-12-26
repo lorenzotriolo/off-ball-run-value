@@ -1,4 +1,6 @@
-# What is an unserved run worth?
+# Off-Ball Run Value
+
+**What is an unserved run worth?**
 
 A forward sprints in behind and the pass goes elsewhere. The run cost energy, but event data barely records it. This project asks **what an off-ball run costs physically, and how much space it creates for team-mates when the runner is not served**. It uses 20 matches of [SkillCorner Open Data](https://github.com/SkillCorner/opendata) (A-League 2024/25).
 
@@ -61,4 +63,4 @@ The paper is written in LaTeX. To rebuild its PDF, put [Tectonic](https://tecton
 
 [Lorenzo Triolo](https://lorenzotriolo.github.io/)
 
-Data: SkillCorner Open Data, MIT licence ([LICENSE-DATA.txt](LICENSE-DATA.txt)). `app/index.html` contains short excerpts of it.
+Code: MIT licence ([LICENSE](LICENSE)). Data: SkillCorner Open Data, MIT licence ([LICENSE-DATA.txt](LICENSE-DATA.txt)). `app/index.html` contains short excerpts of it.

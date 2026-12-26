@@ -20,7 +20,7 @@ Clarifications: 65% "unserved" means not targeted (not received: 72.5%). The sin
 
 ## Decisions
 - Data pinned to opendata commit `4340d274`; `data/` is git-ignored; download via `scripts/download_data.py` (LFS checksums verified).
-- Speed and acceleration thresholds: SkillCorner Physical glossary, male values.
+- Speed and acceleration thresholds: SkillCorner Physical glossary, male values (in `config.toml`).
 - Open: the glossary describes physical v3 and v4, which count accelerations differently. The version behind the CSV is not stated, so acceleration counts must not be compared with ours until checked.
 
 ## Machine
@@ -142,7 +142,6 @@ Delivered: `README.md`, `METHODS.md`, `report/report.pdf` (2 pages), `app/index.
 - Same machine and same operating system. Not tried on Linux or macOS.
 - The PDF needs the Tectonic LaTeX engine (0.17.0 used); without it the step warns and only writes `report.tex`.
 - Clips show single runs, whose values are mostly noise. "Largest" clips are chosen for being extreme; the "typical" ones are there for balance.
-- The repository has no licence for its own code. The data licence is in `LICENSE-DATA.txt`.
 
 ## Phase 5a: cause of the P3 bias (2026-12-26)
 
