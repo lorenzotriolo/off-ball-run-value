@@ -121,7 +121,7 @@ P3 fails the rule fixed in PLAN.md. It also fails after correcting for three pla
 The interval contains 0 in every sensitivity on not-targeted runs (t0 one second earlier, extrapolated defenders, without Auckland, ball kept) and for not-received runs. The data exclude an average effect above about 0.06 points; they do not prove that it is exactly 0. Usable: 5,029 of 6,447 not-targeted runs (the rest have no detected defender within 10 m or an unusable window).
 
 **By type** (`reports/phase3b_map.csv`, 99.5% intervals; checks in `reports/phase3b_type_check.csv`, added after seeing the map):
-- *Dropping off* is the only clear one, and it is negative: -0.22 (-0.33 to -0.14), -29 m2. It survives the placebo matched on position (-0.28) and detected-only (-0.27), but not the paired comparison (-0.06, 95% -0.23 to 0.10). Read as suggestive.
+- *Dropping off* is the only clear one, and it is negative: -0.22 (-0.33 to -0.13), -29 m2. It survives the placebo matched on position (-0.28) and detected-only (-0.27), but not the paired comparison (-0.06, 95% -0.23 to 0.10). Read as suggestive.
 - *Cross receiver* +0.14 (0.01 to 0.27) disappears against the position-matched placebo (0.05, -0.05 to 0.17). No claim.
 - Overlap, underlap, cross receiver look both costly and positive on the map; the pattern is not established.
 - Targeted runs: paired +0.08 (0.03 to 0.13), secondary 0.02 (-0.02 to 0.06). The two disagree, so no claim.

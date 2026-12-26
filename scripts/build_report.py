@@ -29,7 +29,7 @@ def numbers() -> dict:
                 overlap=f"{c.hi_metres['overlap']:.0f}", behind=f"{c.hi_metres['behind']:.0f}", short=f"{c.hi_metres['coming_short']:.1f}",
                 g2=f"{g.error_m['ghost']:.2f}", cv2=f"{g.error_m['constant velocity']:.2f}", pc=f"{pc.log_loss['control']:.3f}", dist=f"{pc.log_loss['distance']:.3f}",
                 n1=f"{int(a.n):,}", main=f"{a['mean']:+.3f}", main_ci=ci(a), n2=f"{int(b.n):,}", sec=f"{b['mean']:+.3f}", sec_ci=ci(b),
-                p3=f"{p3['mean']:.3f}", p3_ci=ci(p3), drop=f"{drop['mean']:.2f}, {ci(drop, 2)} at 99.5%")
+                p3=f"{p3['mean']:.3f}", p3_ci=ci(p3), drop=f"{drop['mean']:.3f} points, 99.5% interval {ci(drop)}")
 
 
 if __name__ == "__main__":

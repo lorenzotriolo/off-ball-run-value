@@ -108,7 +108,7 @@ so the paired difference removes it. The equality of $b$ is an assumption.
 
 **Result, runs not targeted:** paired 0.007 (-0.040 to 0.061), 953 runs; all usable runs minus the mean of P3, 0.005 (-0.025 to 0.039), 5,029 runs. The interval still contains zero with estimated positions included, without Auckland, with the start one second earlier, and for runs not received.
 
-**By type,** intervals are at 99.5% because ten types are tested. Dropping off is negative (-0.22, -0.33 to -0.14). It holds against position-matched placebos but not in the paired comparison, so it is only suggestive. The positive value of cross receivers disappears against position-matched placebos. Those checks were added after seeing the map.
+**By type,** intervals are at 99.5% because ten types are tested. Dropping off is negative (-0.22, -0.33 to -0.13). It holds against position-matched placebos but not in the paired comparison, so it is only suggestive. The positive value of cross receivers disappears against position-matched placebos. Those checks were added after seeing the map.
 
 ## 8. Intervals
 
