@@ -1,6 +1,6 @@
 # State
 
-**Current phase:** 3 complete (2026-12-26). H3c not supported: result inconclusive around zero. Waiting for go-ahead on Phase 4.
+**Current phase:** 4 complete (2026-12-26), gate passed. H3c not supported: result inconclusive around zero. Extensions not started: waiting for a choice.
 
 ## Phase 0 gate
 `scripts/audit_phase0.py`: 26 facts confirmed, 2 differ (explained, corrected value asserted), 0 failed.
@@ -130,7 +130,7 @@ The interval contains 0 in every sensitivity on not-targeted runs (t0 one second
 
 ## Phase 4: portfolio (2026-12-26)
 
-**Gate passed.** The gate comes from the brief: from a clean clone, one command regenerates figures and tables. A fresh clone with a new download ran `scripts/run_all.py` to the end. All 25 tables (4,750 numbers), 5 JSON files, 4 figures and `app/index.html` are identical to the committed ones (`scripts/compare_reports.py`, byte comparison for the rest, line endings ignored). 14 tests pass in both copies. The PDF differs only in its bytes, not in the HTML it is printed from.
+**Gate passed.** The gate comes from the brief: from a clean clone, one command regenerates figures and tables. A fresh clone with a new download ran `scripts/run_all.py` to the end. All 25 tables (4,750 numbers), 5 JSON files, 4 figures and `app/index.html` are identical to the committed ones (`scripts/compare_reports.py`, byte comparison for the rest, line endings ignored). Report wording and figure 4 labels were edited after the full run; those two steps were rerun in the clone and match. 14 tests pass in both copies. The PDF differs only in its bytes, not in the HTML it is printed from.
 
 Time: 48 minutes plus the app step, 10 of them for the download. The log says 160 because the laptop slept during the app step.
 

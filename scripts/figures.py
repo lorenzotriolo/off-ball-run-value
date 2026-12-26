@@ -79,10 +79,16 @@ def cost_value():
     fig, ax = plt.subplots(figsize=(6.4, 4.1))
     ax.axhline(0, color=MUTED, lw=1)
     ax.errorbar(q.hi_metres, q["mean"], yerr=[q["mean"] - q.lo, q.hi - q["mean"]], fmt="o", color=BLUE, ecolor="#9dc8f7", ms=8, lw=2)
-    shift = {"run_ahead_of_the_ball": (7, -13), "pulling_half_space": (8, 1), "dropping_off": (8, -4), "pulling_wide": (8, -5), "coming_short": (8, 5)}
+    below = {"run_ahead_of_the_ball", "pulling_wide", "dropping_off", "behind"}  # names sit at the interval ends, clear of the marks
     for r in q.itertuples():
-        ax.annotate(label(r.group), (r.hi_metres, r.mean), xytext=shift.get(r.group, (7, 5)), textcoords="offset points", fontsize=8.5)
-    ax.set_xlim(0, 16)
+        if r.group == "pulling_half_space":  # same cost as dropping off, so its interval ends are taken
+            ax.annotate("Pulling\nhalf space", (r.hi_metres, r.mean), xytext=(-6, -8), textcoords="offset points", fontsize=8.5, ha="right", va="center")
+            continue
+        low = r.group in below
+        ax.annotate(label(r.group).replace("ahead of", "ahead\nof"), (r.hi_metres, r.lo if low else r.hi), xytext=(0, -3 if low else 3),
+                    textcoords="offset points", fontsize=8.5, ha="right" if r.group == "underlap" else "center", va="top" if low else "bottom")
+    ax.set_ylim(-0.39, 0.37)
+    ax.set_xlim(-0.6, 16)
     ax.set(xlabel="Cost: metres above 20 km/h per run", ylabel="Value for team-mates\n(points, 99.5% interval)", title="Cost and value of runs that were not targeted")
     save(fig, "4_cost_value")
 
