@@ -136,9 +136,11 @@ Time: 48 minutes plus the app step, 10 of them for the download. The log says 16
 
 Delivered: `README.md`, `METHODS.md`, `report/report.pdf` (2 pages), `app/index.html` (20 animated runs). The app is a static page, not Streamlit: it opens without a server.
 
+**Report rewritten as a LaTeX paper (2026-12-26, after the gate).** Two columns, two pages, same results. It replaces the HTML report. New step `paper_figures`; numbers still come from `reports/`. Tables and app were not touched. Rebuilding twice gives identical files. The citations of Le et al. and Spearman et al. credit ideas; Spearman was not read line by line (see PLAN.md).
+
 **Weak points**
 - Same machine and same operating system. Not tried on Linux or macOS.
-- The PDF needs a Chromium browser; without one the step warns and keeps the HTML.
+- The PDF needs the Tectonic LaTeX engine (0.17.0 used); without it the step warns and only writes `report.tex`.
 - Clips show single runs, whose values are mostly noise. "Largest" clips are chosen for being extreme; the "typical" ones are there for balance.
 - The repository has no licence for its own code. The data licence is in `LICENSE-DATA.txt`.
 

@@ -12,7 +12,7 @@ A forward sprints in behind and the pass goes elsewhere. The run cost energy, bu
 
 This does not show that unserved runs are useless. It shows that this measure, on 20 matches, cannot tell their average effect on nearby defenders from zero.
 
-**Read more:** [two-page report](report/report.pdf) · [methods, with every formula](METHODS.md) · [animated runs](app/index.html) (download the file and open it in a browser)
+**Read more:** [two-page paper](report/report.pdf) · [methods, with every formula](METHODS.md) · [animated runs](app/index.html) (download the file and open it in a browser)
 
 ## How it works
 
@@ -42,6 +42,8 @@ uv run python scripts/run_all.py
 ```
 
 This downloads the data (1.8 GB, fixed commit, checksums verified) and rebuilds every table, figure and the app. It takes about 50 minutes on a laptop with an i5-1235U, 10 of them for the download. Use `--list` to see the steps and `--from "phase3b_value"` to restart from one. Tests: `uv run pytest`.
+
+The paper is written in LaTeX. To rebuild its PDF, put [Tectonic](https://tectonic-typesetting.github.io) on the PATH or in `tools/tectonic/`. It downloads its LaTeX packages on first use. Without it, the run still writes `report/report.tex` and warns that the PDF was not rebuilt.
 
 | Path | Content |
 |---|---|
