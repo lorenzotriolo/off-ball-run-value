@@ -90,3 +90,8 @@ ball_speed_ms = 18.0
 match_neighbours = 10
 seed = 33
 n_bootstrap = 4000
+
+[placebo_cause]
+per_window = 3                # controls per P3 window
+long_lead_frames = 60
+seed = 51

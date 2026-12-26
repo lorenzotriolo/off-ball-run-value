@@ -131,3 +131,25 @@ Pressing coordination; small GNN receiver model (only if it beats logistic regre
   - *Sensitivities, same contrast:* not received; targeted runs; t0 one second earlier; extrapolated defenders included (runs and placebos); without Auckland; ball kept at t1.
   - *Map:* per run type, mean effect minus mean P3, against high-intensity metres. Raw, and adjusted by linear regression for ball x, defenders ahead, phase and score. Ten types: intervals at 99.5% (Bonferroni) decide which types differ from 0. By role and phase: descriptive.
 - Phase 3e, outcome of the second plan: primary 0.007 (-0.040 to 0.061), secondary 0.005 (-0.025 to 0.039): inconclusive around zero, H3c not supported. The per-type checks against position-matched P1 were added after seeing the map and are labelled post hoc.
+
+# Phase 5a: why does placebo P3 miss zero? (written 2026-12-26, before computing any of the controls below)
+
+**What is already known.** P3 = -0.035 (-0.063 to -0.009), 1,645 usable windows, seen in both halves of the matches. The first diagnosis showed that random windows (P1) read +0.040 when the team loses the ball within 4 s and -0.002 when it keeps it. H2 below was suggested by that table, so it is not a fresh idea tested on fresh data. P1 is matched to the state at the start of runs, not to the state 4 s earlier.
+
+**Rule.** Only placebo windows are computed. The effect of real runs is not recomputed and the main result is not changed by anything found here.
+
+**Hypotheses, as a ladder.** Each step adds one property of P3. Controls are idle attackers with nobody running within 25 m, exactly as in P1, three per P3 window, matched on own position and ball position.
+- *H1, state.* The bias belongs to the positions where P3 windows happen. Control C1: matched to the P3 state.
+- *H2, selection on the future.* P3 exists only if the team still has the ball 4 s later. Control C2: as C1, and the same team has the ball at t0 + 4 s.
+- *H3, moment.* Something about the moments before runs, for every attacker. O: other idle attackers at the same t0 as P3, compared with their own C2-type controls (M).
+- *H4, player.* Something about the player who will run: P3 - C2 differs from 0 while O - M does not.
+- *H5, noise.* Ghost draws use one residual pool. If defenders before a run are more predictable than the pool, the ghost arm is too noisy and the value is biased because control is not linear. Test: P3 again without residual draws. With d = effect(no noise) - effect(noise) and q = observed / drawn mean squared residual, the bias is about -(1 - q) d.
+- *Lead time (descriptive).* The same placebo 6 s before the run. A bias caused by early reactions to the run should shrink; one caused by the situation should not.
+
+**Decision.** Match bootstrap, 95%, same draws on both sides of a difference.
+- H1 or H2 explains P3 if its control has an interval below 0, its point estimate is at least half of P3, and P3 minus the control contains 0. Same sign in both halves of the matches.
+- H3 or H4 is supported if the corresponding difference excludes 0, with the same sign in both halves.
+- H5 explains P3 if the implied bias is at least half of P3 with the same sign.
+- If nothing passes, the cause stays unknown and is reported so. Five hypotheses are tested, so a single narrow pass is called suggestive.
+
+**Consequence.** If a cause is found, the assumption behind the paired comparison (same bias before and during the run) is reviewed in words. Any corrected estimate of real runs needs its own plan first.

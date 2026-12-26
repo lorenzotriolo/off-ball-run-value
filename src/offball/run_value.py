@@ -119,6 +119,7 @@ class Valuer:
         gap = truth[[f"dx{H}", f"dy{H}"]].to_numpy() - pred
         me = self.pos[t0, runner] * side
         return out | dict(n_near=n_near, n_swapped=len(near), all_seen=all_seen, gap_x=gap[:, 0].mean(), gap_y=gap[:, 1].mean(),
+                          gap_sq=(gap ** 2).sum(1).mean(), pool_sq=np.mean([(self.pool[k] ** 2).sum(1).mean() for k in b]),
                           kept_ball=bool(s.poss[t1] == side), x=me[0], y=me[1], ball_x=s.ball[t0, 0] * side,
                           defenders_ahead=int((self.pos[t0, rows.defender, 0] * side > me[0]).sum()))
 
