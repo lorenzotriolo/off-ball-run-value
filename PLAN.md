@@ -212,3 +212,17 @@ Value = 100 * sum u(s) C(s) / sum w(s). The denominator is fixed, so scenes with
 **Profiles in the app.** Season averages from the SkillCorner file, percentiles inside the position group, at least 5 matches. No league table. A season average of a few matches is noisy, so each percentile carries a 95% range: the average plus or minus 1.96 times the match-to-match SD over the square root of the matches, read on the same scale. The SD is estimated from our own tracking in the 20 matches (pooled within player, as a coefficient of variation per role). Metrics whose range covers most of the scale are shown as such, not hidden.
 
 **Outcome (2026-12-26).** *H6 passes.* The nearest opponent exceeds 20 km/h in 73% of sprints, against 8% for the control: +64 points (63 to 66). Seen by the camera only: +61 (57 to 63). The control team-mate is slow by definition, so this shows that fast opponents are found next to sprinters, not who follows whom. After the first run and before the app was built, three definitions were corrected: sprint metres per observed minute in the match comparison (gaps in the footage hit both teams), and the thresholds for accelerations (8 frames) and peak speed (99.9th percentile), so that our counts resemble the season file. The last two only affect the ranges of the profiles. A table of runs by type (per match, targeted, received) was added after reading Allen et al. 2026b on runs in behind.
+
+# Phase 7: teams, and an app that explains itself
+Fixed on 2026-12-26 before computing any team number.
+
+**Team profiles.** Descriptive, from the season files, so they rest on about 23 to 29 matches per team and not on our 20.
+- *Physical value of a team:* total over its rows / total minutes, with weights `count_match` x minutes. Read as "per outfield player". Only performances above 60 minutes are in the files, so substitutes are missing.
+- *Runs of a team:* runs per 30 minutes with the ball, weighted by `performance_count` x minutes with the ball, times 10 outfield players.
+- *Interval:* value +/- 1.96 x cv x league mean / sqrt(matches), where matches = minutes / 900 and cv is the match-to-match variation of a *team* around its own mean in our 20 matches (40 team-matches, 27 degrees of freedom). It assumes that this variation is the same for all teams.
+- *Position in the league* is shown as a rank from 1 to 13, with the ranks reached at the two ends of the interval. Higher means more, not better.
+- *Check on roles:* the same ranking after comparing each row with the league mean of its position. If Spearman between the two is below 0.8 for a metric, the app says so.
+
+**H7, exploratory: does the A-League look like the Premier League studies?** Pearson r over 13 teams between final points and (a) sprint metres per 90, (b) runs in behind per 30 minutes with the ball, (c) share of possession, the three quantities in Allen et al. 2025, 2026 and 2026b. Fisher 95% interval. With 13 teams only |r| above 0.55 differs from zero, so *no outcome confirms or refutes those studies*; we only say whether the interval contains their value. No other metric is tested against points. Table: regular season, 26 matches (Wikipedia, from the A-Leagues ladder). The season files probably include finals.
+
+**App.** Landing page, Teams, Research and Method are added. The demo of pitch control on the Method page must match the Python code within 0.01 points on a real scene (test).
