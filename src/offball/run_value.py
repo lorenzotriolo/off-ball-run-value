@@ -106,10 +106,11 @@ class Valuer:
                                  ("B", self.pos[t0, mate] + self.vel[t0, mate] * self.travel, self.vel[t0, mate], s.ball[t0])):
             M = influence(p * side, v * side, ball * side).sum(1)
             D = D0 if name == "A" else influence(self.pos[t1, rest] * side, self.vel[t1, rest] * side, ball * side).sum(1)
-            value = lambda q: 100 * self.w @ (M / (M + D + influence(q, zero, ball * side).sum(1) + 1e-300))  # noqa: E731, B023
-            out["real_" + name] = value(real)
-            out["ghost_" + name] = np.mean([value(q) for q in ghosts])
-            out["effect_" + name] = out["real_" + name] - out["ghost_" + name]
+            share = lambda q: M / (M + D + influence(q, zero, ball * side).sum(1) + 1e-300)  # noqa: E731, B023
+            s_real, s_ghost = share(real), np.mean([share(q) for q in ghosts], axis=0)
+            out["real_" + name] = 100 * self.w @ s_real
+            out["effect_" + name] = 100 * self.w @ (s_real - s_ghost)  # percentage points of danger-weighted space
+            out["area_" + name] = R["grid_m"] ** 2 * (s_real - s_ghost).sum()  # m2, no danger weights
         gap = truth[[f"dx{H}", f"dy{H}"]].to_numpy() - pred
         me = self.pos[t0, runner] * side
         return out | dict(n_near=n_near, n_swapped=len(near), all_seen=all_seen, gap_x=gap[:, 0].mean(), gap_y=gap[:, 1].mean(),
