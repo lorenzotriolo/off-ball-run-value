@@ -1,0 +1,33 @@
+case,measure,contrast,n,mean,lo,hi,matches_positive
+not targeted (main),effect_B,paired,953,0.0073,-0.0397,0.0606,9
+not targeted (main),effect_B,all runs - P3,5029,0.005,-0.0248,0.0387,10
+not targeted (main),effect_B,raw,5029,-0.0299,-0.0508,-0.0104,6
+not targeted (main),area_B,paired,953,2.5743,-1.1882,6.9699,11
+not targeted (main),area_B,all runs - P3,5029,1.8444,-0.6632,4.6844,11
+not targeted (main),area_B,raw,5029,-0.5788,-2.1796,0.8735,9
+not received,effect_B,paired,1063,0.0179,-0.0279,0.0669,10
+not received,effect_B,all runs - P3,5632,0.01,-0.0202,0.0456,9
+not received,area_B,paired,1063,2.5758,-1.0587,6.5073,12
+not received,area_B,all runs - P3,5632,2.1027,-0.4215,4.9972,12
+targeted,effect_B,paired,493,0.0816,0.0319,0.1248,13
+targeted,effect_B,all runs - P3,2447,0.019,-0.0169,0.059,11
+targeted,effect_B,raw,2447,-0.0159,-0.0403,0.0096,9
+targeted,area_B,paired,493,5.7914,1.6991,9.3396,13
+targeted,area_B,all runs - P3,2447,2.2675,-0.4533,5.3948,11
+targeted,area_B,raw,2447,-0.1557,-1.869,1.6477,9
+t0 one second earlier,effect_B,paired,978,-0.0092,-0.0568,0.0363,10
+t0 one second earlier,effect_B,all runs - P3,4557,-0.0133,-0.0432,0.0176,9
+t0 one second earlier,area_B,paired,978,0.0378,-3.2054,3.2327,9
+t0 one second earlier,area_B,all runs - P3,4557,0.0812,-2.4149,2.6855,9
+extrapolated defenders included,effect_B,paired,1406,0.0009,-0.039,0.0413,8
+extrapolated defenders included,effect_B,all runs - P3,5593,0.0121,-0.0166,0.0422,12
+extrapolated defenders included,area_B,paired,1406,2.3669,-0.8803,5.5814,14
+extrapolated defenders included,area_B,all runs - P3,5593,2.8846,0.6135,5.3158,14
+without Auckland,effect_B,paired,644,-0.0034,-0.0645,0.0671,5
+without Auckland,effect_B,all runs - P3,3266,-0.0053,-0.0393,0.033,5
+without Auckland,area_B,paired,644,2.1723,-3.0986,8.5834,7
+without Auckland,area_B,all runs - P3,3266,1.3193,-1.6262,4.828,7
+ball kept at t1,effect_B,paired,892,0.0046,-0.0455,0.0596,10
+ball kept at t1,effect_B,all runs - P3,4745,0.0034,-0.0272,0.0374,10
+ball kept at t1,area_B,paired,892,2.8438,-1.0767,7.2561,11
+ball kept at t1,area_B,all runs - P3,4745,1.8213,-0.7383,4.6425,10

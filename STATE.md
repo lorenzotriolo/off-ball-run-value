@@ -1,6 +1,6 @@
 # State
 
-**Current phase:** 3B stopped at the placebo gate (2026-12-26): one of three placebos misses zero. The value of real runs has NOT been computed. Waiting for a decision.
+**Current phase:** 3 complete (2026-12-26). H3c not supported: result inconclusive around zero. Waiting for go-ahead on Phase 4.
 
 ## Phase 0 gate
 `scripts/audit_phase0.py`: 26 facts confirmed, 2 differ (explained, corrected value asserted), 0 failed.
@@ -97,7 +97,7 @@ Better in 20/20 matches at every horizon; same conclusion with extrapolated rows
 
 **Corrected on 2026-12-26.** The possession label inside the tracking file contradicts the runner's team in about 15% of logged runs, so attackers and defenders were swapped there. Possession now comes from phases, runs and possession events (`offball.events.possession`), with an assertion. All ghost and placebo results here are recomputed. Phase 1 TIP/OTIP rates still use the tracking label: the choice moves mean rates by about 1% (Spearman between the two 0.97).
 
-## Phase 3B: stopped at the placebo gate
+## Phase 3B: value of unserved runs
 **Second ghost** (trained on defenders > 15 m from any runner, with flags for a run elsewhere): mean error 1.78 m at 2 s on unseen matches; mean bias in windows with a logged run 0.008 m.
 
 **Placebo effects** (percentage points of danger-weighted space; version B, `reports/phase3b_placebo.csv`). Expected: 0.
@@ -108,7 +108,25 @@ Better in 20/20 matches at every horizon; same conclusion with extrapolated rows
 | P2 same window, other player | 0.007 (-0.037 to 0.052) | -0.005 (-0.028 to 0.021) |
 | P3 same player 4 s before | **-0.046 (-0.076 to -0.017)** | **-0.035 (-0.063 to -0.009)** |
 
-P3 fails the rule fixed in PLAN.md. It also fails after correcting for three placebos (-0.082 to -0.012), without any single match, and with all near defenders detected. This is a real, small bias before runs start. Its cause is not known. The value of real runs has NOT been computed.
+P3 fails the rule fixed in PLAN.md. It also fails after correcting for three placebos (-0.082 to -0.012), without any single match, and with all near defenders detected. This is a real, small bias before runs start. Its cause is not known. A second plan was fixed in PLAN.md (commit 5146dd4) before any real run was read.
 
-## Next: decision needed
-Proposal: keep the estimator and measure each run against its own past: effect of the run minus the P3 effect of the same player 4 s earlier. Claim only if the interval of that difference is above 0. Label it as decided after a failed placebo. Limit: P3 exists for about 1 run in 6. Fix it in PLAN.md before running `scripts/phase3b_effects.py runs`.
+**Main result: H3c is not supported.** Everything here was decided after a failed placebo. Unit: percentage points of danger-weighted space controlled by team-mates 2 s after the run starts; the average scene is about 40 points. `reports/phase3b_value.csv`.
+
+| Not-targeted runs | n | Effect (95% CI) |
+|---|---|---|
+| **Primary: run minus same player 4 s earlier** | 953 | **0.007 (-0.040 to 0.061)** |
+| Secondary: all usable runs minus mean P3 | 5,029 | 0.005 (-0.025 to 0.039) |
+| Primary, unweighted area | 953 | 2.6 m2 (-1.2 to 7.0) |
+
+The interval contains 0 in every sensitivity on not-targeted runs (t0 one second earlier, extrapolated defenders, without Auckland, ball kept) and for not-received runs. The data exclude an average effect above about 0.06 points; they do not prove that it is exactly 0. Usable: 5,029 of 6,447 not-targeted runs (the rest have no detected defender within 10 m or an unusable window).
+
+**By type** (`reports/phase3b_map.csv`, 99.5% intervals; checks in `reports/phase3b_type_check.csv`, added after seeing the map):
+- *Dropping off* is the only clear one, and it is negative: -0.22 (-0.33 to -0.14), -29 m2. It survives the placebo matched on position (-0.28) and detected-only (-0.27), but not the paired comparison (-0.06, 95% -0.23 to 0.10). Read as suggestive.
+- *Cross receiver* +0.14 (0.01 to 0.27) disappears against the position-matched placebo (0.05, -0.05 to 0.17). No claim.
+- Overlap, underlap, cross receiver look both costly and positive on the map; the pattern is not established.
+- Targeted runs: paired +0.08 (0.03 to 0.13), secondary 0.02 (-0.02 to 0.06). The two disagree, so no claim.
+
+**Limits.** Only defenders within 10 m and only 2 s after the logged start; reactions before the start are inside the ghost's inputs; swapped defenders have no velocity; offside ignored; runs are pre-selected as passing options.
+
+## Next: Phase 4
+Lead with the solid results: cost (59% of high-intensity run metres are on runs not targeted), pitch control, ghost, and the placebo story that ends in "no measurable average gain". `scripts/phase3b_figure.py` needs matplotlib, which is not yet a project dependency.

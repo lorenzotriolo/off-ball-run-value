@@ -130,3 +130,4 @@ Pressing coordination; small GNN receiver model (only if it beats logistic regre
   - *Secondary measure:* the same effect without danger weights, in m2 controlled by team-mates. It separates "no space" from "space in harmless places".
   - *Sensitivities, same contrast:* not received; targeted runs; t0 one second earlier; extrapolated defenders included (runs and placebos); without Auckland; ball kept at t1.
   - *Map:* per run type, mean effect minus mean P3, against high-intensity metres. Raw, and adjusted by linear regression for ball x, defenders ahead, phase and score. Ten types: intervals at 99.5% (Bonferroni) decide which types differ from 0. By role and phase: descriptive.
+- Phase 3e, outcome of the second plan: primary 0.007 (-0.040 to 0.061), secondary 0.005 (-0.025 to 0.039): inconclusive around zero, H3c not supported. The per-type checks against position-matched P1 were added after seeing the map and are labelled post hoc.

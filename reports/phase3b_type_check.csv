@@ -1,0 +1,41 @@
+type,check,n,mean,lo,hi,matches_positive
+behind,P1 of this type (should be 0),326,0.0189,-0.0499,0.1032,10
+behind,run - P1 matched on position,351,-0.0322,-0.1285,0.0452,11
+behind,run - same player 4 s earlier,70,0.0301,-0.085,0.1569,13
+behind,"run - P1, near defenders all detected",274,-0.0339,-0.1555,0.0677,10
+coming_short,P1 of this type (should be 0),581,-0.0167,-0.0656,0.0377,8
+coming_short,run - P1 matched on position,667,-0.0281,-0.0894,0.0351,9
+coming_short,run - same player 4 s earlier,181,0.075,-0.0078,0.1696,13
+coming_short,"run - P1, near defenders all detected",536,-0.0266,-0.0931,0.0459,9
+cross_receiver,P1 of this type (should be 0),463,0.0574,-0.021,0.1301,13
+cross_receiver,run - P1 matched on position,542,0.0492,-0.0547,0.1732,13
+cross_receiver,run - same player 4 s earlier,106,-0.043,-0.2941,0.1787,6
+cross_receiver,"run - P1, near defenders all detected",451,0.1002,-0.0016,0.2071,15
+dropping_off,P1 of this type (should be 0),409,0.023,-0.0379,0.0848,10
+dropping_off,run - P1 matched on position,357,-0.2785,-0.4216,-0.1692,1
+dropping_off,run - same player 4 s earlier,47,-0.064,-0.2309,0.101,7
+dropping_off,"run - P1, near defenders all detected",345,-0.2705,-0.3985,-0.1653,1
+overlap,P1 of this type (should be 0),135,0.0032,-0.1293,0.1152,11
+overlap,run - P1 matched on position,128,0.077,-0.1304,0.3437,10
+overlap,run - same player 4 s earlier,19,0.0354,-0.1131,0.2192,6
+overlap,"run - P1, near defenders all detected",116,0.0863,-0.1257,0.35,10
+pulling_half_space,P1 of this type (should be 0),172,0.0167,-0.0536,0.0715,13
+pulling_half_space,run - P1 matched on position,181,-0.1273,-0.2826,-0.0197,4
+pulling_half_space,run - same player 4 s earlier,62,0.0926,-0.1039,0.2924,10
+pulling_half_space,"run - P1, near defenders all detected",136,-0.1496,-0.351,-0.0032,5
+pulling_wide,P1 of this type (should be 0),249,-0.059,-0.1542,0.0256,7
+pulling_wide,run - P1 matched on position,247,-0.0603,-0.2109,0.0915,8
+pulling_wide,run - same player 4 s earlier,68,-0.057,-0.1803,0.0695,8
+pulling_wide,"run - P1, near defenders all detected",201,-0.0671,-0.2233,0.1046,8
+run_ahead_of_the_ball,P1 of this type (should be 0),1331,-0.0222,-0.0565,0.0151,8
+run_ahead_of_the_ball,run - P1 matched on position,1496,-0.0073,-0.0662,0.0508,10
+run_ahead_of_the_ball,run - same player 4 s earlier,244,-0.0335,-0.1016,0.0399,8
+run_ahead_of_the_ball,"run - P1, near defenders all detected",1248,0.0073,-0.0501,0.0592,11
+support,P1 of this type (should be 0),721,0.0319,-0.0298,0.1119,12
+support,run - P1 matched on position,907,-0.0449,-0.1501,0.0546,9
+support,run - same player 4 s earlier,123,-0.0289,-0.1904,0.1209,10
+support,"run - P1, near defenders all detected",726,-0.0169,-0.134,0.0826,10
+underlap,P1 of this type (should be 0),139,-0.0241,-0.0868,0.0425,10
+underlap,run - P1 matched on position,153,0.1076,-0.0456,0.2533,13
+underlap,run - same player 4 s earlier,33,0.2439,-0.0365,0.543,10
+underlap,"run - P1, near defenders all detected",139,0.121,-0.0494,0.2818,13
