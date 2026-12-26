@@ -153,3 +153,5 @@ Pressing coordination; small GNN receiver model (only if it beats logistic regre
 - If nothing passes, the cause stays unknown and is reported so. Five hypotheses are tested, so a single narrow pass is called suggestive.
 
 **Consequence.** If a cause is found, the assumption behind the paired comparison (same bias before and during the run) is reviewed in words. Any corrected estimate of real runs needs its own plan first.
+
+**Added after the first pass (2026-12-26).** By the rule, H1 passes (C1 -0.024) and H4 passes narrowly (-0.040, -0.075 to -0.002). They do not fit together well, and C2 is less negative than C1, the opposite of the P1 table that suggested H2. Controls are random draws, so C1 and C2 are drawn again with two new seeds. *Rule fixed before the redraw:* H1 is kept only if it passes again on the new draws alone, against the same P3 windows. H4 uses O and M, which have one possible draw per window or are far fewer; it stays "suggestive" at best.

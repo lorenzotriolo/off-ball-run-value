@@ -1,4 +1,5 @@
 """Controls that isolate why P3 (same player 4 s before the run) misses zero. Placebo windows only. Plan: PLAN.md, Phase 5a."""
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 
@@ -34,6 +35,23 @@ def matched(target: pd.DataFrame, pool: pd.DataFrame, rng) -> pd.DataFrame:
     return pool.iloc[pick][["t0", "runner"]].assign(event_id=np.repeat(target.event_id.to_numpy(), C["per_window"]))
 
 
+def redraw(match_id: int, danger: np.ndarray) -> pd.DataFrame:
+    """C1 and C2 again with new seeds: is the first verdict an accident of the draw?"""
+    v = Valuer(match_id, danger)
+    d = pd.read_parquet(PROCESSED / "placebo_cause.parquet").query("match_id == @match_id and kind == 'P3'")
+    p3 = d[["t0", "runner", "event_id"]].reset_index(drop=True)
+    p3[STATE] = [v._state(t, r) for t, r in zip(p3.t0, p3.runner)]
+    pool = idle(v, np.arange(0, v.s.n_frames - H, CONFIG["ghost"]["stride_frames"]))
+    out = []
+    for seed in C["redraw_seeds"]:
+        rng = np.random.default_rng([seed, match_id])
+        out += [matched(p3, pool, rng).assign(kind="C1"), matched(p3, pool[pool.keeps], rng).assign(kind="C2")]
+    w = pd.concat(out, ignore_index=True).merge(pool[["t0", "runner", "keeps"]], on=["t0", "runner"], validate="many_to_one")
+    one = w.drop_duplicates(["t0", "runner"]).reset_index(drop=True)  # a window drawn twice is computed once
+    e = pd.concat([one[["t0", "runner"]], pd.DataFrame([v.effect(int(t), int(r)) or {} for t, r in zip(one.t0, one.runner)])], axis=1)
+    return w.merge(e, on=["t0", "runner"], validate="many_to_one").assign(match_id=match_id)
+
+
 def one_match(match_id: int, danger: np.ndarray) -> pd.DataFrame:
     v = Valuer(match_id, danger)
     s, rng = v.s, np.random.default_rng([C["seed"], match_id])
@@ -59,7 +77,9 @@ def one_match(match_id: int, danger: np.ndarray) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
+    mode = sys.argv[1]
+    f, name = {"controls": (one_match, "placebo_cause"), "redraw": (redraw, "placebo_cause_redraw")}[mode]
     with ProcessPoolExecutor(CONFIG["tracking"]["n_workers"]) as ex:
-        d = pd.concat(ex.map(partial(one_match, danger=np.load(PROCESSED / "danger.npy")), match_ids()), ignore_index=True)
-    d.to_parquet(PROCESSED / "placebo_cause.parquet", index=False)
+        d = pd.concat(ex.map(partial(f, danger=np.load(PROCESSED / "danger.npy")), match_ids()), ignore_index=True)
+    d.to_parquet(PROCESSED / f"{name}.parquet", index=False)
     print("windows", d.kind.value_counts().to_dict(), "| usable", d.groupby("kind").effect_B.count().to_dict())
