@@ -163,5 +163,24 @@ Delivered: `README.md`, `METHODS.md`, `report/report.pdf` (2 pages), `app/index.
 
 **What it means for the main result.** The bias is not constant: it changes with the lead time, the player and what happens next. So the assumption behind the paired comparison (same bias 4 s before and during the run) is weaker than we thought. The conclusion holds for any bias between 0 and that of P3: not-targeted runs read -0.030 with no correction and +0.005 after removing all of it. A larger negative bias during runs could still hide a gain, and this cannot be excluded.
 
+## Phase 5b: positive control (2026-12-26)
+
+**Not passed: the measure has the wrong sign for a defender pulled out of position.** Known displacements were injected in the real scene of every usable not-targeted run. `reports/phase5_positive_control*.csv`, `reports/phase5_danger_profile.csv`.
+
+| Displacement, paired design (needed: 0.072) | Response (95% CI) |
+|---|---|
+| Nearest defender follows the runner, 2 m | 0.046 (0.029 to 0.062); 80% power at 3.2 m |
+| All near defenders follow, 1 m | 0.115 (0.102 to 0.127); 80% power at 0.6 m |
+| Nearest defender pulled 2 m away from goal | -0.074 (-0.090 to -0.058) |
+| Nearest defender removed | 0.933 (0.874 to 1.002) |
+
+- *Cause:* the danger surface is flat. 29% of the weight is in the attacking team's own half, 33% in the last 16 m. Not a bug: in a synthetic scene that counts only the last 22 m the same move is a gain.
+- *By the rule fixed in PLAN.md the null is uninformative* about space opened by displaced defenders.
+- *What the measure does react to:* all near defenders shifting towards the runner. If the P3 bias cancels, an average shift above about 0.5 m is unlikely.
+- *What it does not exclude:* one marker dragged by 2-3 m, or a gap opened behind a defender who steps out. The second is counted as a loss.
+- *Values by type* use the same weights and inherit the problem.
+
+**Proposal, Phase 5c.** Weights that count only what a pass would add: max(0, w(s) - w(ball)). It must pass the positive control and the placebos before it is applied to any real run, with a plan committed first. It would be a second measure chosen after a null result, and must be labelled so.
+
 ## Next: extensions (to be chosen)
 1. From the brief: coordinated pressing; receiver model with a small GNN, only if it beats logistic regression; body orientation on 2 matches.

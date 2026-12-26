@@ -1,0 +1,5 @@
+injected,design,n,mean,lo,hi,matches_positive
+follow 2 m,paired,953,0.0532,0.0095,0.1052,14
+follow 2 m,all runs - P3,5029,0.0157,-0.0136,0.0486,11
+pulled out 2 m,paired,953,-0.0664,-0.1151,-0.0102,4
+pulled out 2 m,all runs - P3,5029,-0.079,-0.1093,-0.0442,3

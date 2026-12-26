@@ -110,6 +110,23 @@ so the paired difference removes it. The equality of $b$ is an assumption, and t
 
 **By type,** intervals are at 99.5% because ten types are tested. Dropping off is negative (-0.22, -0.33 to -0.13). It holds against position-matched placebos but not in the paired comparison, so it is only suggestive. The positive value of cross receivers disappears against position-matched placebos. Those checks were added after seeing the map.
 
-## 8. Intervals
+## 8. Positive control
+
+Placebos ask for zero when nothing happens. This test asks for a response when something does. In the real scene of each usable run not targeted, a near defender at $q$ is moved by $d$ metres towards a point $a$ (never past it), or away from it:
+
+$$q'=q\pm d\,\frac{a-q}{|a-q|},\qquad \text{response}=V(q')-V(q)$$
+
+The ghost arm does not change, so the forecast noise cancels exactly. The standard error of the main estimate is $SE=(hi-lo)/3.92$. An effect is found with 80% power if it exceeds $(1.96+0.84)\,SE=2.8\,SE$, which is 0.072 points in the paired design and 0.045 in the secondary one.
+
+| Displacement (paired design) | Response | 80% power at |
+|---|---|---|
+| nearest defender follows the runner, 2 m | 0.046 (0.029 to 0.062) | 3.2 m |
+| all near defenders follow, 1 m | 0.115 (0.102 to 0.127) | 0.6 m |
+| nearest defender pulled 2 m away from goal | -0.074 (-0.090 to -0.058) | wrong sign |
+| nearest defender removed | 0.933 (0.874 to 1.002) | yes |
+
+We had predicted a positive sign in the third row. It is negative because $w(s)$ is flat: 29% of the weight lies in the attacking team's own half, 38% between the halfway line and 36 m, 33% in the last 16 m. $w$ is the value of having the ball at $s$, and even harmless possession has some value. The space given near goal is outweighed by the space taken in midfield. By the rule fixed in `PLAN.md`, the null result is therefore uninformative about defenders pulled out of position. In the secondary design even 5 m of following by one defender (0.025) stays below what is detectable.
+
+## 9. Intervals
 
 Rows from one match are not independent, so we resample matches. Draw 20 matches with replacement, recompute the statistic, repeat 4,000 times and take the 2.5% and 97.5% quantiles. Differences between models or groups use the same draws on both sides. With 20 matches these intervals are approximate, and probably a little narrow.

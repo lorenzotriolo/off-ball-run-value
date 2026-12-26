@@ -53,3 +53,18 @@ def test_value_and_placebos():
 def test_cause_share():
     c = pd.read_csv(REPORTS / "phase5_placebo_cause.csv").set_index("row")["mean"]
     assert 0.3 < c["C1 redraw"] / c["P3"] < 0.45 and 0.35 < c["C2 redraw"] / c["P3"] < 0.45  # "about 40%"
+
+
+def test_positive_control():
+    k = read("phase5_positive_control", design="paired").set_index(["shift", "metres"])
+    follow, everyone, out = k.loc[("follow", 2.0)], k.loc[("follow, all", 1.0)], k.loc[("pulled out", 2.0)]
+    assert f"must reach {follow.needed:.3f} points" in TEXT
+    assert f"2 m | {follow.response:+.3f} | no, it takes {follow.metres_at_80_power:.1f} m" in TEXT and not follow.detectable
+    assert f"1 m | {everyone.response:+.3f} | yes, from {everyone.metres_at_80_power:.1f} m" in TEXT and everyone.detectable
+    assert f"away from goal | {out.response:.3f} |" in TEXT
+    assert 0.45 < everyone.metres_at_upper_bound < 0.55  # "about half a metre"
+    assert f"disappears | {k.response['removed'].iloc[0]:+.3f} |" in TEXT
+    own = read("phase5_danger_profile", zone="own half").share_of_weight.iloc[0]
+    assert f"{own:.0%} of them lie in the attacking team's own half" in TEXT
+    t = pd.read_csv(REPORTS / "phase3_unserved_hi_share.csv", index_col=0).loc["targeted"]
+    assert f"those are {t.share_of_runs:.0%} of the runs" in TEXT and f"{t.hi_metres_if_yes:.1f} m against {t.hi_metres_if_not:.1f} m" in TEXT

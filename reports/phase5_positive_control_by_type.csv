@@ -1,0 +1,11 @@
+event_subtype,follow 2,pulled out 2,removed
+behind,0.058,-0.0164,0.7553
+coming_short,0.0667,-0.0536,0.7414
+cross_receiver,0.0411,-0.1267,1.3201
+dropping_off,-0.2153,-0.2667,1.7394
+overlap,-0.0922,-0.1581,1.1057
+pulling_half_space,0.0499,-0.0472,0.716
+pulling_wide,-0.0404,-0.0721,0.9959
+run_ahead_of_the_ball,0.0448,-0.0414,0.7891
+support,-0.0192,-0.1101,1.0335
+underlap,0.0452,-0.0549,0.6496

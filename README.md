@@ -10,11 +10,11 @@
 
 ## The answer in three lines
 
-1. **Most of the effort goes unserved.** Of all metres above 20 km/h in logged off-ball runs, 59% (95% interval 57 to 62%) belong to runs that no pass targeted.
-2. **We found no measurable average gain of space for team-mates.** The change is +0.007 points (-0.040 to 0.061), on a scale where an average scene is worth about 40.
-3. **One of our own checks failed.** The method shows a small bias four seconds before a run starts, when it should show nothing. We changed the comparison because of it, looked for the cause, and did not find it. The second result has to be read with that in mind.
+1. **Most of the effort goes unserved.** Of all metres above 20 km/h in logged off-ball runs, 59% (95% interval 57 to 62%) belong to runs that no pass targeted. That is less surprising than it sounds: those are 65% of the runs. There is one ball and many runners.
+2. **We found no measurable average gain of space for team-mates.** The change is +0.007 points (-0.040 to 0.061), on a scale where an average scene is worth about 40. That is not evidence that such runs create nothing: our own test shows that this measure cannot see a marker pulled out of position.
+3. **Two of our own checks failed.** The first is the one just mentioned: when we move a defender away from goal by hand, the measure calls it a loss. The second: the method shows a small bias four seconds before a run starts, when it should show nothing. We changed the comparison because of it, looked for the cause, and did not find it. Both are explained below.
 
-The work is as much about the third line as the second. A metric for off-ball movement is easy to build and hard to trust.
+The work is as much about these checks as about the result. A metric for off-ball movement is easy to build and hard to trust.
 
 ## Why this is hard to measure
 
@@ -49,7 +49,7 @@ All logged runs, served or not. The cost starts when the player starts accelerat
 | Dropping off | 1,097 | **2.0** | 1.7 to 2.4 |
 | Coming short | 1,273 | **1.6** | 1.4 to 1.9 |
 
-An overlap costs ten times as much high-speed running as coming short. A game plan built on overlaps and runs in behind is therefore a physical decision as well as a tactical one. "Unserved" needs a definition too: 59% of these metres are in runs that were not *targeted*, and 69% in runs that did not *receive* the ball. We use the first throughout.
+An overlap costs ten times as much high-speed running as coming short. A game plan built on overlaps and runs in behind is therefore a physical decision as well as a tactical one. "Unserved" needs a definition too: 59% of these metres are in runs that were not *targeted*, and 69% in runs that did not *receive* the ball. We use the first throughout. A targeted run costs a little more on average, 7.5 m against 5.9 m, so unserved runs are not the most expensive ones.
 
 ## Can the tools be trusted?
 
@@ -68,7 +68,24 @@ Two caveats. An error of 1.78 m is large for one action, so we never judge a sin
 
 Compared with the same player four seconds earlier, 953 unserved runs change the space of team-mates by **+0.007 points (-0.040 to 0.061)**. A second estimate on all 5,029 usable unserved runs gives +0.005 (-0.025 to 0.039). The answer stays compatible with zero when we include defenders outside the camera view, start one second earlier, or drop Auckland, who play in 7 of the 20 matches.
 
-This is not proof that such runs are useless. It means that, measured this way on 20 matches, their average effect on nearby defenders cannot be told apart from nothing.
+This is not proof that such runs are useless. How much it does say depends on the next test.
+
+### Would we have seen an effect?
+
+A null result is worth little if the instrument is blind. So we moved the real defenders by a known distance in the same 953 runs and ran the comparison again. To be detectable with 80% power, the average effect must reach 0.072 points.
+
+| What we did to the defenders near the runner | Change in value | Detectable? |
+|---|---:|---|
+| Nearest one follows the runner, 2 m | +0.046 | no, it takes 3.2 m |
+| All of them follow the runner, 1 m | +0.115 | yes, from 0.6 m |
+| Nearest one steps out, 2 m away from goal | -0.074 | seen as a **loss** |
+| Nearest one disappears | +0.933 | yes |
+
+The third row surprised us. We had written down beforehand that a defender pulled out of position must be a gain, and it is not. The code is right; the measure is the reason. Its danger weights are too flat: 29% of them lie in the attacking team's own half. A defender who steps out leaves space near goal and takes more of it in midfield, and the sum is negative.
+
+The rule we had fixed for this case is plain: **the null result is uninformative about space opened by pulling defenders out of position**, the classic decoy. What the measure does react to is the whole nearby defence shifting towards the runner. If the bias described below cancels, an average shift of more than about half a metre is unlikely.
+
+This is a fault of the measure, not of the forecast or the data. A measure that counts only space closer to goal than the ball is the obvious next step, and it will have to pass this test before it is used on real runs.
 
 ### Cost against value
 
@@ -79,7 +96,7 @@ Intervals here are at 99.5%, because ten types are tested at once. Costly runs l
 - **Dropping off is negative**, -0.22 (-0.33 to -0.13). It survives a comparison with idle players in the same positions, but not the comparison with the same player four seconds earlier. We call it a lead, not a finding.
 - **Attacking a cross looks positive**, +0.14 (0.01 to 0.27). The gain disappears against idle players in the same positions. We make no claim.
 
-## The check that failed
+## The placebo that failed
 
 Three placebos repeat the whole computation where no run can have had an effect.
 
@@ -113,13 +130,14 @@ Things we learned the hard way, all checked in code:
 ## What a club can use today
 
 - **The cost table**, to put a physical price on patterns of play, with intervals.
-- **The placebo test**, for any provider's off-ball metric. Ask what it returns when nobody runs.
+- **Two questions for any provider's off-ball metric.** What does it return when nobody runs? What does it return when you move a defender yourself?
 - **The design**, on a full season. Twenty matches cannot separate the run types; the same code on more matches might.
 
 ## Limits
 
 - The data are observational. We say "associated with", never "caused by".
 - Twenty matches are not a sample of the league. We publish no player ranking.
+- The danger weights are flat, so space far from goal counts more than a coach would accept. This also affects the values by type of run.
 - Only defenders within 10 m and only two seconds are measured. A run can also help by giving the passer one more option, or later in the move.
 - Offside is ignored.
 - Pass targets, run types and the danger surface come from SkillCorner's models. Their errors are inherited.

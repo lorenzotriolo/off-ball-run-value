@@ -7,7 +7,7 @@ import pandas as pd
 from phase3b_value import KEYS, contrast, load, paired
 
 from offball.paths import CONFIG, PROCESSED, REPORTS, match_ids
-from offball.run_value import Valuer, influence
+from offball.run_value import GRID, Valuer, influence
 
 DISTANCES = CONFIG["positive_control"]["distances_m"]
 GOAL = np.array([52.5, 0.0])  # the goal under attack, attack towards +x
@@ -52,7 +52,15 @@ def one_match(match_id: int, danger: np.ndarray, use: pd.DataFrame) -> pd.DataFr
     return pd.DataFrame(out)
 
 
+def danger_profile() -> pd.DataFrame:
+    """Share of the danger weights by zone: how much does control far from goal count?"""
+    w, x = np.load(PROCESSED / "danger.npy"), GRID[:, 0]
+    zones = {"own half": x < 0, "halfway line to 36 m": (x >= 0) & (x < 36), "last 16 m": x >= 36}
+    return pd.DataFrame([dict(zone=k, share_of_weight=w[m].sum() / w.sum(), share_of_area=m.mean()) for k, m in zones.items()])
+
+
 if __name__ == "__main__":
+    danger_profile().round(4).to_csv(REPORTS / "phase5_danger_profile.csv", index=False)
     info = pd.read_parquet(PROCESSED / "run_cost.parquet")[[*KEYS, "event_subtype", "targeted"]]
     r = load("runs").merge(info, on=KEYS, validate="one_to_one")
     un = r[~r.targeted.astype(bool) & r.effect_B.notna()]
@@ -80,7 +88,7 @@ if __name__ == "__main__":
         c = contrast(d, None, "removed")
         rows.append(dict(design=design, shift="removed", metres=np.nan, response=c["mean"], lo=c["lo"], hi=c["hi"], needed=need, detectable=c["mean"] >= need))
     t = pd.DataFrame(rows)
-    t.round(4).to_csv(REPORTS / "phase5_positive_control.csv", index=False)
+    t.round(6).to_csv(REPORTS / "phase5_positive_control.csv", index=False)
     print(t.round(3).to_string(index=False))
     out = []
     for name in ("follow 2", "pulled out 2"):

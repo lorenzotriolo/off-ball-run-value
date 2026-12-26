@@ -2,7 +2,7 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs}
-\usepackage[top=17mm,bottom=19mm,left=17mm,right=17mm,columnsep=7mm]{geometry}
+\usepackage[top=15mm,bottom=17mm,left=17mm,right=17mm,columnsep=7mm]{geometry}
 \usepackage[font=small,labelfont=bf,skip=4pt]{caption}
 \usepackage{titlesec}
 \usepackage[hidelinks,pdftitle={What is an unserved run worth?},pdfauthor={<<author>>}]{hyperref}
@@ -20,7 +20,7 @@
 {\normalsize <<author>>\par}\vspace{0.5mm}
 {\small\href{https://<<site>>/}{\texttt{<<site>>}}\par}\vspace{3mm}
 \begin{minipage}{0.88\textwidth}\small
-\textbf{Abstract.} Off-ball runs cost energy, and most of them are not served. We measure what they cost and test whether they create space for team-mates. We use broadcast tracking and event data from 20 matches of the A-League 2024/25 (<<runs>> logged runs). Of the metres run above 20~km/h in these runs, <<share>> (95\% interval <<share_ci>>) belong to runs that no pass targeted. To value a run, we replace the nearby defenders with a forecast of where they would have gone without it, and compare the dangerous space that team-mates control. Two seconds after the start, the change is $<<main>>$ points (<<main_ci>>), on a scale where an average scene is worth about 40. We therefore find no measurable average gain. One of three placebo tests failed. The main comparison was changed after that failure, but before any real run was analysed.
+\textbf{Abstract.} Off-ball runs cost energy, and most of them are not served. We measure what they cost and test whether they create space for team-mates. We use broadcast tracking and event data from 20 matches of the A-League 2024/25 (<<runs>> logged runs). Of the metres run above 20~km/h in these runs, <<share>> (95\% interval <<share_ci>>) belong to runs that no pass targeted, which are <<runs_not>> of all runs. To value a run, we replace the nearby defenders with a forecast of where they would have gone without it, and compare the dangerous space that team-mates control. Two seconds after the start, the change is $<<main>>$ points (<<main_ci>>), on a scale where an average scene is worth about 40. We therefore find no measurable average gain, but two failed checks limit what this means. One of three placebo tests failed, and the main comparison was changed after it, before any real run was analysed. In a test with known displacements the measure scored a defender pulled away from goal as a loss, so the null result says nothing about classic decoy runs.
 \end{minipage}\par}\vspace{5mm}]
 
 \section{Introduction}
@@ -46,7 +46,7 @@ V=100\,\frac{\sum_s w(s)\,C(s)}{\sum_s w(s)},\qquad \Delta=V_{\mathrm{real}}-\ov
 where the ghost value averages 10 draws that include the forecast error.
 
 \begin{figure}[t]\centering
-\includegraphics[width=0.86\columnwidth]{figures/example.pdf}
+\includegraphics[width=0.7\columnwidth]{figures/example.pdf}
 \caption{The overlap closest to the median effect of its type, two seconds after its start; the attack plays left to right. Blue: attack, with the runner circled and the path drawn. Orange: defence. Black dot: ball. Squares: ghosts of the nearby defenders, joined to their real positions. Shading: control gained (blue) or lost (orange) by team-mates.}\label{fig:example}
 \end{figure}
 
@@ -55,7 +55,7 @@ where the ghost value averages 10 draws that include the forecast error.
 \textbf{Intervals.} We resample whole matches (4,000 bootstrap draws). Intervals are at 95\% unless stated.
 
 \section{Results}
-\textbf{Cost.} The type of run decides the bill (Figure~\ref{fig:cost}). An overlap costs <<overlap>>~m above 20~km/h, a run in behind <<behind>>~m and coming short <<short>>~m. Unserved runs account for <<share>> of these metres. If a run counts as served only when the ball arrived, the share is <<share_rec>>.
+\textbf{Cost.} The type of run decides the bill (Figure~\ref{fig:cost}). An overlap costs <<overlap>>~m above 20~km/h, a run in behind <<behind>>~m and coming short <<short>>~m. Unserved runs account for <<share>> of these metres and <<runs_not>> of the runs. If a run counts as served only when the ball arrived, the share is <<share_rec>>.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/cost.pdf}
@@ -82,14 +82,16 @@ Pitch control & \textbf{<<pc>>} & <<pc_diff>> \\
 
 \textbf{One placebo fails.} P1 and P2 contain zero, but P3 reads $<<p3>>$ (<<p3_ci>>). We then fixed a new rule before analysing any real run: compare each run with the same player four seconds earlier. The bias cancels only if it is equal at both moments, which cannot be checked. Later we tested five explanations for the bias, and none passed. Controls matched on position show $<<c1>>$ (<<c1_ci>>), less than half of it. For any bias between zero and that of P3, the estimate for all usable runs stays between $<<raw>>$ and $<<sec>>$. A larger bias during runs could hide a gain.
 
-\textbf{Value.} For the <<n1>> unserved runs with such a pair, the change is $<<main>>$ points (<<main_ci>>). All <<n2>> usable unserved runs, minus the mean of P3, give $<<sec>>$ (<<sec_ci>>; Figure~\ref{fig:effect}). If the bias cancels, an average gain above about <<bound>> points is unlikely. The interval also contains zero with estimated positions included, without the club that plays in 7 of the 20 matches, and with a start one second earlier.
+\textbf{Value.} For the <<n1>> unserved runs with such a pair, the change is $<<main>>$ points (<<main_ci>>). All <<n2>> usable unserved runs, minus the mean of P3, give $<<sec>>$ (<<sec_ci>>; Figure~\ref{fig:effect}). If the bias cancels, an average gain above about <<bound>> points is unlikely. Three sensitivity checks also contain zero (\texttt{METHODS.md}).
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/effect.pdf}
 \caption{Placebos (grey) and unserved runs (blue), with 95\% intervals.}\label{fig:effect}
 \end{figure}
 
-\textbf{By type.} Costly runs tend to sit above zero, with wide intervals (Figure~\ref{fig:map}). The gain of cross receivers disappears against placebos in matched positions. Dropping off is negative, $<<drop>>$ (<<drop_ci>> at 99.5\%). It holds against matched placebos but not in the paired comparison, so we treat it as a lead. These extra checks were added after seeing the figure.
+\textbf{Would an effect be visible?} We moved the real defenders by known distances and repeated the comparison. An effect is detectable with 80\% power from <<need>> points. If all near defenders follow the runner by 1~m, the value rises by <<all1>>. If only the nearest follows by 2~m, it rises by <<one2>>, too little to detect. If the nearest is pulled 2~m away from goal, the value \emph{falls} by <<out2>>. We had predicted a gain. The danger weights are flat, with <<own>> in the attacking team's own half, so the space given near goal counts less than the space taken in midfield. By our rule, the null result is uninformative about classic decoys.
+
+\textbf{By type.} Costly runs tend to sit above zero, with wide intervals (Figure~\ref{fig:map}). The gain of cross receivers disappears against placebos in matched positions. Dropping off is negative, $<<drop>>$ (<<drop_ci>> at 99.5\%). It holds against matched placebos but not in the paired comparison, so we treat it as a lead. Both checks were added after seeing the figure.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/cost_value.pdf}
@@ -97,11 +99,11 @@ Pitch control & \textbf{<<pc>>} & <<pc_diff>> \\
 \end{figure}
 
 \section{Discussion}
-The result limits what can be claimed for unserved runs; it does not show that they are useless. We measure nearby defenders over two seconds. A run may also help by giving the passer one more option, or later in the move. For a club, the cost by type can inform load planning now. The placebo test applies to any metric that claims to value movement off the ball: ask what it returns when nobody runs.
+The result does not show that unserved runs are useless. We measure nearby defenders over two seconds; a run may also give the passer one more option, or help later in the move. For a club, the cost by type can inform load planning now. The placebo test applies to any metric that claims to value movement off the ball: ask what it returns when nobody runs, and when a defender is moved by hand. The next step is a measure that counts only space more dangerous than the position of the ball.
 
 \textbf{Limits.} Twenty matches are not a sample of the league. Runs that were never a likely passing option are not logged. Broadcast tracking sees 56\% of positions in a typical match; the main estimate uses only nearby defenders seen by the camera. Offside is ignored. Pass targets, run types and possession value are SkillCorner models. The data are observational, so these are associations. We publish no player ranking.
 
-\textbf{Reproducibility.} One command rebuilds every number and figure from the public data. Full derivations are in \texttt{METHODS.md}; criteria and later changes are logged in \texttt{PLAN.md}.
+\textbf{Reproducibility.} One command rebuilds every number and figure. Derivations are in \texttt{METHODS.md}, criteria and changes in \texttt{PLAN.md}.
 
 {\small
 \begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}

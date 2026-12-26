@@ -32,6 +32,8 @@ def numbers() -> dict:
     drop = read("phase3b_map").query("by == 'event_subtype'").set_index("group").loc["dropping_off"]
     a, b, t = v.loc["paired"], v.loc["all runs - P3"], s.loc["targeted"]
     c1 = read("phase5_placebo_cause").set_index("row").loc["C1 redraw"]
+    k = read("phase5_positive_control").query("design == 'paired'").set_index(["shift", "metres"])
+    own = read("phase5_danger_profile").set_index("zone").share_of_weight["own half"]
     assert abs(c1["mean"]) < abs(p3["mean"]) / 2  # stated in the text
     assert g.matches_better["ghost"] == 20 and pc.matches_better["control"] == 20  # stated in the text
     return dict(author=AUTHOR, site=SITE, runs=f"{c.runs.sum():,}", share=rf"{100 * t.share_not:.0f}\%", share_ci=rf"{100 * t.lo:.0f}--{100 * t.hi:.0f}\%",
@@ -41,7 +43,8 @@ def numbers() -> dict:
                 dist=f"{pc.log_loss['distance']:.3f}", pc_diff=diff(pc.diff_vs_distance["control"], pc.loc["control"], 3),
                 xpass=f"{px.log_loss['xPass (SkillCorner)']:.3f}", pc_x=f"{px.log_loss['control']:.3f}", n1=f"{int(a.n):,}", main=f"{a['mean']:+.3f}",
                 main_ci=ci(a), n2=f"{int(b.n):,}", sec=f"{b['mean']:+.3f}", sec_ci=ci(b), bound=f"{a.hi:.2f}", p3=f"{p3['mean']:.3f}", p3_ci=ci(p3),
-                c1=f"{c1['mean']:.3f}", c1_ci=ci(c1), raw=f"{v.loc['raw']['mean']:.3f}", drop=f"{drop['mean']:.2f}", drop_ci=ci(drop, 2))
+                need=f"{k.needed.iloc[0]:.3f}", all1=f"{k.response['follow, all', 1]:.3f}", one2=f"{k.response['follow', 2]:.3f}",
+                out2=f"{-k.response['pulled out', 2]:.3f}", own=rf"{100 * own:.0f}\%", runs_not=rf"{100 * t.share_of_runs:.0f}\%", c1=f"{c1['mean']:.3f}", c1_ci=ci(c1), raw=f"{v.loc['raw']['mean']:.3f}", drop=f"{drop['mean']:.2f}", drop_ci=ci(drop, 2))
 
 
 if __name__ == "__main__":

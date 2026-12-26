@@ -37,7 +37,7 @@ def label(s):
 
 def cost():
     d = pd.read_csv(REPORTS / "phase3_run_cost.csv").sort_values("hi_metres")
-    fig, ax = plt.subplots(figsize=(WIDTH, 2.05))
+    fig, ax = plt.subplots(figsize=(WIDTH, 1.8))
     y = np.arange(len(d))
     ax.errorbar(d.hi_metres, y, xerr=[d.hi_metres - d.hi_metres_lo, d.hi_metres_hi - d.hi_metres], fmt="o", color=BLUE, ms=3.5, lw=1, capsize=2)
     ax.set_yticks(y, [f"{label(t)} ({n:,})" for t, n in zip(d.event_subtype, d.runs)])
@@ -102,7 +102,7 @@ def effect():
 
 def cost_value():
     q = pd.read_csv(REPORTS / "phase3b_map.csv").query("by == 'event_subtype'").sort_values("hi_metres")
-    fig, ax = plt.subplots(figsize=(WIDTH, 2.7))
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.2))
     ax.axhline(0, color=INK, lw=0.5)
     ax.errorbar(q.hi_metres, q["mean"], yerr=[q["mean"] - q.lo, q.hi - q["mean"]], fmt="o", color=BLUE, ms=3.5, lw=1, capsize=2)
     below = {"run_ahead_of_the_ball", "pulling_wide", "dropping_off", "behind"}  # names sit at the interval ends, clear of the marks

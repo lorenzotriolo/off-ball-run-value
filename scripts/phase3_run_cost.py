@@ -100,6 +100,9 @@ if __name__ == "__main__":
         part = good[~good[c].astype(bool)].groupby("match_id").hi_metres.sum().reindex(ids).to_numpy()
         rows[c] = [part.sum() / total.sum(), *np.quantile(part[pick].sum(1) / total[pick].sum(1), [0.025, 0.975])]
     share = pd.DataFrame(rows, index=["share_not", "lo", "hi"]).T
+    share["share_of_runs"] = [(~good[c].astype(bool)).mean() for c in share.index]
+    share["hi_metres_if_not"] = [good.hi_metres[~good[c].astype(bool)].mean() for c in share.index]
+    share["hi_metres_if_yes"] = [good.hi_metres[good[c].astype(bool)].mean() for c in share.index]
     share.round(4).to_csv(REPORTS / "phase3_unserved_hi_share.csv")
     print("share of high-intensity run metres that were not ...")
     print(share.round(3).to_string())
