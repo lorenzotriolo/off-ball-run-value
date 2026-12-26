@@ -10,7 +10,7 @@
     .concat({ name: 'Real unserved runs', bold: true, v: N.value.paired[0], lo: N.value.paired[1], hi: N.value.paired[2], color: 'var(--a)', tip: `${pts(N.value.paired[0])} points\n${N.value.paired[3]} runs, each minus the same player 4 s earlier` }),
   { min: -.08, max: .08, ticks: [-.08, -.04, 0, .04, .08], label: t => signed(t, 2), alt: 'Placebo tests and real runs' }) + '<figcaption>Points of dangerous space for team-mates, with 95% intervals. Grey rows should sit on zero.</figcaption>';
   function control() {
-    const pick = [['One marker follows the runner by 2\u00a0m', 'follow', 2], ['Every near defender follows by 1\u00a0m', 'follow, all', 1], ['A marker is pulled 2\u00a0m away from goal', 'pulled out', 2]], need = N.control[0][5];
+    const pick = [['One marker follows by 2\u00a0m', 'follow', 2], ['All near defenders follow by 1\u00a0m', 'follow, all', 1], ['Marker pulled 2\u00a0m from goal', 'pulled out', 2]], need = N.control[0][5];
     return intervals('m-control', pick.map(([name, k, m]) => { const c = N.control.find(r => r[0] === k && r[1] === m); return { name, v: c[2], lo: c[3], hi: c[4], color: 'var(--b)', tip: `${pts(c[2])} points\n95% interval ${minus(c[3].toFixed(3))} to ${minus(c[4].toFixed(3))}` }; }), { min: -.13, max: .13, ticks: [-.1, 0, .1], label: t => signed(t, 1), marks: [{ at: need, text: 'needed to be seen', anchor: 'end' }], alt: 'Response of the measure to known displacements' }) + `<figcaption>The dashed line is the smallest effect we would find 80% of the time, ${need.toFixed(3)} points.</figcaption>`;
   }
   const G = (w, t, m) => N.gate5c.find(r => r[0] === w && r[1] === t && r[2] === m);

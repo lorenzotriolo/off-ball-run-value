@@ -6,7 +6,7 @@
   $('hero-cap').textContent = `A real run to attack a cross, ${clip.match}: ${Math.round(clip.metres)} m, ${Math.round(clip.hi)} of them above 20 km/h. The pass went elsewhere.`;
   const N = NUMBERS, S = SPRINTS;
   $('hero-n').textContent = pc(N.unserved[3]);
-  $('f1-h').textContent = `${pc(N.unserved[0])} of the fast metres in off-ball runs are run without a pass`;
+  $('f1-h').innerHTML = `${pc(N.unserved[0])} of the fast metres in <span style="white-space:nowrap">off-ball</span> runs are run without a pass`;
   $('f1-p').textContent = `An overlap costs ${Math.round(N.cost.overlap[0])} m above 20 km/h and a run in behind ${Math.round(N.cost.behind[0])} m. Coming short costs ${N.cost.coming_short[0].toFixed(1)} m. The type of run decides the bill.`;
   $('f2-h').textContent = `Transitions take ${pc(S.time.transition[0])} of the time and ${pc(S.phase.transition[0])} of the sprint metres`;
   $('f2-p').textContent = `Half of all sprint metres come while the opponents have the ball. A season total hides when and why a player sprinted.`;

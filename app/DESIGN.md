@@ -19,7 +19,7 @@ Reader: a club data department, often on a laptop, sometimes on a phone. The pag
 
 The three data colours pass the lightness, chroma, colour-blindness and contrast checks on both grounds. Colour never works alone: every series has a label. A colour keeps its meaning on every page. No club colours: they would clash with it.
 
-**Type.** Archivo, one family with a width axis. Headings wide (125%), text normal, numbers tabular. Weights 400, 600, 700. Without a connection the page falls back to system fonts. Text is never below 12 px; lines stay under 70 characters.
+**Type.** The voice of a sports page. Titles in League Gothic, narrow and large, sentence case, one weight. Everything else in Libre Franklin, weights 400 and 600, numbers tabular. Both revive American gothics by Morris Fuller Benton. Without a connection the page falls back to system fonts. Text is never below 12 px; lines stay under 70 characters.
 
 **Layout.** 1200 px. On wide screens a section puts its claim on the left and its evidence on the right; on a phone they stack. Headings state the finding. Hairlines separate rows of data, white space separates sections. Radius 6 px on controls, none on charts. No shadows, no cards.
 
