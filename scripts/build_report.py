@@ -11,7 +11,7 @@ import pandas as pd
 
 from offball.paths import REPORTS, ROOT
 
-AUTHOR = "Lorenzo"
+AUTHOR, SITE = "Lorenzo Triolo", "lorenzotriolo.github.io"
 
 
 def ci(r, d=3):
@@ -32,7 +32,7 @@ def numbers() -> dict:
     drop = read("phase3b_map").query("by == 'event_subtype'").set_index("group").loc["dropping_off"]
     a, b, t = v.loc["paired"], v.loc["all runs - P3"], s.loc["targeted"]
     assert g.matches_better["ghost"] == 20 and pc.matches_better["control"] == 20  # stated in the text
-    return dict(author=AUTHOR, runs=f"{c.runs.sum():,}", share=rf"{100 * t.share_not:.0f}\%", share_ci=rf"{100 * t.lo:.0f}--{100 * t.hi:.0f}\%",
+    return dict(author=AUTHOR, site=SITE, runs=f"{c.runs.sum():,}", share=rf"{100 * t.share_not:.0f}\%", share_ci=rf"{100 * t.lo:.0f}--{100 * t.hi:.0f}\%",
                 share_rec=rf"{100 * s.loc['received'].share_not:.0f}\%", overlap=f"{c.hi_metres['overlap']:.0f}", behind=f"{c.hi_metres['behind']:.0f}",
                 short=f"{c.hi_metres['coming_short']:.1f}", g2=f"{g.error_m['ghost']:.2f}", cv2=f"{g.error_m['constant velocity']:.2f}",
                 dv2=f"{g.error_m['damped velocity']:.2f}", dv_diff=diff(g.vs_cv["damped velocity"], g.loc["damped velocity"], 2), g_diff=diff(g.vs_cv["ghost"], g.loc["ghost"], 2), pc=f"{pc.log_loss['control']:.3f}",

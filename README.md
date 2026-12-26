@@ -57,6 +57,8 @@ The paper is written in LaTeX. To rebuild its PDF, put [Tectonic](https://tecton
 
 [Chasing Shadows](https://lirias.kuleuven.be/retrieve/8549f17c-b284-4a3b-a756-a706897eca59) (Esposito, Cascioli and Angonese, 2026) detects decoy runs with thresholds and values the space left by the defender who follows. Here every logged run counts, the defender forecast is tested on unseen matches, placebo runs check the method, and the physical cost sits next to the value.
 
-## Credit
+## Author and credit
+
+[Lorenzo Triolo](https://lorenzotriolo.github.io/)
 
 Data: SkillCorner Open Data, MIT licence ([LICENSE-DATA.txt](LICENSE-DATA.txt)). `app/index.html` contains short excerpts of it.
