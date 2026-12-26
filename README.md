@@ -122,15 +122,18 @@ Tom Allen and colleagues found that sprint distance goes with league position in
 - **In behind?** Teams that make more of these runs tend to earn more points, [also after accounting for squad value](https://doi.org/10.1080/24748668.2026.2769732). Here a pass is aimed at 45% of them and 24% receive it, at 11.9 m above 20 km/h each.
 - **"If my opponent runs, I run"?** In 73% of sprints the nearest opponent also goes above 20 km/h. Next to a team-mate who is not running it happens in 8% of cases. We cannot tell who follows whom.
 
-Twenty matches cannot say whether sprinting wins, and we do not claim it.
+Over the whole season, A-League teams that sprinted more finished with more points (r = 0.64, 0.14 to 0.88, 13 teams). For runs in behind the link is unclear (0.26, -0.34 to 0.71). Both intervals contain the Premier League value. With 13 teams, one season and three links checked, this describes a season. It does not show that sprinting wins.
 
 ## The app
 
 **[Open the app](https://lorenzotriolo.github.io/off-ball-run-value/app/)**. It is one file, [`app/index.html`](app/index.html), and also works offline.
 
 - **Sprints:** the section above, with maps by position.
+- **Teams:** the 13 teams side by side on 23 measures: volume, bursts, running with and without the ball, and which runs they make. Each value has a 95% interval and each rank the places it could take.
 - **Players:** physical profiles of 210 player seasons as pizza, radar or ranges, one against another, plus every metric for the whole position. Each percentile has a 95% range, because an average over a few matches is uncertain. There is no ranking.
 - **Single runs:** 20 animated runs, with the forecast defenders.
+- **Research:** the three Premier League studies, what each found and what this dataset adds.
+- **Method:** every step in plain words, with the tests that failed. You can move the defenders on a real scene and watch pitch control react.
 
 ## Other things we tested
 
@@ -180,7 +183,7 @@ Rebuilding from a clean clone on the same machine gave identical tables. Other s
 | [`METHODS.md`](METHODS.md) | every formula, derived step by step |
 | [`PLAN.md`](PLAN.md) | hypotheses and pass marks, written before each model, and every later change |
 | [`STATE.md`](STATE.md) | detailed results and open points |
-| [`app/index.html`](app/index.html) | the app: sprints, player profiles, single runs |
+| [`app/index.html`](app/index.html) | the app, built from [`app/src/`](app/src) |
 | `src/offball/` | kinematics, possession, pitch control, ghost, run value, player model |
 | `scripts/` | one script per step |
 | `reports/` | every number, as CSV or JSON |
@@ -191,4 +194,4 @@ Rebuilding from a clean clone on the same machine gave identical tables. Other s
 
 ## Licence and credit
 
-Code: MIT ([LICENSE](LICENSE)). Data: SkillCorner Open Data, MIT ([LICENSE-DATA.txt](LICENSE-DATA.txt)). `app/index.html` and the animation contain short excerpts of the data.
+Code: MIT ([LICENSE](LICENSE)). Data: SkillCorner Open Data, MIT ([LICENSE-DATA.txt](LICENSE-DATA.txt)). `app/index.html` and the animation contain short excerpts of the data. The final table comes from [Wikipedia](https://en.wikipedia.org/wiki/2024%E2%80%9325_A-League_Men).

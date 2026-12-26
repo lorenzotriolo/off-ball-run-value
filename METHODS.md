@@ -137,6 +137,14 @@ A sprint is at least 7 consecutive frames above 25 km/h. Shares are ratios of sp
 
 The percentile of a player is their rank among players of the same position with at least 5 matches. Its range is the rank of $\bar x \pm 1.96\,cv\,\mu/\sqrt n$, where $\mu$ is the mean of the position, $n$ the number of matches and $cv$ the match-to-match variation in our 20 matches (`reports/phase6_match_noise.csv`). It treats the rest of the group as known, so it is a little narrow.
 
-## 10. Intervals
+## 10. Teams
+
+For a physical metric, the value of a team is $\sum_i n_i x_i / \sum_i n_i m_i$ over its outfield rows: $x_i$ is the mean per match, $m_i$ the mean minutes and $n_i$ the number of matches, scaled to 90 minutes. Runs are counted per 30 minutes with the ball and multiplied by 10 outfield players. The files hold only performances above 60 minutes.
+
+The interval is $x \pm 1.96\,cv\,\bar x/\sqrt M$. Here $\bar x$ is the league mean, $M$ the minutes divided by 900 (23 to 29 matches) and $cv$ the match-to-match variation of a team around its own mean in our 20 matches, assumed equal for all teams. We recompute each ranking after comparing every row with the league mean of its position. The Spearman correlation between the two is below 0.8 for runs in behind, runs to attack a cross and support runs, and the app says so (`reports/phase7_team_checks.csv`).
+
+Correlations with points are Pearson $r$ over 13 teams with Fisher intervals, $\tanh(\operatorname{atanh} r \pm 1.96/\sqrt{10})$. They treat the team values as exact.
+
+## 11. Intervals
 
 Rows from one match are not independent, so we resample matches. Draw 20 matches with replacement, recompute the statistic, repeat 4,000 times and take the 2.5% and 97.5% quantiles. Differences between models or groups use the same draws on both sides. With 20 matches these intervals are approximate, and probably a little narrow.

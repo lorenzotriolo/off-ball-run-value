@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off-Ball Run Value: what a run costs when no pass comes</title>
+<meta name="description" content="What off-ball runs cost and what they leave to team-mates. Sprints, 13 teams and 210 player profiles from the A-League 2024/25, with the method explained.">
+<meta property="og:title" content="Most runs never get the ball">
+<meta property="og:description" content="What off-ball runs cost and what they leave to team-mates. A-League 2024/25, SkillCorner Open Data.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff6b57'/%3E%3Cpath d='M6 25C12 25 13 9 24 9' fill='none' stroke='%2312173a' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='9' r='4.5' fill='%2312173a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body class="on-hero">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#home">Off-Ball Run Value</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Pages"><ul>
+    <li><a href="#sprints">Sprints</a></li><li><a href="#teams">Teams</a></li><li><a href="#players">Players</a></li><li><a href="#runs">Runs</a></li><li><a href="#research">Research</a></li><li><a href="#method">Method</a></li>
+  </ul></nav>
+</div></header>
+<main id="main">
+
+<div id="page-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1 tabindex="-1">Most runs never get the ball</h1>
+      <p>In 20 A-League matches, no pass was aimed at <span id="hero-n"></span> of off-ball runs. We measured what they cost, and tested whether they open space for team-mates.</p>
+      <div class="acts"><a class="btn" href="#teams">Compare teams</a><a class="btn line" href="#method">See how we measured it</a></div>
+    </div>
+    <div class="stage"><canvas id="hero-pitch" role="img" aria-label="Replay of a real run to attack a cross that got no pass"></canvas>
+      <p class="cap"><button id="hero-play" type="button">Pause</button><span id="hero-cap"></span></p></div>
+  </div></div>
+  <div class="wrap" style="padding-top:clamp(20px,3vw,40px)">
+    <section class="finding"><div><h2 id="f1-h"></h2><p id="f1-p"></p><p><a href="#sprints">Look inside the sprints</a></p></div><figure id="f1-g"></figure></section>
+    <section class="finding flip"><div><h2 id="f2-h"></h2><p id="f2-p"></p><p><a href="#research">Read it next to the Premier League studies</a></p></div><figure id="f2-g"></figure></section>
+    <section class="finding"><div><h2>We found no extra space for team-mates, and we know what our measure misses</h2><p id="f3-p"></p><p><a href="#method/lab">Move the defenders yourself</a></p></div><figure id="f3-g"></figure></section>
+  </div>
+  <div class="band"><div class="wrap">
+    <div class="split"><div><h2>Thirteen teams, side by side</h2><p>Volume, bursts, running with and without the ball, and the runs each team prefers. Every value comes with the range it could fall in.</p><p><a class="btn" href="#teams">Compare teams</a></p></div><figure id="home-teams"></figure></div>
+    <div class="split" style="margin-top:clamp(48px,6vw,80px)"><div><h2>210 player profiles</h2><p>Compare any two players in the same position. There is no ranking of the best: more running is not better running.</p><p><a class="btn" href="#players">Compare players</a></p></div><figure id="home-player"></figure></div>
+  </div></div>
+</div>
+
+<div id="page-sprints" class="wrap page" hidden>
+  <h1 tabindex="-1">When, where and what for do players sprint?</h1>
+  <p class="lead">A season total says how much a team sprints. We looked inside <span id="s-n"></span> sprints from 20 A-League matches.</p>
+  <section class="split"><div><h2 id="h-role"></h2><p id="p-role"></p></div><figure id="f-role"></figure></section>
+  <section class="split"><div><h2 id="h-when"></h2><p id="p-when"></p></div><figure id="f-when"></figure></section>
+  <section class="split"><div><h2>The same players sprint in different places with and without the ball</h2><div class="row"><div><label for="maprole">Position</label><select id="maprole"></select></div></div></div>
+    <figure><div class="two"><div><h3 style="margin-bottom:8px">Own team on the ball</h3><div id="map1"></div></div><div><h3 style="margin-bottom:8px">Opponents on the ball</h3><div id="map2"></div></div></div><figcaption>Darker cells hold more sprint metres. The sprinter's team always attacks to the right.</figcaption></figure></section>
+  <section class="split"><div><h2 id="h-what"></h2><p id="p-what"></p></div><figure id="f-what"></figure></section>
+  <section class="split"><div><h2 id="h-behind"></h2><p id="p-behind"></p></div><div id="t-behind"></div></section>
+  <section class="split"><div><h2 id="h-mirror"></h2><p id="p-mirror"></p></div><figure id="f-mirror"></figure></section>
+  <section><p class="small">A sprint is at least 0.7 seconds above 25 km/h. Shares are of metres covered in sprints by outfield players, with 95% intervals from resampling matches. One club plays in seven of the 20 matches, so they are not a sample of the league. <a href="#method/profiles">More on definitions</a></p></section>
+</div>
+
+<div id="page-teams" class="wrap page" hidden>
+  <h1 tabindex="-1">How the 13 teams run</h1>
+  <p class="lead">Season averages for every A-League team in 2024/25. Higher means more, not better.</p>
+  <div class="row"><div><label for="ta">Team</label><select id="ta"></select></div><div><label for="tb">Compare with</label><select id="tb"></select></div><div class="seg" id="tview" role="group" aria-label="Chart type"></div></div>
+  <p id="twho" aria-live="polite" style="margin-top:20px"></p>
+  <figure id="t-prof" class="gap"></figure>
+  <section class="split"><div><h2>Every team on one measure</h2><p>Many intervals overlap. Neighbours in this list are often impossible to separate.</p><div class="row"><div><label for="tm">Measure</label><select id="tm"></select></div></div></div><figure id="f-league"></figure></section>
+  <section class="split"><div><h2>The runs each team prefers</h2><p>Runs per 30 minutes with the ball. Each line goes from the team with the fewest to the team with the most.</p></div><figure id="f-runs"></figure></section>
+  <section class="split"><div><h2>Two measures at once</h2><p>Teams in the top right are above average on both.</p><div class="row"><div><label for="tx">Across</label><select id="tx"></select></div><div><label for="ty">Up</label><select id="ty"></select></div></div></div><figure id="t-scatter"></figure></section>
+  <section class="split"><div><h2>The numbers</h2><p>Ratios of season totals, so a player with more minutes counts more.</p></div><div id="t-table"></div></section>
+  <section><h2 id="h-squad"></h2><p class="small">Players with at least five matches above 60 minutes. Choose one to see the profile.</p><ul id="squad" class="squad"></ul></section>
+  <section><p class="small">SkillCorner's season files only include performances above 60 minutes, so substitutes are missing. They probably include finals. <a href="#method/teams">How team values and ranges are computed</a></p></section>
+</div>
+
+<div id="page-players" class="wrap page" hidden>
+  <h1 tabindex="-1">Compare physical profiles</h1>
+  <p class="lead">Percentiles compare a player with others in the same position: 80 means higher than 80% of them. Higher means more, not better.</p>
+  <div class="row"><div><label for="role">Position</label><select id="role"></select></div><div><label for="pa">Player</label><select id="pa"></select></div><div><label for="pb">Compare with</label><select id="pb"></select></div><div class="seg" id="pview" role="group" aria-label="Chart type"></div></div>
+  <p id="pwho" aria-live="polite" style="margin-top:20px"></p>
+  <figure id="f-profile" class="gap"></figure>
+  <section class="split"><div><h2>The numbers behind the percentiles</h2><p>Season averages by SkillCorner.</p></div><div id="t-profile"></div></section>
+  <section class="split"><div><h2>Where they sit in the group</h2><div class="row"><div><label for="ms">Measure</label><select id="ms"></select></div></div></div><figure id="f-swarm"></figure></section>
+  <section class="split"><div><h2>Two measures at once</h2><div class="row"><div><label for="mx">Across</label><select id="mx"></select></div><div><label for="my">Up</label><select id="my"></select></div></div></div><figure id="f-scatter"></figure></section>
+  <section><p class="small">A player's output changes from match to match, so an average over a few matches is uncertain. The range shows where the percentile could plausibly fall. If two ranges overlap widely, do not call one player higher. Players need at least five matches above 60 minutes. <a href="#method/profiles">How ranges are computed</a></p></section>
+</div>
+
+<div id="page-runs" class="wrap page" hidden>
+  <h1 tabindex="-1">What defenders do when a run gets no pass</h1>
+  <p class="lead">Each replay is a real run that no pass was aimed at. Yellow squares mark where our model expected the nearby defenders to be if nobody had run near them.</p>
+  <div class="row"><div><label for="type">Run type</label><select id="type"></select></div><div><label for="pick">Example</label><select id="pick"><option value="largest">Largest estimated effect</option><option value="typical">Typical effect</option></select></div><button id="play" type="button" style="min-width:92px">Pause</button><label class="check"><input type="checkbox" id="map"> Show space gained and lost</label></div>
+  <figure class="gap"><canvas id="c" role="img" aria-label="Replay of the run on a pitch"></canvas><input type="range" id="time" min="0" step="0.01" aria-label="Time">
+  <ul class="legend">
+    <li><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="var(--a)"/></svg>Attack</li><li><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="var(--b)"/></svg>Defence</li>
+    <li><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--muted)" stroke-width="2"/></svg>Hollow: off camera, estimated</li><li><svg width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="var(--g)"/></svg>Expected defender</li>
+    <li><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--ink)" stroke-width="2"/></svg>Runner</li><li><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="4" fill="var(--ink)"/></svg>Ball</li>
+  </ul><ul class="facts" id="facts" aria-live="polite" style="margin-top:24px"></ul>
+  <p id="maphelp" hidden>Red cells: team-mates control more than expected at two seconds. Blue cells: less. The runner is not counted.</p></figure>
+  <section class="split"><h2>Read a single run with care</h2><p>The model misses a defender by 1.8 m on average at two seconds, so the value of one run is mostly noise, and the largest values are partly luck. Over all runs that got no pass we found no measurable average gain, and our measure <a href="#method/seen">cannot see a marker pulled out of position</a>.</p></section>
+</div>
+
+<div id="page-research" class="wrap page" hidden>
+  <h1 tabindex="-1">Sprint more, win more?</h1>
+  <p class="lead">Tom Allen and colleagues have tested this in the Premier League in three papers. We read them closely, then asked what an open A-League dataset can add.</p>
+  <section class="split"><div><h2>What goes with points</h2><p>Squad value and possession lead. Sprinting and runs in behind follow at a distance. A correlation of 1 is a perfect link and 0 is none.</p><p>None of this shows that running wins. Good teams differ in many ways at once.</p></div><figure id="r-compare"></figure></section>
+
+  <section><h2 style="margin-bottom:24px">Three studies</h2>
+    <article class="study"><div><h3>Is it as simple as run more, win more?</h3><p class="small">Allen et al. 2025, International Journal of Sports Science &amp; Coaching. 3,379 matches over nine seasons. <a href="https://doi.org/10.1177/17479541251371004">Read the paper</a></p></div>
+      <dl><div><dt>What they found</dt><dd>Teams that sprint more finish higher, but the link is moderate (0.32) and weaker for high-speed running (0.20). Between winning and losing, differences are trivial to small. The two teams in a match run alike: their outputs correlate between 0.68 and 0.75.</dd></div><div><dt>What our data adds</dt><dd id="r-home"></dd></div></dl></article>
+    <article class="study"><div><h3>Possession in motion</h3><p class="small">Allen et al. 2026, Biology of Sport. 1,675 matches. <a href="https://doi.org/10.5114/biolsport.2026.159531">Read the paper</a></p></div>
+      <dl><div><dt>What they found</dt><dd>Possession goes with points (0.74) far more than sprint distance does (0.25). Split by phase, the picture turns: running hard per minute <em>without</em> the ball goes with more points (0.34 to 0.45), running hard per minute <em>with</em> it goes with fewer (&minus;0.22 to &minus;0.57).</dd></div><div><dt>What our data adds</dt><dd id="r-split"></dd></div></dl></article>
+    <article class="study"><div><h3>Runs in behind</h3><p class="small">Allen et al. 2026b, International Journal of Performance Analysis in Sport. Two seasons, 23 teams. <a href="https://doi.org/10.1080/24748668.2026.2769732">Read the paper</a></p></div>
+      <dl><div><dt>What they found</dt><dd>Squad value explains most of the table (0.81). Once it is known, possession adds nothing (from 0.65 to &minus;0.02). Runs in behind keep a smaller link of their own (0.36), also after accounting for squad value or for possession, one at a time.</dd></div><div><dt>What our data adds</dt><dd id="r-behind"></dd></div></dl></article>
+  </section>
+
+  <section class="split"><div><h2>And in the A-League?</h2><p id="r-text" aria-live="polite"></p><div class="row"><div><label for="rm">Measure</label><select id="rm"></select></div></div></div><figure id="r-scatter"></figure></section>
+
+  <section class="split"><div><h2>Three questions for a training week</h2><p>Allen's advice to coaches is to ask when, where and for what they want players to sprint. This is how we would use our numbers to start that conversation.</p></div>
+    <div class="table"><table class="text"><thead><tr><th scope="col">Question</th><th scope="col">What the 20 matches show</th><th scope="col">Where to look</th></tr></thead><tbody>
+      <tr><th scope="row">When?</th><td>Transitions concentrate sprinting. A total per 90 depends on how many of them a match had.</td><td><a href="#sprints">Sprints by phase</a></td></tr>
+      <tr><th scope="row">Where?</th><td>With the ball, sprint metres gather beyond the halfway line. Without it, they gather in the own half.</td><td><a href="#sprints">Maps by position</a></td></tr>
+      <tr><th scope="row">For what?</th><td>Overlaps and runs in behind cost seven to ten times as much fast running as coming short.</td><td><a href="#runs">Replays by type</a></td></tr>
+    </tbody></table></div></section>
+
+  <section class="split"><div><h2>Work we built on</h2><p>These papers shaped how we measured, not what we found.</p></div>
+    <div class="table"><table class="text"><thead><tr><th scope="col">Study</th><th scope="col">What we took from it</th></tr></thead><tbody>
+      <tr><th scope="row"><a href="https://doi.org/10.1055/s-0030-1247546">Gregson et al. 2010</a></th><td>Sprint distance varies by about 31% from match to match, so averages need ranges.</td></tr>
+      <tr><th scope="row"><a href="https://doi.org/10.1080/02640414.2016.1176228">Carling et al. 2016</a></th><td>Variation is high inside one club too, so we pool it by position.</td></tr>
+      <tr><th scope="row">Spearman et al. 2017</th><td>Pitch control from the time each player needs to reach a point.</td></tr>
+      <tr><th scope="row">Le et al. 2017</th><td>Ghosting: forecast where defenders would go, then compare.</td></tr>
+      <tr><th scope="row">Esposito et al. 2026</th><td>Valuing decoy runs through the space a defender leaves. We ask the same of every run, with placebo tests.</td></tr>
+    </tbody></table></div></section>
+</div>
+
+<div id="page-method" class="wrap page" hidden>
+  <h1 tabindex="-1">How we measured it</h1>
+  <p class="lead">We wrote down the criterion of each test before reading its result, and tested our models on matches they had not seen. Some tests failed. They are here too.</p>
+  <div class="doc">
+    <nav class="toc" aria-label="On this page"><ol>
+      <li><a href="#method/data">The data</a></li><li><a href="#method/speed">From dots to speed</a></li><li><a href="#method/cost">What a run costs</a></li><li><a href="#method/ghostsec">The ghost defender</a></li><li><a href="#method/labsec">Who controls the space</a></li><li><a href="#method/value">The value of a run</a></li><li><a href="#method/false">False alarms</a></li><li><a href="#method/seen">Would we see it?</a></li><li><a href="#method/sharper">Two sharper tries</a></li><li><a href="#method/profiles">Sprints and players</a></li><li><a href="#method/teams">Teams and points</a></li><li><a href="#method/limits">What this cannot say</a></li>
+    </ol></nav>
+    <div>
+      <section id="m-data"><h2>The data</h2>
+        <p>SkillCorner turns TV footage into the position of every player, ten times a second. The open dataset has 20 matches with tracking and events, and season averages for the whole league.</p>
+        <p>A TV camera does not see everyone. In a typical match 56% of positions are seen and the rest are estimated. Around a run it is much better: 84% of the five defenders nearest to the runner are on camera. We repeat every spatial result on seen positions only.</p>
+        <p>SkillCorner logs an off-ball run when a player moves above 15 km/h for at least 0.7 seconds, while a team-mate has the ball, <strong>and</strong> the player is a likely option for a pass. Fast movements that nobody would pass to are not logged. In this app a run is <em>unserved</em> when no pass was aimed at the runner.</p></section>
+      <section id="m-speed"><h2>From dots to speed</h2>
+        <p>Speed is the change in position over time. At ten positions a second, an error of a few centimetres becomes a jump in speed, so we fit a smooth curve through seven positions (0.7 seconds) and read the speed from the curve.</p>
+        <p>The width of the window was chosen on artificial sprints whose true speed we knew: the smoothest window that lost less than 1% of peak speed. Our metres per minute agree with SkillCorner's season file.</p>
+        <details><summary>The formula</summary><p>Fit a cubic by least squares to the seven positions around frame <em>t</em>. Its slope in the middle is a fixed weighted sum, with <em>f</em> = 10 frames per second:</p>
+          <math display="block"><msub><mi>v</mi><mi>t</mi></msub><mo>=</mo><mfrac><mi>f</mi><mn>252</mn></mfrac><mrow><mo>(</mo><mn>22</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow></msub><mo>−</mo><mn>67</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>58</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>58</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>67</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>22</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>3</mn></mrow></msub><mo>)</mo></mrow></math></details></section>
+      <section id="m-cost"><h2>What a run costs</h2>
+        <p>We add up the metres a player covers above 20 km/h, from the moment they start to accelerate to the end of the run. SkillCorner starts the clock when the player is already fast, so we walk back to the start of the movement.</p>
+        <p>We prefer metres above 20 km/h to total metres because they hardly depend on where exactly the run is said to begin.</p></section>
+      <section id="m-ghostsec"><h2>The ghost defender</h2>
+        <p>To know what a run changed, we need to know what defenders would have done without it. Nobody can film that, so we forecast it: a model looks at one moment (positions, ball, role, shape of the team) and says where each defender will be two seconds later.</p>
+        <p>It learned only from defenders far from any runner, and it never sees how fast attackers are moving, because that would give the run away. For each match we use a model trained on the other 19.</p>
+        <figure id="m-ghost"></figure>
+        <p>An error of 1.8 m is large for one action. That is why we only interpret averages over many runs.</p></section>
+      <section id="m-labsec"><h2>Who controls the space</h2>
+        <p>A team controls a point of the pitch if its players would get there first. We estimate how long each player and the ball need to reach every point, and turn the advantage into a share between 0 and 1. Red areas belong to the attack, blue areas to the defence.</p>
+        <div class="lab" id="m-lab" style="margin-top:24px"><canvas id="lab" tabindex="0" role="application" aria-label="Pitch with movable players. Arrow keys move the circled player, N selects the next one."></canvas>
+          <div class="row" style="margin-top:16px"><button type="button" id="lab-out">Pull the circled marker 5 m out</button><button type="button" id="lab-reset">Put everyone back</button></div>
+          <p>Dangerous space of the attack: <output id="lab-all"></output></p><p>Counting only space more dangerous than where the ball is: <output id="lab-gain"></output></p>
+          <p class="small">Drag any player, or use the arrow keys and N. Players stand still here, while the full model also uses their speed.</p></div>
+        <p>Pull the marker away from goal and compare the two numbers. The first one falls, although the space that opens is the dangerous one. We picked a scene where this is easy to see. In others both numbers rise, and the average over all runs is <a href="#method/seen">further down</a>.</p>
+        <p>To check pitch control we asked it to predict which passes arrive. <span id="m-log"></span></p>
+        <details><summary>The formula</summary><p>A player at <em>p</em> with velocity <em>v</em> keeps moving for a reaction time <em>r</em> = 0.3 s, then runs straight at <em>u</em> = 5 m/s:</p>
+          <math display="block"><msub><mi>t</mi><mi>i</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mi>r</mi><mo>+</mo><mfrac><mrow><mo>|</mo><mi>s</mi><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>v</mi><mi>i</mi></msub><mi>r</mi><mo>|</mo></mrow><mi>u</mi></mfrac></math>
+          <p>Arriving before the ball brings nothing, so the time is never shorter than the ball's. Control is the attack's share of influence, with <em>&beta;</em> = 6:</p>
+          <math display="block"><mi>C</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mo>∑</mo><mtext>attack</mtext></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>t</mi><mi>i</mi></msub></mrow></msup></mrow><mrow><msub><mo>∑</mo><mtext>attack</mtext></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>t</mi><mi>i</mi></msub></mrow></msup><mo>+</mo><msub><mo>∑</mo><mtext>defence</mtext></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>t</mi><mi>j</mi></msub></mrow></msup></mrow></mfrac></math>
+          <p>These values fit passes. They do not describe real top speeds.</p></details></section>
+      <section id="m-value"><h2>The value of a run</h2>
+        <p>We build the same scene twice, two seconds after the run starts. In one, the defenders near the runner are where they really were. In the other, they are where the forecast puts them. Everything else is identical, and the runner is removed from both, because we want the value left to <em>team-mates</em>.</p>
+        <p>Not all space is worth the same, so each point is weighted by how dangerous it is to have the ball there, using SkillCorner's possession value. The result is in points: an average scene is worth about 40 out of 100. The value of the run is the difference between the two scenes.</p></section>
+      <section id="m-false"><h2>False alarms</h2>
+        <p>A method that finds value where nothing happened cannot be trusted. So we ran it on three situations in which no run could have had an effect. All three should give zero.</p>
+        <figure id="m-placebo"></figure>
+        <p>The third one failed. Before reading any real run we fixed a new rule: compare each run with the same player four seconds earlier, so that a shared error cancels out. It only cancels if it is equal at both moments, and that cannot be checked. We tested five explanations for the error and none held.</p></section>
+      <section id="m-seen"><h2>Would we see it?</h2>
+        <p>Finding nothing means little if the method could not have found something. So we moved real defenders by hand, by known distances, and looked at the response.</p>
+        <figure id="m-control"></figure>
+        <p>When all near defenders follow the runner, we see it clearly. When one marker is pulled away from goal, which is what a good decoy does, the value should rise. It fell. Our danger weights are too flat: 29% of them sit in the attacking team's own half, so space lost in midfield outweighs space won near goal.</p>
+        <p>By the rule we had set, our result therefore says nothing about classic decoy runs.</p></section>
+      <section id="m-sharper"><h2>Two sharper tries</h2>
+        <p>We then tried two new sets of weights. One counts only space more dangerous than where the ball is. The other counts only the penalty area. Both now read a displaced marker as a gain, which confirms the diagnosis. Neither passed all the checks.</p>
+        <div id="m-gate" style="margin-top:24px"></div>
+        <p>We had agreed to stop there, so we never looked at what these two say about real runs.</p></section>
+      <section id="m-profiles"><h2>Sprints and players</h2>
+        <p>A sprint is at least 0.7 seconds above 25 km/h. High-speed running is between 20 and 25 km/h, and "fast running" is everything above 20.</p>
+        <p>A percentile is a player's place among players of the same position with at least five matches. Season averages of a few matches are uncertain, so each percentile has a range. We measured how much the same player varies from match to match in our 20 matches, by position, and divided by the square root of the number of matches played.</p>
+        <p>For opponents running too, we compare the opponent nearest to the sprinter with the opponent nearest to a random team-mate who is not running at that moment.</p>
+        <details><summary>The formula</summary><p>With position average <em>&mu;</em>, match-to-match variation <em>cv</em> and <em>n</em> matches, the range runs between the percentiles of</p>
+          <math display="block"><mover><mi>x</mi><mo>¯</mo></mover><mo>±</mo><mn>1.96</mn><mo>⋅</mo><mfrac><mrow><mi>c</mi><mi>v</mi><mo>⋅</mo><mi>μ</mi></mrow><msqrt><mi>n</mi></msqrt></mfrac></math></details></section>
+      <section id="m-teams"><h2>Teams and points</h2>
+        <p>A team value is a ratio of season totals: all the metres of its outfield players over all their minutes. For runs it is the number per 30 minutes with the ball, for ten outfield players. It rests on 23 to 29 matches per team, not on our 20.</p>
+        <p>The interval uses how much a <em>team</em> varies around its own average in our 20 matches. We also recomputed every order after accounting for the positions each team uses. Three change noticeably: runs in behind, runs to attack a cross and support runs.</p>
+        <p>We checked three links with points, the three that the Premier League studies report, and no others. With 13 teams, only a correlation above 0.55 can be told apart from zero. The final table is the <a href="https://en.wikipedia.org/wiki/2024%E2%80%9325_A-League_Men">regular season</a>.</p></section>
+      <section id="m-limits"><h2>What this cannot say</h2>
+        <ul class="steps"><li>Twenty matches are not a sample of the league: one club plays in seven of them.</li><li>We observed matches and did not run an experiment. Everything here is an association.</li><li>Value is measured on nearby defenders over two seconds. A run may also give the passer one more option, or help later in the move.</li><li>Pass targets, run types and possession value are SkillCorner's models. Offside is ignored.</li><li>We rank no players. The data does not support it.</li></ul>
+        <p>All code, criteria and results are public. One command rebuilds every number: <a href="https://github.com/lorenzotriolo/off-ball-run-value">see the repository</a>. The <a href="https://github.com/lorenzotriolo/off-ball-run-value/blob/main/report/report.pdf">two-page paper</a> has the main result, and <a href="https://github.com/lorenzotriolo/off-ball-run-value/blob/main/METHODS.md">METHODS.md</a> has every formula.</p></section>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p>By <a href="https://lorenzotriolo.github.io/">Lorenzo Triolo</a>. Data: SkillCorner Open Data, A-League 2024/25 (MIT). An independent project, not affiliated with the A-Leagues or SkillCorner.</p><a href="https://github.com/lorenzotriolo/off-ball-run-value">Code and data on GitHub</a></div></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

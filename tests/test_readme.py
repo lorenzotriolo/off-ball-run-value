@@ -96,3 +96,13 @@ def test_sprints():
 def test_app_clips_can_be_read_by_the_figures():
     clips = re.search(r"CLIPS=(\[.*?\]);", (ROOT / "app/index.html").read_text(encoding="utf8"))
     assert len(json.loads(clips[1])) == 20
+
+
+def test_teams():
+    r = pd.read_csv(REPORTS / "phase7_points.csv").set_index("metric")
+    a, b = r.loc["sprint"], r.loc["behind"]
+    assert f"r = {a.r:.2f}, {a.lo:.2f} to {a.hi:.2f}, {int(a.teams)} teams" in TEXT and f"({b.r:.2f}, {b.lo:.2f} to {b.hi:.2f})" in TEXT
+    assert a.contains_theirs and b.contains_theirs
+    t = read("phase7_teams")
+    assert t.team_name.nunique() == 13 and f"on {t.metric.nunique()} measures" in TEXT
+    assert ((t.rank_best <= t["rank"]) & (t["rank"] <= t.rank_worst) & (t.lo <= t.value) & (t.value <= t.hi)).all()

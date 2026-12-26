@@ -1,0 +1,4 @@
+metric,teams,r,lo,hi,study,their_r,contains_theirs,contains_zero
+sprint,13,0.6395,0.1367,0.8803,Allen et al. 2026,0.25,True,False
+behind,13,0.2582,-0.3413,0.7084,Allen et al. 2026b,0.364,True,True
+possession,13,0.5487,-0.0032,0.8444,Allen et al. 2026,0.74,True,True

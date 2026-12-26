@@ -226,3 +226,10 @@ Fixed on 2026-12-26 before computing any team number.
 **H7, exploratory: does the A-League look like the Premier League studies?** Pearson r over 13 teams between final points and (a) sprint metres per 90, (b) runs in behind per 30 minutes with the ball, (c) share of possession, the three quantities in Allen et al. 2025, 2026 and 2026b. Fisher 95% interval. With 13 teams only |r| above 0.55 differs from zero, so *no outcome confirms or refutes those studies*; we only say whether the interval contains their value. No other metric is tested against points. Table: regular season, 26 matches (Wikipedia, from the A-Leagues ladder). The season files probably include finals.
 
 **App.** Landing page, Teams, Research and Method are added. The demo of pitch control on the Method page must match the Python code within 0.01 points on a real scene (test).
+
+*Correction before any result:* runs are weighted by `performance_included_count`, not `performance_count`. SkillCorner leaves some matches out of its averages, and two rows (one match each) have no value at all; they are dropped.
+
+**Outcome (2026-12-26).**
+- Teams rest on 23.2 to 29.0 matches. The order by position is sensitive (Spearman below 0.8) for runs in behind (0.79), runs to attack a cross (0.65) and support (0.80 rounded, 0.797).
+- H7: sprint metres and points r = 0.64 (0.14 to 0.88); runs in behind 0.26 (-0.34 to 0.71); possession 0.55 (-0.00 to 0.84). All three intervals contain the Premier League value. Only the first excludes zero, one of three tests on 13 teams: nothing is confirmed or refuted.
+- App: the browser version of pitch control matches Python on a real scene (`tests/test_app.py`). The scene in the demo was chosen because it shows the flaw of the measure clearly, and the page says so.

@@ -208,5 +208,12 @@ Starting point: Allen et al. 2025, 2026 and 2026b (runs in behind). `reports/pha
 - *Context only:* winners sprint 159 m more than losers per 90 observed minutes (17 to 286, 18 matches).
 - *App:* three pages (sprints, players, single runs). Profiles: 210 rows with at least 5 matches, 10 metrics, percentile with a 95% range. `skillcornerviz` was checked and not used: static figures in SkillCorner's own style.
 
+## Phase 7: teams, research and method in the app (2026-12-26)
+
+- *Teams:* `offball.teams`, `scripts/phase7_teams.py`, `reports/phase7_*.csv`. 13 teams, 23 metrics, intervals from the match-to-match variation of a team. Sprint metres per player per 90: from Western United 172 to Brisbane 130.
+- *Points (H7, exploratory):* sprint r = 0.64 (0.14 to 0.88), runs in behind 0.26 (-0.34 to 0.71), possession 0.55 (-0.00 to 0.84). Consistent with the Premier League studies, too few teams to say more.
+- *App:* new landing page, Teams, Research and Method. The code is now in `app/src/` (one file per page) and `scripts/build_app.py` bundles it into `app/index.html`. Data come from `offball.app_data`. Design notes in `app/DESIGN.md`. The only external call is the web font, with a system fallback.
+- *Weak points:* the season files miss substitutes and probably include finals; the interval assumes equal variation across teams; the team interval is not carried into the correlation.
+
 ## Next: extensions (to be chosen)
 1. From the brief: coordinated pressing; receiver model with a small GNN, only if it beats logistic regression; body orientation on 2 matches.

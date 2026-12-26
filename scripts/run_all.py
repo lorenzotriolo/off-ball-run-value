@@ -17,7 +17,7 @@ STEPS = ["download_data", "audit_phase0", "run_coverage",
          "phase3b_effects runs", "phase3b_effects runs_early", "phase3b_effects placebo_all_defenders",
          "phase3b_effects runs_all_defenders", "phase3b_value", "phase3b_type_check",
          "phase5_placebo_cause controls", "phase5_placebo_cause redraw", "phase5_placebo_verdict", "phase5_positive_control",
-         "phase5c_gate", "phase6_sprints",
+         "phase5c_gate", "phase6_sprints", "phase7_teams",
          "figures", "build_app", "readme_animation", "paper_figures", "build_report"]
 
 if __name__ == "__main__":
