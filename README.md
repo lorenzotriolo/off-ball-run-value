@@ -152,7 +152,7 @@ uv run python scripts/run_all.py
 
 This downloads the data (1.8 GB, fixed commit, checksums verified) and rebuilds every table and figure, the paper and the app. It takes about an hour on a laptop with an i5-1235U. `--list` shows the steps, `--from phase3b_value` restarts from one, and `uv run pytest` runs the tests, including one that compares the numbers on this page with the tables.
 
-Rebuilding from a clean clone on the same machine gave identical tables. Other systems have not been tried. The PDF needs [Tectonic](https://tectonic-typesetting.github.io) on the PATH or in `tools/tectonic/`; without it the run writes the LaTeX source and says that the PDF was not rebuilt.
+Rebuilding from a clean clone on the same machine gave identical tables. Other systems have not been tried. If `uv` reports a certificate error, add `--native-tls` after `uv`. The PDF needs [Tectonic](https://tectonic-typesetting.github.io) on the PATH or in `tools/tectonic/`; without it the run writes the LaTeX source and says that the PDF was not rebuilt.
 
 | Where | What |
 |---|---|

@@ -180,6 +180,8 @@ Delivered: `README.md`, `METHODS.md`, `report/report.pdf` (2 pages), `app/index.
 - *What it does not exclude:* one marker dragged by 2-3 m, or a gap opened behind a defender who steps out. The second is counted as a loss.
 - *Values by type* use the same weights and inherit the problem.
 
+**Clean clone checked again (2026-12-26).** All steps from `audit_phase0` to Phase 5a ran in one go from the raw data (55 min, data already downloaded). The clone was then updated and the Phase 5b, figure, app and paper steps were run there. All 30 tables (5,108 numbers), 5 JSON files, figures, animation, app and paper are identical.
+
 **Proposal, Phase 5c.** Weights that count only what a pass would add: max(0, w(s) - w(ball)). It must pass the positive control and the placebos before it is applied to any real run, with a plan committed first. It would be a second measure chosen after a null result, and must be labelled so.
 
 ## Next: extensions (to be chosen)
