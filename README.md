@@ -2,7 +2,7 @@
 
 **What does a run without the ball cost, and what does it give the team when the pass goes elsewhere?**
 
-[Lorenzo Triolo](https://lorenzotriolo.github.io/) · 20 matches, A-League 2024/25, [SkillCorner Open Data](https://github.com/SkillCorner/opendata) · [two-page paper](report/report.pdf) · [every formula](METHODS.md) · [hypotheses, written first](PLAN.md)
+[Lorenzo Triolo](https://lorenzotriolo.github.io/) · 20 matches, A-League 2024/25, [SkillCorner Open Data](https://github.com/SkillCorner/opendata) · [open the app](https://lorenzotriolo.github.io/off-ball-run-value/app/) · [two-page paper](report/report.pdf) · [every formula](METHODS.md) · [hypotheses, written first](PLAN.md)
 
 ![An overlap at real speed, then the forecast position of the nearby defenders](reports/figures/5_run.gif)
 
@@ -126,7 +126,7 @@ Twenty matches cannot say whether sprinting wins, and we do not claim it.
 
 ## The app
 
-[`app/index.html`](app/index.html) is one file that works offline: download it and open it.
+**[Open the app](https://lorenzotriolo.github.io/off-ball-run-value/app/)**. It is one file, [`app/index.html`](app/index.html), and also works offline.
 
 - **Sprints:** the section above, with maps by position.
 - **Players:** physical profiles of 210 player seasons as pizza, radar or ranges, one against another, plus every metric for the whole position. Each percentile has a 95% range, because an average over a few matches is uncertain. There is no ranking.
