@@ -7,11 +7,11 @@
   const N = NUMBERS, S = SPRINTS;
   $('hero-n').textContent = pc(N.unserved[3]);
   $('f1-h').innerHTML = `${pc(N.unserved[0])} of the fast metres in <span style="white-space:nowrap">off-ball</span> runs are run without a pass`;
-  $('f1-p').textContent = `An overlap costs ${Math.round(N.cost.overlap[0])} m above 20 km/h and a run in behind ${Math.round(N.cost.behind[0])} m. Coming short costs ${N.cost.coming_short[0].toFixed(1)} m. The type of run decides the bill.`;
+  $('f1-p').textContent = `An overlap costs ${Math.round(N.cost.overlap[0])} m above 20 km/h and a run in behind ${Math.round(N.cost.behind[0])} m. Coming short costs ${N.cost.coming_short[0].toFixed(1)} m. The type of run decides the bill. These metres stop where the provider ends the run: until the runner slows down, an overlap costs ${Math.round(N.cost.overlap[5])} m and a run in behind ${Math.round(N.cost.behind[5])} m.`;
   $('f2-h').textContent = `Transitions take ${pc(S.time.transition[0])} of the time and ${pc(S.phase.transition[0])} of the sprint metres`;
   $('f2-p').textContent = `Half of all sprint metres come while the opponents have the ball. A season total hides when and why a player sprinted.`;
   const v = N.value.paired;
-  $('f3-p').textContent = `Two seconds after an unserved run starts, the dangerous space of team-mates changes by ${signed(v[0], 3)} points on average (95% interval ${minus(v[1].toFixed(3))} to ${v[2].toFixed(3)}). When we moved a marker out of position by hand, our measure called it a loss. So this says nothing about classic decoys.`;
+  $('f3-p').textContent = `Two seconds after an unserved run starts, the dangerous space of team-mates changes by ${signed(v[0], 3)} points on average (95% interval ${minus(v[1].toFixed(3))} to ${v[2].toFixed(3)}). Nearby defenders do move: they drop ${N.shift.towards_goal[0].toFixed(2)} m more than expected. When we moved a marker out of position by hand, our measure called it a loss. So this says nothing about classic decoys.`;
 
   function unserved() {
     const W = boxWidth('f1-g'), list = Object.entries(N.cost).sort((a, b) => b[1][0] - a[1][0]), L = 142, H = 30, x = q => L + q / 17.5 * (W - L - 40);

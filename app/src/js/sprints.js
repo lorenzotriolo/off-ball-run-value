@@ -10,9 +10,9 @@
   $('h-what').textContent = `${pc(S.served['not targeted'][0])} of the sprint metres in logged runs get no pass`;
   $('p-what').textContent = `With their own team on the ball, players spend ${pc(S.purpose['logged run'][0])} of their sprint metres in runs that SkillCorner logs as a passing option and ${pc(S.purpose['with the ball'][0])} carrying the ball. The rest are sprints that were not a likely option for a pass.`;
   $('h-behind').textContent = `Runs in behind: a pass is aimed at ${pc(B.targeted[0])}, and ${pc(B.received[0])} reach the runner`;
-  $('p-behind').textContent = `They are among the most expensive runs, ${B.hi.toFixed(1)} m above 20 km/h each. When a pass was aimed at one, about ${pc(B.received[0] / B.targeted[0])} arrived.`;
+  $('p-behind').textContent = `They are among the most expensive runs, ${B.hi.toFixed(1)} m above 20 km/h each, or ${B.full.toFixed(1)} m if we count until the runner slows down. When a pass was aimed at one, about ${pc(B.received[0] / B.targeted[0])} arrived.`;
   $('h-mirror').textContent = `In ${pc(M[0])} of sprints the nearest opponent goes fast too`;
-  $('p-mirror').textContent = `At the same moment, an opponent near a team-mate who is not running goes above 20 km/h in only ${pc(M[1])} of cases. We cannot tell who follows whom: both may chase the same ball.`;
+  $('p-mirror').textContent = `At the same moment, the opponent nearest to a random team-mate goes above 20 km/h in ${pc(M[1])} of cases. Next to a team-mate who is not running it is ${pc(M[5])}. We cannot tell who follows whom: both may chase the same ball.`;
 
   function role() {
     const W = boxWidth('f-role'), L = 128, w = W - L, R = Object.entries(S.role).sort((a, b) => b[1][0] - a[1][0]);
@@ -28,7 +28,7 @@
   }
   function mirror() {
     const W = boxWidth('f-mirror'), x = v => 10 + v * (W - 20), list = [['Own team on the ball', S.mirror['own team in possession']], ['Opponents on the ball', S.mirror['opponents in possession']]];
-    return legend([['var(--a)', 'Opponent nearest to the sprinter'], ['var(--muted)', 'Opponent nearest to a slower team-mate', 1]]) + svg(W, 170, list.map(([k, v], i) => { const y = 60 + i * 84; return T(0, y - 38, k, 'b') + line(x(0), y, x(1), y, 'var(--line)') + line(x(v[1]), y, x(v[0]), y, 'var(--muted)', 2) + ring(x(v[1]), y) + dot(x(v[0]), y, 7.5, 'var(--a)', tt(`Difference: ${Math.round(100 * v[2])} points\n95% interval ${Math.round(100 * v[3])} to ${Math.round(100 * v[4])}`)) + T(x(v[0]), y - 14, pc(v[0]), 'b', 'middle') + T(x(v[1]), y - 14, pc(v[1]), '', 'middle'); }).join(''), 'Share of sprints in which the nearest opponent exceeds 20 km/h');
+    return legend([['var(--a)', 'Opponent nearest to the sprinter'], ['var(--muted)', 'Opponent nearest to a random team-mate', 1]]) + svg(W, 170, list.map(([k, v], i) => { const y = 60 + i * 84; return T(0, y - 38, k, 'b') + line(x(0), y, x(1), y, 'var(--line)') + line(x(v[1]), y, x(v[0]), y, 'var(--muted)', 2) + ring(x(v[1]), y) + dot(x(v[0]), y, 7.5, 'var(--a)', tt(`Difference: ${Math.round(100 * v[2])} points\n95% interval ${Math.round(100 * v[3])} to ${Math.round(100 * v[4])}`)) + T(x(v[0]), y - 14, pc(v[0]), 'b', 'middle') + T(x(v[1]), y - 14, pc(v[1]), '', 'middle'); }).join(''), 'Share of sprints in which the nearest opponent exceeds 20 km/h');
   }
   function maps() {
     [['map1', 'own team', '--a'], ['map2', 'opponents', '--b']].forEach(([id, side, c]) => {
@@ -37,6 +37,6 @@
     });
   }
   options('maprole', Object.entries(ROLE)); $('maprole').onchange = maps;
-  $('t-behind').innerHTML = rows(['Run type', 'Per team and match', 'Metres above 20 km/h', 'Pass aimed at runner', 'Pass received'], Object.entries(S.runs).sort((a, b) => b[1].hi - a[1].hi).map(([k, v]) => Object.assign([TYPE[k], v.per.toFixed(1), v.hi.toFixed(1), pc(v.targeted[0]), pc(v.received[0])], { hi: k === 'behind' })));
+  $('t-behind').innerHTML = rows(['Run type', 'Per team and match', 'Metres above 20 km/h', 'Until they slow down', 'Pass aimed', 'Received'], Object.entries(S.runs).sort((a, b) => b[1].hi - a[1].hi).map(([k, v]) => Object.assign([TYPE[k], v.per.toFixed(1), v.hi.toFixed(1), v.full.toFixed(1), pc(v.targeted[0]), pc(v.received[0])], { hi: k === 'behind' })));
   PAGES.sprints = { draw() { $('f-role').innerHTML = role(); $('f-when').innerHTML = when(); $('f-what').innerHTML = what(); $('f-mirror').innerHTML = mirror(); maps(); } };
 }

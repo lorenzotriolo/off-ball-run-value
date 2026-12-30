@@ -107,3 +107,5 @@ details[open]{padding-bottom:20px}math{font-size:1.15rem}math[display=block]{mar
   .site nav:not(.open){display:none}.on-hero #menu{background:none;border:2px solid var(--hero-ink)}
   th,td{padding:10px 8px}.opt{display:none}
 }
+
+@media (max-width: 480px) { #t-behind th, #t-behind td { padding-left: 4px; padding-right: 4px; font-size: 14px; } #t-behind tr > :first-child { padding-left: 0; } }

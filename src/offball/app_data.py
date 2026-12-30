@@ -61,10 +61,10 @@ def sprints() -> dict:
     return dict(n=int(f.sprint.nunique()), km=round(f.metres.sum() / 1000, 1), possession=take("possession"), role=take("own team in possession, by role"),
                 phase=take("phase, own team"), time=take("phase, time"), purpose=take("purpose, own team"), served=take("served"),
                 types={k: [round(r[True], 4), round(r[False], 4)] for k, r in served.iterrows()}, map=maps,
-                runs={r.type: dict(per=r.per_team_match, hi=r.hi_metres, targeted=[r.targeted, r.targeted_lo, r.targeted_hi], received=[r.received, r.received_lo, r.received_hi])
+                runs={r.type: dict(per=r.per_team_match, hi=r.hi_metres, full=r.hi_metres_full, targeted=[r.targeted, r.targeted_lo, r.targeted_hi], received=[r.received, r.received_lo, r.received_hi])
                       for r in pd.read_csv(REPORTS / "phase6_run_types.csv").merge(
-                          pd.read_csv(REPORTS / "phase3_run_cost.csv")[["event_subtype", "hi_metres"]], left_on="type", right_on="event_subtype", validate="1:1").itertuples()},
-                mirror={k: [round(x, 4) for x in m.loc[k, ["nearest", "control", "difference", "lo", "hi"]]] for k in m.index},
+                          pd.read_csv(REPORTS / "phase3_run_cost.csv")[["event_subtype", "hi_metres", "hi_metres_full"]], left_on="type", right_on="event_subtype", validate="1:1").itertuples()},
+                mirror={k: [round(x, 4) for x in m.loc[k, ["nearest", "control", "difference", "lo", "hi", "control_slow"]]] for k in m.index},
                 matches=[[r.quantity, r.n, r.value, r.lo, r.hi] for r in g.itertuples()])
 
 
@@ -109,8 +109,9 @@ def method() -> dict:
     cost = read("phase3_run_cost")
     e = read("phase5c_gate")
     return dict(
-        cost={r.event_subtype: [r.hi_metres, r.hi_metres_lo, r.hi_metres_hi, r.metres, r.peak_kmh] for r in cost.itertuples()}, runs=int(cost.runs.sum()),
-        unserved=share.loc["targeted", ["share_not", "lo", "hi", "share_of_runs"]].tolist(), unreceived=share.loc["received", ["share_not", "lo", "hi", "share_of_runs"]].tolist(),
+        cost={r.event_subtype: [r.hi_metres, r.hi_metres_lo, r.hi_metres_hi, r.metres, r.peak_kmh, r.hi_metres_full] for r in cost.itertuples()}, runs=int(cost.runs.sum()),
+        unserved=share.loc["targeted", ["share_not", "lo", "hi", "share_of_runs", "share_not_full", "added_metres"]].tolist(),
+        shift={r.measure: [r.mean, r.lo, r.hi, int(r.matches_positive)] for r in read("phase8_defender_shift").query("group == 'not targeted' and contrast == 'paired'").itertuples()}, unreceived=share.loc["received", ["share_not", "lo", "hi", "share_of_runs"]].tolist(),
         placebo=[[r.kind, *ci(p.loc[r.Index]), r.n] for r in p.itertuples()],
         value={k_: [*ci(r), int(r.n)] for k_, r in v.iterrows()},
         control=[[r["shift"], None if pd.isna(r.metres) else r.metres, r.response, r.lo, r.hi, r.needed] for _, r in c.iterrows()],

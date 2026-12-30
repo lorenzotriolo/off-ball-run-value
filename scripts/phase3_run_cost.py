@@ -4,7 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-from offball.events import load_events
+from offball.events import load_events, possession
 from offball.paths import CONFIG, PROCESSED, REPORTS, match_ids
 
 FPS, R = CONFIG["tracking"]["fps"], CONFIG["runs"]
@@ -12,7 +12,7 @@ HSR, SPRINT = (CONFIG["thresholds_kmh"][k] / 3.6 for k in ("hsr", "sprint"))
 COLS = ["player_id", "team_id", "player_position", "event_subtype", "frame_start", "frame_end", "targeted", "received",
         "team_in_possession_phase_type", "game_state", "xthreat", "xpass_completion", "x_start", "y_start",
         "associated_player_possession_event_id"]
-COST = ["duration_s", "metres", "hi_metres", "sprint_metres", "peak_kmh", "peak_acc"]
+COST = ["duration_s", "metres", "hi_metres", "hi_metres_full", "sprint_metres", "peak_kmh", "peak_acc"]
 
 
 def find_onset(speed: pd.Series, tolerance_ms: float) -> int:
@@ -27,12 +27,24 @@ def find_onset(speed: pd.Series, tolerance_ms: float) -> int:
     return frame
 
 
+def tail(g: pd.DataFrame, end: int, stop: float) -> pd.Series:
+    """Speeds after the logged end while the player stays above HSR: no gap crossed, cut at frame `stop`. Plan: PLAN.md, Phase 8a."""
+    if end not in g.index or g.speed.at[end] < HSR:
+        return pd.Series(dtype=float)
+    a = g.loc[end + 1:]
+    a = a[(a.segment == g.segment.at[end]) & (a.index < stop)].speed
+    return a[(a >= HSR).cummin()]
+
+
 def one_match(match_id: int) -> pd.DataFrame:
     e = load_events(match_id, COLS)
     runs = e[e.event_type == "off_ball_run"].reset_index(drop=True)
     t = pd.read_parquet(PROCESSED / f"tracking/{match_id}.parquet",
                         columns=["player_id", "frame", "segment", "speed", "acc", "implausible", "is_detected"])
     by = {k: g.set_index("frame") for k, g in t[t.player_id.isin(runs.player_id)].groupby("player_id")}
+    players = pd.read_parquet(PROCESSED / "players.parquet").query("match_id == @match_id")
+    home = players.loc[players.is_home, "team_id"].iloc[0]
+    side, _ = possession(match_id, int(t.frame.max()) + 1, home)
     out = []
     for r in runs.itertuples():
         if r.player_id not in by:  # in the events but absent from this match's tracking: no cost
@@ -54,7 +66,15 @@ def one_match(match_id: int) -> pd.DataFrame:
                         sprint_metres=w.speed[w.speed >= SPRINT].sum() / FPS, peak_kmh=ok.speed.max() * 3.6,
                         peak_acc=ok.acc.max(), detected=w.is_detected.mean(),
                         complete=bool(w.index[-1] == r.frame_end)))
-    return pd.concat([runs, pd.DataFrame(out)], axis=1)
+    d = pd.concat([runs, pd.DataFrame(out)], axis=1)
+    first = d.onset.fillna(d.frame_start)
+    d["stop"] = first[d.sort_values("frame_start").index].groupby(d.player_id).shift(-1).fillna(np.inf)  # onset of the player's next run
+    d["hi_metres_full"], d["tail_own_ball"] = d.hi_metres, 0.0
+    for r in d[d.complete == True].itertuples():  # noqa: E712
+        rest = tail(by[r.player_id], int(r.frame_end), r.stop)
+        ours = side[rest.index.to_numpy(int)] == (1 if r.team_id == home else -1)
+        d.loc[r.Index, ["hi_metres_full", "tail_own_ball"]] = [r.hi_metres + rest.sum() / FPS, rest[ours].sum() / FPS]
+    return d.drop(columns="stop")
 
 
 def summary(d: pd.DataFrame, by: str, rng: np.random.Generator, reps: int) -> pd.DataFrame:
@@ -89,7 +109,7 @@ if __name__ == "__main__":
     s["hi_metres_detected"] = s.event_subtype.map(seen.set_index("event_subtype").hi_metres)
     s["hi_95ci"] = s.hi_metres_lo.round(1).astype(str) + "-" + s.hi_metres_hi.round(1).astype(str)
     print(s[["event_subtype", "runs", "duration_s", "metres", "hi_metres", "hi_95ci", "hi_metres_detected",
-             "sprint_metres", "peak_kmh", "peak_acc"]].round(1).to_string(index=False))
+             "hi_metres_full", "hi_metres_full_lo", "hi_metres_full_hi", "sprint_metres", "peak_kmh", "peak_acc"]].round(1).to_string(index=False))
     t = good.assign(targeted=good.targeted.astype(bool)).groupby("targeted")[COST].mean()
     print(t.round(2).to_string())
     ids = np.sort(good.match_id.unique())
@@ -103,6 +123,12 @@ if __name__ == "__main__":
     share["share_of_runs"] = [(~good[c].astype(bool)).mean() for c in share.index]
     share["hi_metres_if_not"] = [good.hi_metres[~good[c].astype(bool)].mean() for c in share.index]
     share["hi_metres_if_yes"] = [good.hi_metres[good[c].astype(bool)].mean() for c in share.index]
+    full = good.groupby("match_id").hi_metres_full.sum().reindex(ids).to_numpy()
+    for c in share.index:
+        part = good[~good[c].astype(bool)].groupby("match_id").hi_metres_full.sum().reindex(ids).to_numpy()
+        share.loc[c, ["share_not_full", "lo_full", "hi_full"]] = [part.sum() / full.sum(), *np.quantile(part[pick].sum(1) / full[pick].sum(1), [0.025, 0.975])]
+    share["added_metres"] = full.sum() / total.sum() - 1
+    share["added_with_own_ball"] = good.tail_own_ball.sum() / (full.sum() - total.sum())
     share.round(4).to_csv(REPORTS / "phase3_unserved_hi_share.csv")
     print("share of high-intensity run metres that were not ...")
     print(share.round(3).to_string())

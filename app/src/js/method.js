@@ -17,6 +17,8 @@
   $('m-gate').innerHTML = rows(['Check', 'More dangerous than the ball', 'Penalty area only'], [
     ['Marker pulled 2 m out: value', ...['G1', 'G2'].map(w => pts(G(w, 'pulled out', 2)[3]))], ['Value needed to be seen', ...['G1', 'G2'].map(w => G(w, 'pulled out', 2)[6].toFixed(3))],
     ['False alarms that sit on zero', ...['G1', 'G2'].map(w => { const p = N.gate5c.filter(r => r[0] === w && /^P\d/.test(r[1])); return `${p.filter(r => r[4] <= 0 && r[5] >= 0).length} of ${p.length}`; })], Object.assign(['Used on real runs', 'No', 'No'], { hi: true })]);
+  $('m-added').textContent = pc(N.unserved[5]);
+  $('m-shift').textContent = `Two seconds into an unserved run, nearby defenders are ${N.shift.towards_goal[0].toFixed(2)} m closer to their own goal than forecast (95% interval ${N.shift.towards_goal[1].toFixed(2)} to ${N.shift.towards_goal[2].toFixed(2)}), in ${N.shift.towards_goal[3]} matches out of 20. They move, and our measure of space does not turn it into value.`;
   $('m-log').textContent = `The best simple alternative, pass distance, scores ${N.logloss['all|distance'].toFixed(3)} and pitch control ${N.logloss['all|control'].toFixed(3)} (lower is better). SkillCorner's own pass model still does better on the passes it covers: ${N.logloss['xPass available|xPass (SkillCorner)'].toFixed(3)} against ${N.logloss['xPass available|control'].toFixed(3)}.`;
 
   /* lab: drag a player and watch the space change */

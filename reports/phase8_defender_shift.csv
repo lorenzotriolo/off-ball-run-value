@@ -1,0 +1,33 @@
+measure,group,contrast,n,mean,lo,hi,matches_positive
+towards_goal,P1,raw,6886,0.0261,-0.0447,0.0927,13
+towards_goal,P2,raw,1203,0.1108,0.0262,0.2017,14
+towards_goal,P3,raw,1645,-0.0828,-0.1904,0.0187,6
+towards_goal,not targeted,raw,5029,0.8492,0.7506,0.9419,20
+towards_goal,not targeted,paired,953,0.7184,0.5643,0.8931,20
+towards_goal,not targeted,all runs - P3,5029,0.9319,0.7921,1.0812,20
+towards_goal,behind,"all runs - P3, 99.5%",351,1.5608,1.2051,1.9992,20
+towards_goal,coming_short,"all runs - P3, 99.5%",667,-0.568,-0.7885,-0.2512,2
+towards_goal,cross_receiver,"all runs - P3, 99.5%",542,2.0561,1.8093,2.3753,20
+towards_goal,dropping_off,"all runs - P3, 99.5%",357,-1.0466,-1.3546,-0.7536,0
+towards_goal,overlap,"all runs - P3, 99.5%",128,1.6346,1.0853,2.1081,18
+towards_goal,pulling_half_space,"all runs - P3, 99.5%",181,0.4085,0.1253,0.6961,14
+towards_goal,pulling_wide,"all runs - P3, 99.5%",247,0.149,-0.1616,0.4839,12
+towards_goal,run_ahead_of_the_ball,"all runs - P3, 99.5%",1496,1.2978,1.0864,1.5396,20
+towards_goal,support,"all runs - P3, 99.5%",907,1.4547,1.2262,1.6869,20
+towards_goal,underlap,"all runs - P3, 99.5%",153,1.282,0.9166,1.6928,20
+towards_runner,P1,raw,6886,0.2866,0.2505,0.3239,20
+towards_runner,P2,raw,1203,-0.0013,-0.0723,0.0758,10
+towards_runner,P3,raw,1645,0.4805,0.3947,0.5658,20
+towards_runner,not targeted,raw,5029,0.9163,0.8627,0.9716,20
+towards_runner,not targeted,paired,953,0.2598,0.1161,0.398,15
+towards_runner,not targeted,all runs - P3,5029,0.4358,0.3435,0.5327,19
+towards_runner,behind,"all runs - P3, 99.5%",351,0.7766,0.4697,1.1084,20
+towards_runner,coming_short,"all runs - P3, 99.5%",667,0.266,0.0531,0.4498,16
+towards_runner,cross_receiver,"all runs - P3, 99.5%",542,0.6297,0.431,0.8312,20
+towards_runner,dropping_off,"all runs - P3, 99.5%",357,0.5794,0.3464,0.7892,19
+towards_runner,overlap,"all runs - P3, 99.5%",128,0.6788,0.1378,1.2587,15
+towards_runner,pulling_half_space,"all runs - P3, 99.5%",181,0.3257,0.1178,0.5436,15
+towards_runner,pulling_wide,"all runs - P3, 99.5%",247,0.5098,0.2012,0.8413,17
+towards_runner,run_ahead_of_the_ball,"all runs - P3, 99.5%",1496,0.4321,0.2929,0.586,20
+towards_runner,support,"all runs - P3, 99.5%",907,0.1826,-0.0374,0.3883,15
+towards_runner,underlap,"all runs - P3, 99.5%",153,0.7164,0.4081,0.9889,16

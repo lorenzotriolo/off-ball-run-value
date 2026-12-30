@@ -29,7 +29,7 @@ A forward sprints in behind and the pass goes elsewhere. The effort shows up in 
 Earlier work forecasts whole defences by imitation learning \cite{le2017}, or detects decoy runs with thresholds and values the space left by the defender who follows \cite{esposito2026}. Here every logged run counts, the forecast is tested on matches it never saw, and placebo runs check the method itself.
 
 \section{Data}
-SkillCorner Open Data \cite{skillcorner} provides tracking at 10 frames per second and event data. SkillCorner logs a run when a player moves above 15~km/h and is a likely passing option. A run is \emph{unserved} here if no pass was targeted at the runner. Speed comes from a cubic Savitzky--Golay filter \cite{savgol} over 0.7~s. The cost of a run is the distance covered above 20~km/h, from the start of the acceleration to the end of the run.
+SkillCorner Open Data \cite{skillcorner} provides tracking at 10 frames per second and event data. SkillCorner logs a run when a player moves above 15~km/h and is a likely passing option. A run is \emph{unserved} here if no pass was targeted at the runner. Speed comes from a cubic Savitzky--Golay filter \cite{savgol} over 0.7~s. The cost of a run is the distance covered above 20~km/h, from the start of the acceleration to the logged end of the run.
 
 \section{Methods}
 \textbf{Pitch control.} Following the idea of time to intercept \cite{spearman2017}, a player at $p_i$ with velocity $v_i$ reaches point $s$ after $t_i(s)=r+|s-p_i-v_i r|/u$. A player gains nothing by arriving before the ball, which needs $T(s)$, so $\tilde t_i=\max(t_i,T)$. The attack controls the share
@@ -46,7 +46,7 @@ V=100\,\frac{\sum_s w(s)\,C(s)}{\sum_s w(s)},\qquad \Delta=V_{\mathrm{real}}-\ov
 where the ghost value averages 10 draws that include the forecast error.
 
 \begin{figure}[t]\centering
-\includegraphics[width=0.7\columnwidth]{figures/example.pdf}
+\includegraphics[width=0.58\columnwidth]{figures/example.pdf}
 \caption{The overlap closest to the median effect of its type, two seconds after its start; the attack plays left to right. Blue: attack, with the runner circled and the path drawn. Orange: defence. Black dot: ball. Squares: ghosts of the nearby defenders, joined to their real positions. Shading: control gained (blue) or lost (orange) by team-mates.}\label{fig:example}
 \end{figure}
 
@@ -55,7 +55,7 @@ where the ghost value averages 10 draws that include the forecast error.
 \textbf{Intervals.} We resample whole matches (4,000 bootstrap draws). Intervals are at 95\% unless stated.
 
 \section{Results}
-\textbf{Cost.} The type of run decides the bill (Figure~\ref{fig:cost}). An overlap costs 17~m above 20~km/h, a run in behind 12~m and coming short 1.6~m. Unserved runs account for 59\% of these metres and 65\% of the runs. If a run counts as served only when the ball arrived, the share is 69\%.
+\textbf{Cost.} The type of run decides the bill (Figure~\ref{fig:cost}). An overlap costs 17~m above 20~km/h, a run in behind 12~m and coming short 1.6~m; until the player drops below 20~km/h, 19, 16 and 1.8~m. Unserved runs account for 59\% of these metres and 65\% of the runs. If a run counts as served only when the ball arrived, the share is 69\%.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/cost.pdf}
@@ -89,12 +89,12 @@ Pitch control & \textbf{0.313} & $-0.104$ ($-0.113$ to $-0.095$) \\
 \caption{Placebos (grey) and unserved runs (blue), with 95\% intervals.}\label{fig:effect}
 \end{figure}
 
-\textbf{Would an effect be visible?} We moved the real defenders by known distances and repeated the comparison. An effect is detectable with 80\% power from 0.072 points. If all near defenders follow the runner by 1~m, the value rises by 0.115. If only the nearest follows by 2~m, it rises by 0.046, too little to detect. If the nearest is pulled 2~m away from goal, the value \emph{falls} by 0.074. We had predicted a gain. The danger weights are flat, with 29\% in the attacking team's own half, so the space given near goal counts less than the space taken in midfield. By our rule, the null result is uninformative about classic decoys.
+\textbf{Would an effect be visible?} We moved the real defenders by known distances and repeated the comparison. An effect is detectable with 80\% power from 0.072 points. If all near defenders follow the runner by 1~m, the value rises by 0.115. If only the nearest follows by 2~m, it rises by 0.046, too little to detect. If the nearest is pulled 2~m away from goal, the value \emph{falls} by 0.074. We had predicted a gain. The danger weights are flat, with 29\% in the attacking team's own half, so the space given near goal counts less than the space taken in midfield. By our rule, the null result is uninformative about classic decoys. Yet the defence did move: in the same pairs, nearby defenders are 0.72~m ($0.56$ to $0.89$) closer to their goal than forecast. This check came after a review; the forecast was never tested so near a runner.
 
-\textbf{By type.} Costly runs tend to sit above zero, with wide intervals (Figure~\ref{fig:map}). The gain of cross receivers disappears against placebos in matched positions. Dropping off is negative, $-0.22$ ($-0.33$ to $-0.13$ at 99.5\%). It holds against matched placebos but not in the paired comparison, so we treat it as a lead. Both checks were added after seeing the figure.
+\textbf{By type.} Costly runs tend to sit above zero, with wide intervals (Figure~\ref{fig:map}). The gain of cross receivers disappears against placebos in matched positions. Dropping off is negative, $-0.22$ ($-0.33$ to $-0.13$ at 99.5\%). It holds against matched placebos but not in the paired comparison, so we treat it as a lead. Both checks came after the figure.
 
 \begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figures/cost_value.pdf}
+\includegraphics[width=0.9\columnwidth]{figures/cost_value.pdf}
 \caption{Cost and value of unserved runs by type. Intervals at 99.5\%, because ten types are tested.}\label{fig:map}
 \end{figure}
 

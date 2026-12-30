@@ -23,10 +23,12 @@ def ci(r, d):
 
 def test_cost_table():
     for r in read("phase3_run_cost").itertuples():
-        assert f"| {r.runs:,} | **{r.hi_metres:.1f}** | {r.hi_metres_lo:.1f} to {r.hi_metres_hi:.1f} |" in TEXT, r.event_subtype
+        assert f"| {r.runs:,} | **{r.hi_metres:.1f}** | {r.hi_metres_lo:.1f} to {r.hi_metres_hi:.1f} | {r.hi_metres_full:.1f} ({r.hi_metres_full_lo:.1f} to {r.hi_metres_full_hi:.1f}) |" in TEXT, r.event_subtype
     s = pd.read_csv(REPORTS / "phase3_unserved_hi_share.csv", index_col=0)
     t = s.loc["targeted"]
     assert f"{t.share_not:.0%} (95% interval {100 * t.lo:.0f} to {t.hi:.0%})" in TEXT
+    assert f"slows down, the share is {t.share_not_full:.0%}" in TEXT and f"adds {t.added_metres:.0%} to the total" in TEXT
+    assert f"for {t.added_with_own_ball:.0%} of that extra distance" in TEXT
     assert f"{s.share_not['received']:.0%} in runs that did not *receive*" in TEXT
 
 
@@ -90,7 +92,16 @@ def test_sprints():
     b = read("phase6_run_types", type="behind").iloc[0]
     assert f"aimed at {b.targeted:.0%} of them and {b.received:.0%} receive it" in TEXT
     m = read("phase6_mirror", sample="all").iloc[0]
-    assert f"In {m.nearest:.0%} of sprints" in TEXT and f"happens in {m.control:.0%} of cases" in TEXT
+    assert f"In {m.nearest:.0%} of sprints" in TEXT and f"happens in {m.control:.0%} of cases, and next to one who is not running in {m.control_slow:.0%}" in TEXT and m.lo > 0
+
+
+def test_defender_shift():
+    d = read("phase8_defender_shift", group="not targeted", contrast="paired").set_index("measure")
+    goal, runner = d.loc["towards_goal"], d.loc["towards_runner"]
+    assert f"own goal | **{goal['mean']:+.2f}** {ci(goal, 2)} |" in TEXT and f"the runner | {runner['mean']:+.2f} {ci(runner, 2)} |" in TEXT
+    assert goal.matches_positive == 20 and f"drop {goal['mean']:.2f} m more than expected" in TEXT and runner["mean"] < 0.5
+    t = read("phase8_defender_shift", measure="towards_goal", contrast="all runs - P3, 99.5%").set_index("group")["mean"]
+    assert f"drop {t['behind']:.2f} m more on runs in behind and step up {-t['coming_short']:.2f} m" in TEXT
 
 
 def test_app_clips_can_be_read_by_the_figures():

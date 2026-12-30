@@ -10,8 +10,8 @@
 
 ## The answer in three lines
 
-1. **Most of the effort goes unserved.** Of all metres above 20 km/h in logged off-ball runs, 59% (95% interval 57 to 62%) belong to runs that no pass targeted. That is less surprising than it sounds: those are 65% of the runs. There is one ball and many runners.
-2. **We found no measurable average gain of space for team-mates.** The change is +0.007 points (-0.040 to 0.061), on a scale where an average scene is worth about 40. That is not evidence that such runs create nothing: our own test shows that this measure cannot see a marker pulled out of position.
+1. **Most of the effort goes unserved.** Of all metres above 20 km/h in logged off-ball runs, 59% (95% interval 57 to 62%) belong to runs that no pass targeted. That is less surprising than it sounds: those are 65% of the runs. There is one ball and many runners. If we keep counting until each runner slows down, the share is 54%.
+2. **We found no measurable average gain of space for team-mates.** The change is +0.007 points (-0.040 to 0.061), on a scale where an average scene is worth about 40. That is not evidence that such runs create nothing. Nearby defenders do move: they drop 0.72 m more than expected. And our own test shows that this measure cannot see a marker pulled out of position.
 3. **Two of our own checks failed.** The first is the one just mentioned: when we move a defender away from goal by hand, the measure calls it a loss. The second: the method shows a small bias four seconds before a run starts, when it should show nothing. We changed the comparison because of it, looked for the cause, and did not find it. Both are explained below.
 
 The work is as much about these checks as about the result. A metric for off-ball movement is easy to build and hard to trust.
@@ -34,22 +34,22 @@ The runner is left out on purpose. How dangerous it would be to *serve* the runn
 
 ## What a run costs
 
-All logged runs, served or not. The cost starts when the player starts accelerating, not when the provider starts the clock.
+All logged runs, served or not. The cost starts when the player starts accelerating, not when the provider starts the clock. The main column stops where the provider ends the run. Many players are still above 20 km/h at that point, so the last column keeps counting until they slow down.
 
-| Type of run | Runs | Metres above 20 km/h, per run | 95% interval |
-|---|---:|---:|---|
-| Overlap | 301 | **17.0** | 15.6 to 18.6 |
-| Behind | 746 | **11.9** | 10.8 to 13.1 |
-| Underlap | 233 | **11.4** | 10.1 to 13.1 |
-| Cross receiver | 935 | **11.0** | 9.9 to 12.0 |
-| Run ahead of the ball | 2,714 | **6.9** | 6.5 to 7.4 |
-| Support | 1,651 | **6.4** | 5.7 to 7.0 |
-| Pulling wide | 644 | **4.3** | 3.5 to 5.1 |
-| Pulling into the half-space | 294 | **2.1** | 1.6 to 2.6 |
-| Dropping off | 1,097 | **2.0** | 1.7 to 2.4 |
-| Coming short | 1,273 | **1.6** | 1.4 to 1.9 |
+| Type of run | Runs | Metres above 20 km/h, per run | 95% interval | Until they slow down (95% interval) |
+|---|---:|---:|---|---|
+| Overlap | 301 | **17.0** | 15.6 to 18.6 | 18.6 (17.0 to 20.4) |
+| Behind | 746 | **11.9** | 10.8 to 13.1 | 15.9 (14.6 to 17.4) |
+| Underlap | 233 | **11.4** | 10.1 to 13.1 | 12.2 (10.7 to 14.1) |
+| Cross receiver | 935 | **11.0** | 9.9 to 12.0 | 11.5 (10.4 to 12.5) |
+| Run ahead of the ball | 2,714 | **6.9** | 6.5 to 7.4 | 8.8 (8.2 to 9.5) |
+| Support | 1,651 | **6.4** | 5.7 to 7.0 | 7.6 (6.9 to 8.3) |
+| Pulling wide | 644 | **4.3** | 3.5 to 5.1 | 4.9 (4.1 to 5.9) |
+| Pulling into the half-space | 294 | **2.1** | 1.6 to 2.6 | 2.3 (1.7 to 2.9) |
+| Dropping off | 1,097 | **2.0** | 1.7 to 2.4 | 2.0 (1.7 to 2.4) |
+| Coming short | 1,273 | **1.6** | 1.4 to 1.9 | 1.8 (1.5 to 2.1) |
 
-An overlap costs ten times as much high-speed running as coming short. A game plan built on overlaps and runs in behind is therefore a physical decision as well as a tactical one. "Unserved" needs a definition too: 59% of these metres are in runs that were not *targeted*, and 69% in runs that did not *receive* the ball. We use the first throughout. A targeted run costs a little more on average, 7.5 m against 5.9 m, so unserved runs are not the most expensive ones.
+An overlap costs ten times as much high-speed running as coming short. Counting until the player slows down adds 19% to the total, most of all to runs in behind; the team still has the ball for 75% of that extra distance. For load planning the last column is the safer price. A game plan built on overlaps and runs in behind is therefore a physical decision as well as a tactical one. "Unserved" needs a definition too: 59% of these metres are in runs that were not *targeted*, and 69% in runs that did not *receive* the ball. We use the first throughout. A targeted run costs a little more on average, 7.5 m against 5.9 m, so unserved runs are not the most expensive ones.
 
 ## Can the tools be trusted?
 
@@ -87,6 +87,19 @@ The rule we had fixed for this case is plain: **the null result is uninformative
 
 This is a fault of the measure, not of the forecast or the data. So we tried two sharper ones: space more dangerous than where the ball is, and space in the penalty area only. Both now score a displaced defender as a gain, which confirms the diagnosis. Neither passed the full gate. The first reached 0.016 where 0.019 was needed, and its placebos were off zero; the second was less precise still. We had agreed to stop in that case, so **we never looked at what they say about real runs**.
 
+### Defenders do move
+
+A value close to zero can be read as "the defence did not react". It did. We added this check after a review of the finished project, with exploratory numbers already seen. It compares where the nearby defenders were with where the ghost expected them, in the same 953 pairs.
+
+| Unserved runs, two seconds after the start | Metres more than expected (95% interval) |
+|---|---:|
+| Towards their own goal | **+0.72** (0.56 to 0.89) |
+| Towards the runner | +0.26 (0.12 to 0.40) |
+
+The first is positive in 20 matches of 20, and its direction follows the run. Against the average placebo, defenders drop 1.56 m more on runs in behind and step up 0.57 m when the attacker comes short. So runs go with a clear movement of the defence, and our measure of space does not turn it into value. The second row stays below the half metre mentioned above.
+
+This is an association. It also rests on a forecast we could not check in this setting: the ghost learned from defenders more than 15 m from any runner, and in the placebos nobody runs within 25 m.
+
 ### Cost against value
 
 ![Cost and value by type of run](reports/figures/4_cost_value.png)
@@ -120,7 +133,7 @@ Tom Allen and colleagues found that sprint distance goes with league position in
 - **When?** Transitions fill 4% of possession time and 27% of sprint metres (21 to 33%).
 - **What for?** 49% of the sprint metres in logged runs get no pass.
 - **In behind?** Teams that make more of these runs tend to earn more points, [also after accounting for squad value](https://doi.org/10.1080/24748668.2026.2769732). Here a pass is aimed at 45% of them and 24% receive it, at 11.9 m above 20 km/h each.
-- **"If my opponent runs, I run"?** In 73% of sprints the nearest opponent also goes above 20 km/h. Next to a team-mate who is not running it happens in 8% of cases. We cannot tell who follows whom.
+- **"If my opponent runs, I run"?** In 73% of sprints the nearest opponent also goes above 20 km/h. Next to a random team-mate it happens in 28% of cases, and next to one who is not running in 8%. We cannot tell who follows whom.
 
 Over the whole season, A-League teams that sprinted more finished with more points (r = 0.64, 0.14 to 0.88, 13 teams). For runs in behind the link is unclear (0.26, -0.34 to 0.71). Both intervals contain the Premier League value. With 13 teams, one season and three links checked, this describes a season. It does not show that sprinting wins.
 

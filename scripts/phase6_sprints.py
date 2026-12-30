@@ -40,7 +40,7 @@ def one_match(match_id: int) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
         first = int(r.onset) if np.isfinite(r.onset) else int(r.frame_start)
         inside[first: int(r.frame_end) + 1, np.searchsorted(s.ids, r.player_id)] = r.Index
 
-    rng = np.random.default_rng([C["seed"], match_id])
+    rng, rng_any = np.random.default_rng([C["seed"], match_id]), np.random.default_rng([C["seed"], match_id, 8])
     frames, pairs = [], []
     for p in np.flatnonzero(~s.keeper):
         for a, b in episodes(np.nan_to_num(speed[:, p]) >= SPRINT):
@@ -54,15 +54,16 @@ def one_match(match_id: int) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
             w = slice(a, min(b + 1 + FPS, n))  # one second after the end included
             top = lambda q: np.nanmax(speed[w, q]) if np.isfinite(speed[w, q]).any() else np.nan  # noqa: E731, B023
             foe = np.flatnonzero((s.sign == -s.sign[p]) & ~s.keeper & np.isfinite(x[a]))
-            mates = [q for q in np.flatnonzero((s.sign == s.sign[p]) & ~s.keeper & np.isfinite(x[a])) if q != p and top(q) < JOG]
+            everyone = [q for q in np.flatnonzero((s.sign == s.sign[p]) & ~s.keeper & np.isfinite(x[a])) if q != p]
+            mates = [q for q in everyone if top(q) < JOG]
             if len(foe) < 2 or not mates:
                 continue
-            q = rng.choice(mates)
             dist = lambda c: np.hypot(x[a, foe] - x[a, c], y[a, foe] - y[a, c])  # noqa: E731, B023
             i = int(np.argmin(dist(p)))
-            other = np.where(np.arange(len(foe)) == i, np.inf, dist(q))
+            beside = lambda q: np.where(np.arange(len(foe)) == i, np.inf, dist(q))  # noqa: E731, B023
+            slow, other = beside(rng.choice(mates)), beside(rng_any.choice(everyone))  # Phase 6 control, Phase 8c control
             j = int(np.argmin(other))
-            pairs.append(dict(possession=side[0], near=top(foe[i]), control=top(foe[j]), near_m=dist(p)[i], control_m=other[j],
+            pairs.append(dict(possession=side[0], near=top(foe[i]), control=top(foe[j]), slow=top(foe[int(np.argmin(slow))]), near_m=dist(p)[i], control_m=other[j],
                               seen=bool(seen[a, foe[i]] and seen[a, foe[j]] and seen[f, p].mean() >= C["min_seen"])))
     # physical output per appearance, to estimate how much a player varies from match to match
     acc = pd.read_parquet(PROCESSED / f"tracking/{match_id}.parquet", columns=["player_id", "frame", "acc", "implausible"])
@@ -143,14 +144,15 @@ if __name__ == "__main__":
 
     pairs["both"] = (pairs.near >= HSR).astype(float)
     pairs["control_runs"] = (pairs.control >= HSR).astype(float)
-    ok = pairs.dropna(subset=["near", "control"])
+    pairs["slow_runs"] = (pairs.slow >= HSR).astype(float)
+    ok = pairs.dropna(subset=["near", "control", "slow"])
     rows = []
     for sample, d in (("all", ok), ("seen by the camera", ok[ok.seen]), ("own team in possession", ok[ok.possession == "own team"]),
                       ("opponents in possession", ok[ok.possession == "opponents"]), ("nearest opponent within 5 m", ok[ok.near_m <= 5])):
         one = pd.Series(1.0, d.index)
-        diff = ratio(d.both - d.control_runs, one, d.match_id)
+        diff, extreme = ratio(d.both - d.control_runs, one, d.match_id), ratio(d.both - d.slow_runs, one, d.match_id)
         rows.append(dict(sample=sample, sprints=len(d), nearest=d.both.mean(), control=d.control_runs.mean(), difference=diff["share"], lo=diff["lo"], hi=diff["hi"],
-                         nearest_m=d.near_m.median(), control_m=d.control_m.median()))
+                         control_slow=d.slow_runs.mean(), difference_slow=extreme["share"], lo_slow=extreme["lo"], hi_slow=extreme["hi"], nearest_m=d.near_m.median(), control_m=d.control_m.median()))
     h6 = pd.DataFrame(rows)
     h6.round(4).to_csv(REPORTS / "phase6_mirror.csv", index=False)
 

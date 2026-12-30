@@ -20,7 +20,9 @@ The window was chosen on synthetic bursts with known speed: lowest acceleration 
 
 ## 2. Cost of a run
 
-From onset to the end of the run we sum $|v|/f$ over frames, in total and above 20 and 25 km/h. SkillCorner starts a run when the player is already above 15 km/h. We walk back while speed keeps falling (tolerance 0.3 m/s, at most 2 s). 45% of runs reach that cap, so duration and total metres are partly a convention. Metres above 20 km/h hardly depend on it.
+From onset to the logged end of the run we sum $|v|/f$ over frames, in total and above 20 and 25 km/h. SkillCorner starts a run when the player is already above 15 km/h. We walk back while speed keeps falling (tolerance 0.3 m/s, at most 2 s). 45% of runs reach that cap, so duration and total metres are partly a convention. Metres above 20 km/h hardly depend on it.
+
+The logged end is a convention too: many players are still above 20 km/h there. A second value, `hi_metres_full`, keeps adding metres until the first frame below 20 km/h. It stops at a gap in the tracking or at the onset of the same player's next run. It adds 19% in total. The logged value stays the main one in tables, figures and the cost-value map.
 
 ## 3. Player profiles
 
@@ -127,13 +129,21 @@ The ghost arm does not change, so the forecast noise cancels exactly. The standa
 
 We had predicted a positive sign in the third row. It is negative because $w(s)$ is flat: 29% of the weight lies in the attacking team's own half, 38% between the halfway line and 36 m, 33% in the last 16 m. $w$ is the value of having the ball at $s$, and even harmless possession has some value. The space given near goal is outweighed by the space taken in midfield. By the rule fixed in `PLAN.md`, the null result is therefore uninformative about defenders pulled out of position. In the secondary design even 5 m of following by one defender (0.025) stays below what is detectable.
 
+### Displacement of the defenders, in metres
+
+Added after a review (`PLAN.md`, Phase 8). For a swapped defender with real position $q$, mean forecast $\hat q$ and runner at $a$ (all at $t_1$), the shift towards their own goal is $(q-\hat q)_x$ and the shift towards the runner is
+
+$$(q-\hat q)\cdot\frac{a-\hat q}{|a-\hat q|}$$
+
+averaged over the defenders of a window. Paired with P3, runs not targeted give 0.72 m (0.56 to 0.89) towards goal and 0.26 m (0.12 to 0.40) towards the runner. The defence moves although $V$ does not change. Two placebos are not zero for the second quantity (P1 0.29, P3 0.48 m), so only the paired value is quoted. The forecast close to a runner has never been checked: it was trained beyond 15 m, and placebos have no runner within 25 m.
+
 ### Weights that count only what a pass would add
 
 Two replacements for $w$ were tried, in this order: $u_1(s)=\max(0,\,w(s)-w(b))$ with $b$ the ball, and $u_2(s)=w(s)$ inside the penalty area and 0 elsewhere. Both are divided by $\sum_s w(s)$, a constant. Both give a displaced defender the right sign. Neither passes: $u_1$ reaches 0.0164 where 0.0186 is needed and all its placebos are negative; $u_2$ reaches 0.0137 of 0.0226 and fails P2. By the rule in `PLAN.md`, real runs were not valued with them.
 
 ## 9. Sprints and physical profiles
 
-A sprint is at least 7 consecutive frames above 25 km/h. Shares are ratios of sprint metres, with matches resampled. For the opponent test, let $q$ be the opponent nearest to the sprinter at the start and $q'$ the one nearest to a random team-mate who stays below 15 km/h. We compare how often each exceeds 20 km/h until one second after the sprint.
+A sprint is at least 7 consecutive frames above 25 km/h. Shares are ratios of sprint metres, with matches resampled. For the opponent test, let $q$ be the opponent nearest to the sprinter at the start and $q'$ the one nearest to a random team-mate who stays below 15 km/h. We compare how often each exceeds 20 km/h until one second after the sprint: 73% against 8%. The team-mate is slow by construction, so this control sits in quiet areas. The main control is therefore a random team-mate at any speed: 28%, a difference of 45 points (43 to 47).
 
 The percentile of a player is their rank among players of the same position with at least 5 matches. Its range is the rank of $\bar x \pm 1.96\,cv\,\mu/\sqrt n$, where $\mu$ is the mean of the position, $n$ the number of matches and $cv$ the match-to-match variation in our 20 matches (`reports/phase6_match_noise.csv`). It treats the rest of the group as known, so it is a little narrow.
 

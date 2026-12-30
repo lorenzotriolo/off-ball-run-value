@@ -151,8 +151,9 @@
         <details><summary>The formula</summary><p>Fit a cubic by least squares to the seven positions around frame <em>t</em>. Its slope in the middle is a fixed weighted sum, with <em>f</em> = 10 frames per second:</p>
           <math display="block"><msub><mi>v</mi><mi>t</mi></msub><mo>=</mo><mfrac><mi>f</mi><mn>252</mn></mfrac><mrow><mo>(</mo><mn>22</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow></msub><mo>−</mo><mn>67</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>58</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>58</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>67</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>22</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>3</mn></mrow></msub><mo>)</mo></mrow></math></details></section>
       <section id="m-cost"><h2>What a run costs</h2>
-        <p>We add up the metres a player covers above 20 km/h, from the moment they start to accelerate to the end of the run. SkillCorner starts the clock when the player is already fast, so we walk back to the start of the movement.</p>
-        <p>We prefer metres above 20 km/h to total metres because they hardly depend on where exactly the run is said to begin.</p></section>
+        <p>We add up the metres a player covers above 20 km/h, from the moment they start to accelerate to the end of the run as SkillCorner logs it. SkillCorner starts the clock when the player is already fast, so we walk back to the start of the movement.</p>
+        <p>We prefer metres above 20 km/h to total metres because they hardly depend on where exactly the run is said to begin.</p>
+        <p>The end matters more. SkillCorner often closes a run while the player is still fast. If we keep counting until they drop below 20 km/h, the total grows by <span id="m-added"></span>, most of all for runs in behind. We show both values.</p></section>
       <section id="m-ghostsec"><h2>The ghost defender</h2>
         <p>To know what a run changed, we need to know what defenders would have done without it. Nobody can film that, so we forecast it: a model looks at one moment (positions, ball, role, shape of the team) and says where each defender will be two seconds later.</p>
         <p>It learned only from defenders far from any runner, and it never sees how fast attackers are moving, because that would give the run away. For each match we use a model trained on the other 19.</p>
@@ -182,7 +183,8 @@
         <p>Finding nothing means little if the method could not have found something. So we moved real defenders by hand, by known distances, and looked at the response.</p>
         <figure id="m-control"></figure>
         <p>When all near defenders follow the runner, we see it clearly. When one marker is pulled away from goal, which is what a good decoy does, the value should rise. It fell. Our danger weights are too flat: 29% of them sit in the attacking team's own half, so space lost in midfield outweighs space won near goal.</p>
-        <p>By the rule we had set, our result therefore says nothing about classic decoy runs.</p></section>
+        <p>By the rule we had set, our result therefore says nothing about classic decoy runs.</p>
+        <p>It does not mean that the defence stood still either. <span id="m-shift"></span> We could not check the forecast this close to a runner, so read it as a sign and not as a proof.</p></section>
       <section id="m-sharper"><h2>Two sharper tries</h2>
         <p>We then tried two new sets of weights. One counts only space more dangerous than where the ball is. The other counts only the penalty area. Both now read a displaced marker as a gain, which confirms the diagnosis. Neither passed all the checks.</p>
         <div id="m-gate" style="margin-top:24px"></div>
@@ -190,7 +192,7 @@
       <section id="m-profiles"><h2>Sprints and players</h2>
         <p>A sprint is at least 0.7 seconds above 25 km/h. High-speed running is between 20 and 25 km/h, and "fast running" is everything above 20.</p>
         <p>A percentile is a player's place among players of the same position with at least five matches. Season averages of a few matches are uncertain, so each percentile has a range. We measured how much the same player varies from match to match in our 20 matches, by position, and divided by the square root of the number of matches played.</p>
-        <p>For opponents running too, we compare the opponent nearest to the sprinter with the opponent nearest to a random team-mate who is not running at that moment.</p>
+        <p>For opponents running too, we compare the opponent nearest to the sprinter with the opponent nearest to a random team-mate at the same moment.</p>
         <details><summary>The formula</summary><p>With position average <em>&mu;</em>, match-to-match variation <em>cv</em> and <em>n</em> matches, the range runs between the percentiles of</p>
           <math display="block"><mover><mi>x</mi><mo>¯</mo></mover><mo>±</mo><mn>1.96</mn><mo>⋅</mo><mfrac><mrow><mi>c</mi><mi>v</mi><mo>⋅</mo><mi>μ</mi></mrow><msqrt><mi>n</mi></msqrt></mfrac></math></details></section>
       <section id="m-teams"><h2>Teams and points</h2>

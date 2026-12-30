@@ -204,7 +204,7 @@ Starting point: Allen et al. 2025, 2026 and 2026b (runs in behind). `reports/pha
 - *When:* transitions are 4% of possession time and 27% of sprint metres (21 to 33).
 - *What for:* 54% of own-possession sprint metres are in logged runs, 21% with the ball. Of the logged ones 49% are not targeted (45 to 54).
 - *Runs in behind:* 18.7 per team and match, 11.9 m above 20 km/h, 45% targeted, 24% received.
-- *H6, passed:* the nearest opponent goes above 20 km/h in 73% of sprints, control 8%.
+- *H6, passed:* the nearest opponent goes above 20 km/h in 73% of sprints, control 8% (main control changed in Phase 8: 28%).
 - *Context only:* winners sprint 159 m more than losers per 90 observed minutes (17 to 286, 18 matches).
 - *App:* three pages (sprints, players, single runs). Profiles: 210 rows with at least 5 matches, 10 metrics, percentile with a 95% range. `skillcornerviz` was checked and not used: static figures in SkillCorner's own style.
 
@@ -214,6 +214,15 @@ Starting point: Allen et al. 2025, 2026 and 2026b (runs in behind). `reports/pha
 - *Points (H7, exploratory):* sprint r = 0.64 (0.14 to 0.88), runs in behind 0.26 (-0.34 to 0.71), possession 0.55 (-0.00 to 0.84). Consistent with the Premier League studies, too few teams to say more.
 - *App:* new landing page, Teams, Research and Method. The code is now in `app/src/` (one file per page) and `scripts/build_app.py` bundles it into `app/index.html`. Data come from `offball.app_data`. Design notes in `app/DESIGN.md`. The only external call is the web font, with a system fallback.
 - *Weak points:* the season files miss substitutes and probably include finals; the interval assumes equal variation across teams; the team interval is not carried into the correlation.
+
+## Phase 8: corrections after a critical review (2026-12-30)
+
+Definitions in PLAN.md, Phase 8, written after exploratory numbers had been seen. The estimator and the main result are unchanged.
+- *Cost:* the logged end cuts runs short. Until the player slows below 20 km/h: overlap 18.6 m (logged 17.0), behind 15.9 (11.9), ahead of the ball 8.8 (6.9); total +19%, 75% of it with the team on the ball. Unserved share 54% (52 to 57) against 59%.
+- *Defenders move:* paired, 0.72 m (0.56 to 0.89) more towards their own goal than forecast, 20/20 matches, and 0.26 m (0.12 to 0.40) towards the runner. `reports/phase8_defender_shift.csv`. The null on space does not mean that the defence stood still.
+- *Sprint control:* a random team-mate instead of a slow one: 73% against 28% (+45 points, 43 to 47), no longer 8%.
+- *Weak point still open:* the ghost was never checked close to a runner.
+- *A lead, not a cause:* P3 reads -0.049 when the onset of the run hits the 2 s limit and -0.016 otherwise; the difference contains zero (-0.082 to 0.013). Exploratory, not in `reports/`.
 
 ## Next: extensions (to be chosen)
 1. From the brief: coordinated pressing; receiver model with a small GNN, only if it beats logistic regression; body orientation on 2 matches.
